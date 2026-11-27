@@ -890,23 +890,28 @@ impl BrewEntity {
     }
 
     fn handle_local_call_end(&mut self, call_id: u16, ts: u8) {
+        // Expiry can also reclaim an orphaned CMCE circuit. Retire only the Brew
+        // sessions belonging to that allocation, leaving a reused slot untouched.
+        let ended: Vec<_> = self
+            .active_calls
+            .iter()
+            .filter(|(_, call)| call.call_id == Some(call_id) && call.ts == Some(ts))
+            .map(|(uuid, _)| *uuid)
+            .collect();
+        for uuid in ended {
+            self.drop_network_call(uuid);
+        }
+        self.hanging_calls.retain(|_, call| call.call_id != call_id || call.ts != ts);
         // Check if ul_forwarded entry still exists (might have been removed by handle_local_call_tx_stopped)
-        if let Some(fwd) = self.ul_forwarded.remove(&ts) {
-            if fwd.call_id != call_id {
-                tracing::warn!(
-                    "BrewEntity: call_id mismatch on ts={}: expected {} got {}",
-                    ts,
-                    fwd.call_id,
-                    call_id
-                );
-            }
+        if self.ul_forwarded.get(&ts).is_some_and(|call| call.call_id == call_id) {
+            let fwd = self.ul_forwarded.remove(&ts).unwrap();
             tracing::debug!(
                 "BrewEntity: local call ended (already sent GROUP_IDLE during tx_stopped): uuid={} frames={}",
                 fwd.uuid,
                 fwd.frame_count
             );
         } else {
-            tracing::debug!("BrewEntity: local call ended on ts={} (already cleaned up during tx_stopped)", ts);
+            tracing::debug!("BrewEntity: no matching forwarded call_id={} on ts={}", call_id, ts);
         }
     }
 
@@ -1073,5 +1078,82 @@ impl Drop for BrewEntity {
                 std::thread::sleep(std::time::Duration::from_millis(50));
             }
         }
+    }
+}
+
+#[cfg(test)]
+#[path = "../../tests/common/default_stack.rs"]
+mod circuit_test_config;
+
+#[cfg(test)]
+mod circuit_cleanup_tests {
+    use super::*;
+
+    #[test]
+    fn circuit_end_removes_matching_network_audio_without_touching_reused_slot() {
+        let brew_config = CfgBrew {
+            host: "test.invalid".into(),
+            port: 443,
+            tls: false,
+            username: None,
+            password: None,
+            reconnect_delay: Duration::from_secs(1),
+            jitter_initial_latency_frames: 0,
+            feature_sds_enabled: false,
+            whitelisted_ssis: None,
+        };
+        let mut config = circuit_test_config::default_test_config_bs();
+        config.brew = Some(brew_config.clone());
+        let (_, event_receiver) = unbounded();
+        let (command_sender, _) = unbounded();
+        let mut brew = BrewEntity {
+            config: SharedConfig::from_parts(config, None),
+            brew_config,
+            dltime: TdmaTime::default(),
+            event_receiver,
+            command_sender,
+            active_calls: HashMap::new(),
+            dl_jitter: HashMap::new(),
+            hanging_calls: HashMap::new(),
+            ul_forwarded: HashMap::new(),
+            subscriber_groups: HashMap::new(),
+            connected: false,
+            last_resync: None,
+            worker_handle: None,
+        };
+        let old = Uuid::new_v4();
+        let new = Uuid::new_v4();
+        for (uuid, call_id, ts, gssi) in [(old, 7, 2, 2501), (new, 8, 3, 2502)] {
+            brew.active_calls.insert(
+                uuid,
+                ActiveCall {
+                    uuid,
+                    call_id: Some(call_id),
+                    ts: Some(ts),
+                    usage: Some(4),
+                    source_issi: 2501767,
+                    dest_gssi: gssi,
+                    frame_count: 1,
+                },
+            );
+            brew.dl_jitter.insert(uuid, VoiceJitterBuffer::with_initial_latency(0));
+        }
+        // A stale close for id 7 must not discard a new UL allocation of slot 2.
+        brew.ul_forwarded.insert(
+            2,
+            UlForwardedCall {
+                uuid: new,
+                call_id: 8,
+                source_issi: 2501206,
+                dest_gssi: 2501,
+                frame_count: 0,
+            },
+        );
+        brew.handle_local_call_end(7, 2);
+        assert!(!brew.active_calls.contains_key(&old));
+        assert!(!brew.dl_jitter.contains_key(&old));
+        assert!(brew.active_calls.contains_key(&new));
+        assert!(brew.dl_jitter.contains_key(&new));
+        assert_eq!(brew.ul_forwarded.get(&2).unwrap().call_id, 8);
     }
 }

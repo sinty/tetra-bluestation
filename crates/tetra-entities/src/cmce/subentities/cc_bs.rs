@@ -11,9 +11,9 @@ use tetra_pdus::cmce::{
     },
     fields::basic_service_information::BasicServiceInformation,
     pdus::{
-        d_call_proceeding::DCallProceeding, d_connect::DConnect, d_release::DRelease, d_setup::DSetup, d_tx_ceased::DTxCeased,
-        d_tx_granted::DTxGranted, u_disconnect::UDisconnect, u_release::URelease, u_setup::USetup, u_tx_ceased::UTxCeased,
-        u_tx_demand::UTxDemand,
+        d_call_proceeding::DCallProceeding, d_connect::DConnect, d_info::DInfo, d_release::DRelease, d_setup::DSetup,
+        d_tx_ceased::DTxCeased, d_tx_granted::DTxGranted, u_disconnect::UDisconnect, u_release::URelease, u_setup::USetup,
+        u_tx_ceased::UTxCeased, u_tx_demand::UTxDemand,
     },
     structs::cmce_circuit::CmceCircuit,
 };
@@ -92,6 +92,8 @@ struct ActiveCall {
     usage: u8,
     /// True if someone is currently transmitting
     tx_active: bool,
+    /// Last T310 start/renewal announced to the radios, independent of circuit age.
+    timer_refreshed: TdmaTime,
     /// When PTT was released (for hangtime). None if transmitting.
     hangtime_start: Option<TdmaTime>,
     /// Brew session UUID — set when a network speaker is active on this call,
@@ -219,7 +221,10 @@ impl CcBsSubentity {
         // ПРАВКА R2BMP: синтетический слушатель из BLUESTATION_FAKE_GSSI.
         // Даёт принимать групповые вызовы из сети без зарегистрированных раций.
         if let Ok(v) = std::env::var("BLUESTATION_FAKE_GSSI") {
-            if v.split(char::from(44)).filter_map(|g| g.trim().parse::<u32>().ok()).any(|g| g == gssi) {
+            if v.split(char::from(44))
+                .filter_map(|g| g.trim().parse::<u32>().ok())
+                .any(|g| g == gssi)
+            {
                 return true;
             }
         }
@@ -598,6 +603,7 @@ impl CcBsSubentity {
                 usage: circuit.usage,
                 tx_active: true,
                 hangtime_start: None,
+                timer_refreshed: self.dltime,
                 brew_uuid: None,
             },
         );
@@ -722,7 +728,11 @@ impl CcBsSubentity {
                     }
 
                     CircuitMgrCmd::SendClose(call_id, circuit) => {
-                        tracing::warn!("need to send CLOSE for call id {}", call_id);
+                        tracing::warn!("Circuit inactivity expired for call_id={}, releasing", call_id);
+                        if self.active_calls.contains_key(&call_id) {
+                            self.release_call(queue, call_id, DisconnectCause::ExpiryOfTimer);
+                            continue;
+                        }
                         let ts = circuit.ts;
                         // Get our cached D-SETUP, build D-RELEASE and send
                         if let Some((pdu, dest_addr, _)) = self.cached_setups.get(&call_id) {
@@ -739,8 +749,18 @@ impl CcBsSubentity {
                         self.active_calls.remove(&call_id);
 
                         // Signal UMAC to release the circuit
-                        Self::signal_umac_circuit_close(queue, circuit);
+                        if let Ok(circuit) = self.circuits.close_circuit(circuit.direction, ts) {
+                            Self::signal_umac_circuit_close(queue, circuit);
+                        }
                         self.release_timeslot(ts);
+                        if self.config.config().brew.is_some() {
+                            queue.push_back(SapMsg {
+                                sap: Sap::Control,
+                                src: TetraEntity::Cmce,
+                                dest: TetraEntity::Brew,
+                                msg: SapMsgInner::CmceCallControl(CallControl::CallEnded { call_id, ts }),
+                            });
+                        }
                     }
                 }
             }
@@ -1261,10 +1281,58 @@ impl CcBsSubentity {
             CallControl::UlInactivityTimeout { ts } => {
                 self.handle_ul_inactivity_timeout(queue, ts);
             }
+            CallControl::CircuitActivity { direction, ts, usage } => {
+                if message.src == TetraEntity::Umac && self.circuits.record_activity(direction, ts, usage) {
+                    self.refresh_radio_call_timer(queue, ts, usage);
+                }
+            }
             _ => {
                 tracing::warn!("Unexpected CallControl message: {:?}", call_control);
             }
         }
+    }
+
+    /// ETSI 14.5.2.2 c): extend a live group's T310 with D-INFO before the
+    /// advertised T5m expires. Accepted voice is the only trigger, so lost calls
+    /// cannot keep themselves alive through generated silence or signalling.
+    fn refresh_radio_call_timer(&mut self, queue: &mut MessageQueue, ts: u8, usage: u8) {
+        const REFRESH_TIMESLOTS: i32 = 2 * 60 * 18 * 4;
+        let now = self.dltime;
+        let refresh = self.active_calls.iter_mut().find_map(|(&call_id, call)| {
+            if call.ts == ts && call.usage == usage && call.tx_active && call.timer_refreshed.age(now) >= REFRESH_TIMESLOTS {
+                call.timer_refreshed = now;
+                Some((call_id, call.dest_gssi))
+            } else {
+                None
+            }
+        });
+        let Some((call_id, gssi)) = refresh else {
+            return;
+        };
+        let pdu = DInfo {
+            call_identifier: call_id,
+            reset_call_time_out_timer_t310_: true,
+            poll_request: false,
+            new_call_identifier: None,
+            call_time_out: Some(CallTimeout::T5m as u64),
+            call_time_out_set_up_phase_t301_t302_: None,
+            call_ownership: None,
+            modify: None,
+            call_status: None,
+            temporary_address: None,
+            notification_indicator: None,
+            poll_response_percentage: None,
+            poll_response_number: None,
+            dtmf: None,
+            facility: None,
+            poll_response_addresses: None,
+            proprietary: None,
+        };
+        let mut sdu = BitBuffer::new_autoexpand(48);
+        pdu.to_bitbuf(&mut sdu).expect("Failed to serialize DInfo timer renewal");
+        sdu.seek(0);
+        tracing::info!("CMCE: renewing radio T310 for active call_id={} gssi={} ts={}", call_id, gssi, ts);
+        queue.push_back(Self::build_sapmsg_stealing(sdu, TetraAddress::new(gssi, SsiType::Gssi), ts));
     }
 
     /// Handle network-initiated group call start
@@ -1496,6 +1564,7 @@ impl CcBsSubentity {
                 usage,
                 tx_active: true,
                 hangtime_start: None,
+                timer_refreshed: self.dltime,
                 brew_uuid: Some(brew_uuid),
             },
         );

@@ -60,6 +60,8 @@ pub struct UmacBs {
     /// Timestamp of last received UL voice frame per timeslot (0-indexed: ts1..ts4).
     /// Used to detect UL inactivity when a radio disappears mid-transmission.
     last_ul_voice: [Option<TdmaTime>; 4],
+    /// Coalesce voice activity reports to one per multiframe and direction.
+    activity_reported: [[Option<(u8, TdmaTime)>; 4]; 2],
 }
 
 struct PendingStch {
@@ -87,6 +89,7 @@ impl UmacBs {
             // event_label_store: EventLabelStore::new(),
             channel_scheduler: BsChannelScheduler::new(scrambling_code, precomps),
             last_ul_voice: [None; 4],
+            activity_reported: [[None; 4]; 2],
         }
     }
 
@@ -1245,6 +1248,24 @@ impl UmacBs {
         panic!()
     }
 
+    fn report_circuit_activity(&mut self, queue: &mut MessageQueue, direction: Direction, ts: u8) {
+        let Some(usage) = self.channel_scheduler.circuit_usage(direction, ts) else {
+            return;
+        };
+        let dir_idx = if direction == Direction::Dl { 0 } else { 1 };
+        let previous = &mut self.activity_reported[dir_idx][ts as usize - 1];
+        if previous.is_some_and(|(last_usage, at)| last_usage == usage && at.age(self.dltime) < 18 * 4) {
+            return;
+        }
+        *previous = Some((usage, self.dltime));
+        queue.push_back(SapMsg {
+            sap: Sap::Control,
+            src: TetraEntity::Umac,
+            dest: TetraEntity::Cmce,
+            msg: SapMsgInner::CmceCallControl(CallControl::CircuitActivity { direction, ts, usage }),
+        });
+    }
+
     fn rx_tmd_prim(&mut self, queue: &mut MessageQueue, message: SapMsg) {
         tracing::trace!("rx_tmd_prim");
 
@@ -1259,6 +1280,7 @@ impl UmacBs {
                     self.last_ul_voice[ts as usize - 1] = Some(self.dltime);
                 }
                 if self.channel_scheduler.circuit_is_active(Direction::Dl, ts) {
+                    self.report_circuit_activity(queue, Direction::Dl, ts);
                     self.channel_scheduler.dl_schedule_tmd(ts, prim.data);
                 } else {
                     tracing::warn!(
@@ -1273,6 +1295,10 @@ impl UmacBs {
             SapMsgInner::TmdCircuitDataInd(prim) => {
                 let ts = prim.ts;
                 let data = prim.data;
+
+                if self.channel_scheduler.circuit_is_active(Direction::Ul, ts) {
+                    self.report_circuit_activity(queue, Direction::Ul, ts);
+                }
 
                 // Track last UL voice frame time for inactivity detection
                 if (1..=4).contains(&ts) {
@@ -1531,7 +1557,7 @@ impl UmacBs {
             }
 
             // UlInactivityTimeout is UMAC→CMCE only, UMAC won't receive it back
-            CallControl::UlInactivityTimeout { .. } => {}
+            CallControl::UlInactivityTimeout { .. } | CallControl::CircuitActivity { .. } => {}
 
             // NetworkCall* are for CMCE ↔ Brew, not UMAC (for now)
             CallControl::NetworkCallStart { .. } | CallControl::NetworkCallReady { .. } | CallControl::NetworkCallEnd { .. } => {

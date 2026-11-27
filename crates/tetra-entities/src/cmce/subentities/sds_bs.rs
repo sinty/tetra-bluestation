@@ -137,7 +137,11 @@ impl SdsBsSubentity {
             len_bits
         );
 
-        if !self.config.state_read().subscribers.is_registered(dest_ssi) {
+        // ПРАВКА R2BMP: групповой адрес зарегистрированным не бывает никогда,
+        // поэтому проверка применима только к адресу отдельной рации. Без этого
+        // нельзя разослать дежурную строку на экраны (широковещательный
+        // 0x00FFFFFF, протокол 220) — так это делает FlowStation.
+        if !dest_is_group && !self.config.state_read().subscribers.is_registered(dest_ssi) {
             tracing::warn!("SDS: dest ISSI {} from Control is not locally registered, dropping", dest_ssi);
             return false;
         }

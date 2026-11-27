@@ -76,4 +76,7 @@ pub enum CallControl {
     /// UL inactivity detected on a traffic timeslot — no voice frames received
     /// for the timeout period. Sent by UMAC to CMCE.
     UlInactivityTimeout { ts: u8 },
+    /// Accepted voice on an allocated circuit; UMAC -> CMCE. The usage marker
+    /// prevents a queued report from renewing a different allocation of the slot.
+    CircuitActivity { direction: Direction, ts: u8, usage: u8 },
 }

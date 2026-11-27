@@ -1,4 +1,4 @@
-use std::collections::VecDeque;
+use std::collections::{HashSet, VecDeque};
 
 use tetra_core::{Direction, TdmaTime, TimeslotAllocator, TimeslotOwner, frames, multiframes};
 use tetra_pdus::cmce::structs::cmce_circuit::CmceCircuit;
@@ -17,6 +17,74 @@ pub enum CircuitErr {
     CircuitNotActive,
 }
 
+#[cfg(test)]
+mod activity_tests {
+    use super::*;
+
+    const TIMEOUT: i32 = 6 * 60 * 18 * 4;
+
+    fn closes(tasks: Option<Vec<CircuitMgrCmd>>) -> Vec<u16> {
+        tasks
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|task| match task {
+                CircuitMgrCmd::SendClose(id, _) => Some(id),
+                _ => None,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn inactivity_requests_one_owner_driven_close() {
+        let mut mgr = CircuitMgr::new();
+        let c = mgr.allocate_circuit(Direction::Both, CommunicationType::P2Mp).unwrap().clone();
+        let idle = c.ts_created.add_timeslots(TIMEOUT + 4);
+        assert_eq!(closes(mgr.tick_start(idle)), vec![c.call_id]);
+        assert!(
+            mgr.is_active_dir(c.ts, Direction::Dl),
+            "owner must transmit D-RELEASE before closing"
+        );
+        assert!(closes(mgr.tick_start(idle.add_timeslots(4))).is_empty());
+        assert!(!mgr.record_activity(Direction::Dl, c.ts, c.usage), "expiry already handed to owner");
+        mgr.close_circuit(c.direction, c.ts).unwrap();
+        assert!(!mgr.is_active_dir(c.ts, Direction::Dl));
+    }
+
+    #[test]
+    fn stale_usage_cannot_renew_reallocated_slot() {
+        let mut mgr = CircuitMgr::new();
+        let old = mgr.allocate_circuit(Direction::Both, CommunicationType::P2Mp).unwrap().clone();
+        mgr.close_circuit(Direction::Both, old.ts).unwrap();
+        let new = mgr.allocate_circuit(Direction::Both, CommunicationType::P2Mp).unwrap().clone();
+        mgr.tick_start(new.ts_created.add_timeslots(TIMEOUT - 4));
+        assert!(!mgr.record_activity(Direction::Dl, old.ts, old.usage));
+        assert!(!mgr.record_activity(Direction::Dl, 0, new.usage));
+        assert_eq!(closes(mgr.tick_start(new.ts_created.add_timeslots(TIMEOUT + 4))), vec![new.call_id]);
+    }
+
+    #[test]
+    fn uplink_only_activity_does_not_renew_downlink_on_same_slot() {
+        let mut mgr = CircuitMgr::new();
+        let dl = mgr.allocate_circuit(Direction::Dl, CommunicationType::P2Mp).unwrap().clone();
+        let ul = mgr.allocate_circuit(Direction::Ul, CommunicationType::P2Mp).unwrap().clone();
+        assert_eq!(dl.ts, ul.ts);
+        mgr.tick_start(dl.ts_created.add_timeslots(TIMEOUT - 4));
+        assert!(mgr.record_activity(Direction::Ul, ul.ts, ul.usage));
+        assert_eq!(closes(mgr.tick_start(dl.ts_created.add_timeslots(TIMEOUT + 4))), vec![dl.call_id]);
+    }
+
+    #[test]
+    fn voice_renews_inactivity_without_moving_late_entry_clock() {
+        let mut mgr = CircuitMgr::new();
+        let c = mgr.allocate_circuit(Direction::Both, CommunicationType::P2Mp).unwrap().clone();
+        mgr.tick_start(c.ts_created.add_timeslots(TIMEOUT - 4));
+        assert!(mgr.record_activity(Direction::Dl, c.ts, c.usage));
+        assert!(closes(mgr.tick_start(c.ts_created.add_timeslots(TIMEOUT + 4))).is_empty());
+        assert_eq!(mgr.dl[c.ts as usize - 1].as_ref().unwrap().ts_created, c.ts_created);
+        assert_eq!(closes(mgr.tick_start(c.ts_created.add_timeslots(2 * TIMEOUT + 4))), vec![c.call_id]);
+    }
+}
+
 pub enum CircuitMgrCmd {
     SendDSetup(CallId, u8, u8), // call id, usage number, timeslot
     SendClose(CallId, CmceCircuit),
@@ -29,6 +97,12 @@ pub struct CircuitMgr {
     pub dl: [Option<CmceCircuit>; 4],
     /// Holds any Ul-only circuits, with no recipients on this cell
     pub ul_only: [Option<CmceCircuit>; 4],
+
+    /// Voice activity is separate from creation time, which also drives late entry.
+    dl_activity: [Option<TdmaTime>; 4],
+    ul_only_activity: [Option<TdmaTime>; 4],
+    /// CMCE owns teardown; request expiry once while its D-RELEASE drains.
+    expiry_requested: HashSet<CallId>,
 
     /// Data blocks queued to be transmitted, per timeslot
     pub tx_data: [VecDeque<Vec<u8>>; 4],
@@ -45,6 +119,9 @@ impl CircuitMgr {
             dltime: TdmaTime::default(),
             dl: [None, None, None, None],
             ul_only: [None, None, None, None],
+            dl_activity: [None; 4],
+            ul_only_activity: [None; 4],
+            expiry_requested: HashSet::new(),
             tx_data: [VecDeque::new(), VecDeque::new(), VecDeque::new(), VecDeque::new()],
             next_call_identifier: 4,
             next_usage_number: 4,
@@ -211,10 +288,18 @@ impl CircuitMgr {
                     tracing::warn!("Closing Dl+Ul circuit on ts {} while Ul-only circuit exists", ts);
                 }
                 let circuit = self.dl[ts as usize - 1].take();
+                self.dl_activity[ts as usize - 1] = None;
+                if let Some(circuit) = &circuit {
+                    self.expiry_requested.remove(&circuit.call_id);
+                }
                 circuit.ok_or(CircuitErr::CircuitNotActive)
             }
             Direction::Ul => {
                 let circuit = self.ul_only[ts as usize - 1].take();
+                self.ul_only_activity[ts as usize - 1] = None;
+                if let Some(circuit) = &circuit {
+                    self.expiry_requested.remove(&circuit.call_id);
+                }
                 circuit.ok_or(CircuitErr::CircuitNotActive)
             }
             _ => panic!(),
@@ -241,10 +326,14 @@ impl CircuitMgr {
                     tracing::warn!("CircuitMgr::create had pending tx_data on Dl {}", ts);
                     self.tx_data[ts as usize - 1].clear();
                 }
+                self.expiry_requested.remove(&circuit.call_id);
+                self.dl_activity[ts as usize - 1] = Some(self.dltime);
                 self.dl[ts as usize - 1] = Some(circuit);
                 Ok(self.dl[ts as usize - 1].as_ref().unwrap())
             }
             Direction::Ul => {
+                self.expiry_requested.remove(&circuit.call_id);
+                self.ul_only_activity[ts as usize - 1] = Some(self.dltime);
                 self.ul_only[ts as usize - 1] = Some(circuit);
                 Ok(self.ul_only[ts as usize - 1].as_ref().unwrap())
             }
@@ -271,29 +360,53 @@ impl CircuitMgr {
         }
     }
 
-    /// Closes any circuits that have expired.
-    /// Safety timeout: 6 minutes (beyond the 5-minute call timeout T5m).
-    /// Active calls are cleaned up earlier by CMCE hangtime/release logic.
-    fn close_expired_circuits(&mut self, mut tasks: Option<Vec<CircuitMgrCmd>>) -> Option<Vec<CircuitMgrCmd>> {
-        const CIRCUIT_EXPIRY_TIMESLOTS: i32 = 6 * 60 * 18 * 4; // 6 minutes
+    /// Refresh only the allocation that accepted voice, not a newer user of the slot.
+    pub fn record_activity(&mut self, dir: Direction, ts: u8, usage: u8) -> bool {
+        if !(1..=4).contains(&ts) || !matches!(dir, Direction::Dl | Direction::Ul) {
+            return false;
+        }
+        let idx = ts as usize - 1;
+        if let Some(circuit) = &self.dl[idx] {
+            if circuit.usage == usage && (dir == Direction::Dl || circuit.direction == Direction::Both) {
+                if self.expiry_requested.contains(&circuit.call_id) {
+                    return false;
+                }
+                self.dl_activity[idx] = Some(self.dltime);
+                return true;
+            }
+        }
+        if dir == Direction::Ul {
+            if let Some(circuit) = &self.ul_only[idx] {
+                if circuit.usage == usage && !self.expiry_requested.contains(&circuit.call_id) {
+                    self.ul_only_activity[idx] = Some(self.dltime);
+                    return true;
+                }
+            }
+        }
+        false
+    }
 
-        let mut to_close: Vec<_> = self
-            .dl
-            .iter()
-            .filter_map(|circuit| circuit.as_ref())
-            .filter(|circuit| circuit.ts_created.age(self.dltime) > CIRCUIT_EXPIRY_TIMESLOTS)
-            .map(|circuit| (circuit.direction, circuit.ts, circuit.call_id))
-            .collect();
-        to_close.extend(
-            self.ul_only
-                .iter()
-                .filter_map(|circuit| circuit.as_ref())
-                .filter(|circuit| circuit.ts_created.age(self.dltime) > CIRCUIT_EXPIRY_TIMESLOTS)
-                .map(|circuit| (circuit.direction, circuit.ts, circuit.call_id)),
-        );
-        for (dir, ts, call_id) in to_close {
-            let circuit = self.close_circuit(dir, ts).unwrap(); // TODO FIXME not so sure about this one
-            tasks.get_or_insert_with(Vec::new).push(CircuitMgrCmd::SendClose(call_id, circuit));
+    /// Request cleanup after six minutes without accepted voice. Busy circuits can
+    /// outlive their original allocation across speaker changes. CMCE performs the
+    /// actual close so UMAC, Brew and the timeslot allocator stay in sync.
+    fn close_expired_circuits(&mut self, mut tasks: Option<Vec<CircuitMgrCmd>>) -> Option<Vec<CircuitMgrCmd>> {
+        const CIRCUIT_INACTIVITY_TIMESLOTS: i32 = 6 * 60 * 18 * 4;
+        let mut to_close = Vec::new();
+        for (circuits, activity) in [(&self.dl, &self.dl_activity), (&self.ul_only, &self.ul_only_activity)] {
+            for (idx, circuit) in circuits.iter().enumerate() {
+                if let Some(circuit) = circuit {
+                    let last_activity = activity[idx].unwrap_or(circuit.ts_created);
+                    if last_activity.age(self.dltime) > CIRCUIT_INACTIVITY_TIMESLOTS && !self.expiry_requested.contains(&circuit.call_id) {
+                        to_close.push(circuit.clone());
+                    }
+                }
+            }
+        }
+        for circuit in to_close {
+            self.expiry_requested.insert(circuit.call_id);
+            tasks
+                .get_or_insert_with(Vec::new)
+                .push(CircuitMgrCmd::SendClose(circuit.call_id, circuit));
         }
         tasks
     }
@@ -310,6 +423,9 @@ impl CircuitMgr {
             // Late entry: resend D-SETUP every 5 seconds
             for circuit in self.dl.iter() {
                 if let Some(circuit) = circuit {
+                    if self.expiry_requested.contains(&circuit.call_id) {
+                        continue;
+                    }
                     let age = circuit.ts_created.age(dltime);
 
                     // Send D-SETUP for the initial frame + 1 backup frame after circuit creation.
