@@ -1077,23 +1077,35 @@ impl UmacBs {
 
         // Extract sdu and parse pdu
         let SapMsgInner::TmvUnitdataInd(prim) = &mut message.msg else {
-            panic!()
+            tracing::warn!("Discarding MAC-U-BLCK: unexpected message type");
+            return;
         };
 
-        let _pdu = match MacUBlck::from_bitbuf(&mut prim.pdu) {
+        let pdu = match MacUBlck::from_bitbuf(&mut prim.pdu) {
             Ok(pdu) => {
                 tracing::debug!("<- {:?}", pdu);
                 pdu
             }
             Err(e) => {
-                tracing::warn!("Failed parsing MacUBlck: {:?} {}", e, prim.pdu.dump_bin());
+                prim.pdu.seek(prim.pdu.get_len());
+                tracing::warn!("Discarding MAC-U-BLCK: failed to parse header: {:?}", e);
                 return;
             }
         };
 
-        // Handle reservation if present
-        // TODO implement slightly different handling since enum is not the same.
-        unimplemented!();
+        // This BS does not assign or resolve event labels. Without a label-to-
+        // subscriber mapping, neither the SDU nor its reservation request can be
+        // attributed to a subscriber. Discard the entire block without forwarding
+        // its payload or granting capacity.
+        // Do not convert reservation_req to the ordinary ReservationRequirement:
+        // MAC-U-BLCK gives the highest values different meanings (15: no reservation).
+        prim.pdu.seek(prim.pdu.get_len());
+        tracing::warn!(
+            "Discarding MAC-U-BLCK: event-label addressing is not supported (label={}, reservation_req={}, encrypted={})",
+            pdu.event_label,
+            pdu.reservation_req,
+            pdu.encrypted
+        );
     }
 
     fn rx_ul_tma_unitdata_req(&mut self, _queue: &mut MessageQueue, message: SapMsg) {

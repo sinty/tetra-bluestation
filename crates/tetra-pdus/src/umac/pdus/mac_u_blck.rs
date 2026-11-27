@@ -20,10 +20,15 @@ impl MacUBlck {
     pub fn from_bitbuf(buf: &mut BitBuffer) -> Result<Self, PduParseErr> {
         // required constant mac_pdu_type
         let mac_pdu_type = buf.read_field(2, "mac_pdu_type")?;
-        assert!(mac_pdu_type == 3);
+        if mac_pdu_type != 3 {
+            return Err(PduParseErr::InvalidPduType {
+                expected: 3,
+                found: mac_pdu_type,
+            });
+        }
         // required constant supp_pdu_subtype
         let supp_pdu_subtype = buf.read_field(1, "supp_pdu_subtype")?;
-        assert!(supp_pdu_subtype == 0);
+        tetra_core::expect_value!(supp_pdu_subtype, 0)?;
         let fill_bits = buf.read_field(1, "fill_bits")? != 0;
         let encrypted = buf.read_field(1, "encrypted")? != 0;
         let event_label = buf.read_field(10, "event_label")? as u16;
