@@ -135,7 +135,7 @@ function render(s) {
   $("last-update").textContent = `Обновлено ${hhmmss(Date.now() / 1000)}${demo ? " · демонстрационные данные" : ""}`;
 }
 function drawMetrics() {
-  const m = state.system || {}, host = state.host_now || {};
+  const m = state.system || {}, host = state.host_now || {}, pluto = state.temp_now || {};
   function percent(id, value) {
     $(id).innerHTML = value == null ? "—" : Number(value).toFixed(0) + "<small>%</small>";
     $(id + "-bar").style.width = (value == null ? 0 : Math.max(0, Math.min(100,value))) + "%";
@@ -145,6 +145,9 @@ function drawMetrics() {
   $("m-temp").innerHTML = host.cpu == null ? "—" : Number(host.cpu).toFixed(1) + "<small>°C</small>";
   $("m-temp").className = "metric-value " + (host.cpu >= 80 ? "hot" : host.cpu >= 70 ? "warm" : "");
   $("m-fan").textContent = host.fan == null ? "Датчик не передал данные" : `Вентилятор: ${host.fan} / ${host.fan_max}`;
+  $("m-pluto").innerHTML = pluto.rf == null ? "—" : Number(pluto.rf).toFixed(1) + "<small>°C</small>";
+  $("m-pluto").className = "metric-value " + (pluto.rf >= 80 ? "hot" : pluto.rf >= 70 ? "warm" : "");
+  $("m-pluto-soc").textContent = pluto.soc == null ? "Zynq: —" : `Zynq: ${Number(pluto.soc).toFixed(1)} °C`;
   percent("m-ram", m.mem_total ? 100 * m.mem_used / m.mem_total : null);
   $("m-ram-note").textContent = m.mem_total ? `${size(m.mem_used)} / ${size(m.mem_total)}` : "Нет данных о памяти";
   percent("m-disk", m.disk_total ? 100 * m.disk_used / m.disk_total : null);
@@ -225,21 +228,42 @@ function drawTemps() {
   $("h-cpu").className=tempClass(host.cpu);
   $("h-fan").textContent=host.fan==null?"—":host.fan===0?"Выкл.":`${host.fan} / ${host.fan_max}`;
   drawChart($("hchart"),$("h-range"),state.host_temps||[],["cpu"]);
-  if (!state.host_now) $("h-range").textContent="На этом хосте нет данных датчика";
+  if (!state.host_now && !state.host_temps?.length) $("h-range").textContent="На этом хосте нет данных датчика";
 }
 function drawChart(svg,range,pts,keys) {
-  const vals=pts.flatMap(p=>keys.map(k=>p[k])).filter(v=>v!=null);
-  if(pts.length<2||!vals.length){svg.innerHTML="";range.textContent="Недостаточно измерений для графика";return;}
+  const panel=svg.closest(".panel"), scale=panel.querySelector(".chart-scale"), time=panel.querySelector(".chart-time");
+  pts=pts.filter(p=>Number.isFinite(p.ts)).slice().sort((a,b)=>a.ts-b.ts);
+  const vals=pts.flatMap(p=>keys.map(k=>p[k])).filter(Number.isFinite);
+  if(!vals.length){svg.innerHTML="";scale.textContent="";time.textContent="";range.textContent="Нет измерений температуры";return;}
   const W=320,H=90,PAD=6;
   let lo=Math.min(...vals),hi=Math.max(...vals);
-  if(hi-lo<4){const m=(hi+lo)/2;lo=m-2;hi=m+2;}
+  const margin=Math.max(2,(hi-lo)*.1);lo=Math.floor(lo-margin);hi=Math.ceil(hi+margin);
   const t0=pts[0].ts,t1=pts[pts.length-1].ts;
-  const x=p=>PAD+(W-2*PAD)*(t1===t0?1:(p.ts-t0)/(t1-t0));
+  const x=p=>t1===t0?W/2:PAD+(W-2*PAD)*(p.ts-t0)/(t1-t0);
   const y=v=>PAD+(H-2*PAD)*(1-(v-lo)/(hi-lo));
-  const line=k=>pts.filter(p=>p[k]!=null).map(p=>x(p).toFixed(1)+","+y(p[k]).toFixed(1)).join(" ");
-  svg.innerHTML=[hi,(lo+hi)/2,lo].map(v=>`<line class="grid" x1="0" x2="320" y1="${y(v)}" y2="${y(v)}"/>`).join("")+keys.map(k=>`<polyline class="${k}" points="${line(k)}"/>`).join("");
+  const deltas=pts.slice(1).map((p,i)=>p.ts-pts[i].ts).filter(d=>d>0).sort((a,b)=>a-b);
+  const gap=deltas.length?deltas[Math.floor(deltas.length/2)]*2.5:Infinity;
+  const labels={rf:"Радиотракт AD9363",soc:"Кристалл Zynq",cpu:"Процессор"};
+  const series=key=>{
+    const segments=[];let segment=[];
+    for(const p of pts){
+      if(!Number.isFinite(p[key])||(segment.length&&p.ts-segment[segment.length-1].ts>gap)){
+        if(segment.length)segments.push(segment);segment=[];
+      }
+      if(Number.isFinite(p[key]))segment.push(p);
+    }
+    if(segment.length)segments.push(segment);
+    return segments.map(points=>points.length===1
+      ? `<circle class="sample ${key}" cx="${x(points[0]).toFixed(1)}" cy="${y(points[0][key]).toFixed(1)}" r="2.5"><title>${labels[key]} · ${points[0][key].toFixed(1)} °C</title></circle>`
+      : `<polyline class="${key}" points="${points.map(p=>x(p).toFixed(1)+","+y(p[key]).toFixed(1)).join(" ")}"><title>${labels[key]}</title></polyline>`).join("");
+  };
+  svg.innerHTML=[hi,(lo+hi)/2,lo].map(v=>`<line class="grid" x1="0" x2="320" y1="${y(v)}" y2="${y(v)}"/>`).join("")+keys.map(series).join("");
+  scale.innerHTML=[hi,(lo+hi)/2,lo].map(v=>`<span>${v.toFixed(1)}°</span>`).join("");
+  const clock=ts=>new Date(ts*1000).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",hour12:false});
+  time.innerHTML=[t0,(t0+t1)/2,t1].map(ts=>`<span>${clock(ts)}</span>`).join("");
   const mins=Math.round((t1-t0)/60);
-  range.textContent=`${lo.toFixed(1)}–${hi.toFixed(1)} °C · ${mins<60?mins+" мин":Math.round(mins/60)+" ч"} · ${pts.length} измерений`;
+  const duration=mins<60?mins+" мин":(mins/60).toFixed(1)+" ч";
+  range.textContent=`Измерений: ${pts.length} · ${pts.length===1?"ожидаем следующего":duration} · обновлено ${hhmmss(t1)}`;
 }
 function result(id,text,ok) { $(id).className="result"+(ok==null?"":ok?" ok":" bad"); $(id).textContent=text; }
 function sendCommand(req,type,waiting) {

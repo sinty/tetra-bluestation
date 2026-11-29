@@ -62,7 +62,7 @@ h1 { margin: 4px 0; font-size: 1.8rem; letter-spacing: -.04em; font-weight: 650;
 .button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .button.danger { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
 .button:not(:disabled):hover { filter: brightness(1.12); }
-.metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.metrics { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
 .metric { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 17px 19px 15px; background: var(--panel); }
 .metric-top { display: flex; justify-content: space-between; align-items: center; color: var(--dim); font-size: .875rem; gap: 8px; }
 .metric-top svg { color: var(--muted); width: 18px; height: 18px; }
@@ -181,7 +181,18 @@ tr.current td:first-child { box-shadow: inset 2px 0 var(--ok); }
 .subscriber-call { display: flex; align-items: center; gap: 9px; font-weight: 550; }
 .subscriber-call svg { width: 15px; height: 18px; color: var(--muted); }
 .registration { font-size: .8125rem; color: var(--ok); display: inline-flex; align-items: center; gap: 7px; }
-.temperature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.temperature-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-bottom: 22px; }
+.temperature-grid > .panel { min-width: 0; }
+.temperature-plot { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: 110px auto; gap: 6px 8px; margin: 10px 20px 0; }
+.temperature-plot .chart { width: 100%; height: 110px; margin: 0; }
+.temperature-plot .chart :is(polyline, circle, line) { vector-effect: non-scaling-stroke; }
+.chart-scale { display: flex; flex-direction: column; justify-content: space-between; text-align: right; padding: 3px 0; }
+.chart-scale, .chart-time { color: var(--muted); font-size: .6875rem; font-variant-numeric: tabular-nums; }
+.chart-time { grid-column: 2; display: flex; justify-content: space-between; gap: 8px; min-height: 16px; }
+.chart .sample { stroke: none; }
+.chart .sample.rf { fill: var(--accent); }
+.chart .sample.soc { fill: var(--blue); }
+.chart .sample.cpu { fill: var(--ok); }
 .temps { display: flex; gap: 26px; padding: 0 20px 8px; }
 .t-val { display: block; font-size: 1.375rem; font-weight: 550; font-variant-numeric: tabular-nums; }
 .t-cap { color: var(--dim); display: flex; align-items: center; gap: 6px; font-size: .75rem; margin-top: 3px; }
@@ -214,7 +225,7 @@ tr.current td:first-child { box-shadow: inset 2px 0 var(--ok); }
 .footer-brand { color: var(--dim); font-weight: 650; letter-spacing: .03em; margin-right: 5px; }
 body.simple .metrics, body.simple .radio-strip, body.simple .sidebar, body.simple .temperature-grid, body.simple .subscribers-panel { display: none; }
 body.simple .dashboard { display: block; }
-body[data-view=live] .metrics, body[data-view=live] .radio-strip, body[data-view=live] .sidebar, body[data-view=live] .content > :not(.caller) { display: none; }
+body[data-view=live] .metrics, body[data-view=live] .radio-strip, body[data-view=live] .temperature-grid, body[data-view=live] .sidebar, body[data-view=live] .content > :not(.caller) { display: none; }
 body[data-view=live] .dashboard { display: block; }
 body[data-view=live] .caller { margin-top: 40px; }
 body[data-view=live] .caller-main { padding: 60px 45px; gap: 30px; }
@@ -231,7 +242,7 @@ body[data-view=logs] .overview-only, body[data-view=admin] .overview-only { disp
   .connection { font-size: .75rem; }
   .shell { padding: 24px; }
   .dashboard { grid-template-columns: 250px minmax(0, 1fr); gap: 18px; }
-  .metrics { gap: 10px; }
+  .metrics { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .metric { padding: 14px; }
   .metric-top { font-size: .8125rem; }
   .radio-strip { gap: 12px; padding: 14px; }
@@ -242,7 +253,6 @@ body[data-view=logs] .overview-only, body[data-view=admin] .overview-only { disp
   .caller-identity h2 { font-size: 1.6rem; }
   .caller-avatar { width: 42px; height: 42px; }
   .caller-target strong, .caller-duration strong { font-size: 1.4rem; }
-  .temperature-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
   .header { flex-wrap: wrap; gap: 0; padding: 16px 20px 0; }
@@ -268,7 +278,7 @@ body[data-view=logs] .overview-only, body[data-view=admin] .overview-only { disp
   .connection { font-size: 0; gap: 0; }
   .connection .dot { width: 7px; height: 7px; }
   .theme-control select { padding-top: 7px; padding-bottom: 7px; }
-  .nav { gap: 0; justify-content: space-between; height: 50px; }
+  .nav { gap: 0; justify-content: space-between; height: 50px; min-width: 0; overflow-x: auto; }
   .nav-button { padding: 0 7px; font-size: .8125rem; gap: 5px; }
   .nav-button svg { width: 14px; height: 14px; }
   .shell { padding: 22px 14px 16px; }
@@ -283,7 +293,6 @@ body[data-view=logs] .overview-only, body[data-view=admin] .overview-only { disp
   #simple svg { display: none; }
   .metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
   .metric { padding: 13px; }
-  .metric:last-child { grid-column: 1 / -1; }
   .metric-value { font-size: 1.65rem; }
   .radio-strip { grid-template-columns: 1fr 1fr; padding: 14px; }
   .radio-strip > div:first-child { display: none; }

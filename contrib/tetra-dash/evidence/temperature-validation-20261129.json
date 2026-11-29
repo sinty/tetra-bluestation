@@ -1,0 +1,69 @@
+{
+  "release": "20261129T091643Z",
+  "status": "deployed",
+  "server_tests": {
+    "passed": 31,
+    "output": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.165s\n\nOK\n"
+  },
+  "browser": {
+    "checks": [
+      "Real frontend renders both Pluto sensors and CPU, chart scales and timestamps above activity",
+      "Responsive layout has no horizontal overflow at 1440, 1024, 768, 390 and 320 pixels",
+      "Dark/light themes, simple view and section navigation preserve expected visibility",
+      "Empty, single-point and constant histories, missing sensors and gaps render without invented zero readings or joined gaps"
+    ],
+    "edge": {
+      "empty": true,
+      "single": true,
+      "gaps": true,
+      "constant": true,
+      "missing": true
+    },
+    "javascript_errors": []
+  },
+  "deployed_files_sha256": {
+    "dash.css": "e3386e24a3f5665db7e2f3699cc8720f925e7ce71e4231a2fad9fa780348b83d",
+    "dash.js": "9067e1b019018fc7c766b6f683a3b9590d42512670f5073b4448b6d53277f0f8",
+    "system_metrics.py": "f62e16e0f5212ca59c9773402709f7d652f48b5e0016e399dc43a8599dcb7bc5",
+    "tetra_dash.py": "ba8eb21ec0c6c8e60586d5e2397f3741c7a89e4d4151dc34ed95d3aaa8578b19",
+    "dash.html": "192ddcc14f523d60374a89a8b94e2903a4d07bb888d2bc58ec78a546a1c2b08a"
+  },
+  "server_restart": false,
+  "panel_pid_before": "122466",
+  "panel_pid_after": "122466",
+  "station_pid_before": "777",
+  "station_pid_after": "777",
+  "station_binary_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+  "station_configuration_unchanged": true,
+  "dashboard_configuration_unchanged": true,
+  "http_checks": {
+    "/": 200,
+    "/dash.css": 200,
+    "/dash.js": 200,
+    "unauthenticated": 401
+  },
+  "live_temperatures": {
+    "pluto": {
+      "ts": 1795943765.255023,
+      "rf": 42.1,
+      "soc": 63.7
+    },
+    "host": {
+      "ts": 1795943758.8190243,
+      "cpu": 50.1,
+      "fan": 1,
+      "fan_max": 4
+    }
+  },
+  "history": {
+    "temps": {
+      "points": 720,
+      "span_hours": 15.67
+    },
+    "host_temps": {
+      "points": 720,
+      "span_hours": 15.65
+    }
+  },
+  "credentials_and_private_management_addresses_included": false
+}
