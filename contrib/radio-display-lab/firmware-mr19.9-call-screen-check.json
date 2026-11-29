@@ -1,0 +1,73 @@
+{
+  "scope": "Static branch/pointer checks, not firmware execution or an RF experiment",
+  "image_sha256": "db6290ae598436e2e568eda0a2604ef349ed1675f71dca1889abd7e73dc46a88",
+  "verified_branches": 31,
+  "verified_selected_words": 19,
+  "group_label_formatter": "0x1c0e70",
+  "contact_lookup": "0x128c6c",
+  "contact_name_copy": "0x128360 -> 0x1266b8",
+  "numeric_fallback": "0x20436c / 0x204320 -> 0x203a08",
+  "name_precision_in_this_branch": 12,
+  "display_option": {
+    "runtime_offset": "0x212",
+    "group_values": [
+      1,
+      2
+    ],
+    "private_values": [
+      1,
+      3
+    ],
+    "named_mapping": "Consistent with CPS PTT ID; DBF offset mapping not independently decoded"
+  },
+  "limits": [
+    "Installed MR15.2 not analyzed",
+    "No exhaustive scan of indirect writers or all vendor extensions",
+    "No established external-name injection path",
+    "No patch or radio programming performed"
+  ],
+  "dsp_string_origin": {
+    "scope": "Static table/instruction checks; not DSP emulation or an RF test",
+    "segment_sha256": "ecdef80ec060fcd1ddd5cd83042de726de90d6017332d6463010d17fcb416469",
+    "cinit_records": 2520,
+    "runtime_digit_table": "0xc307ed78",
+    "digit_table_initializer": "0xc39d99e8",
+    "nibble_map": {
+      "0": "0",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "a": "*",
+      "b": "#",
+      "c": "+",
+      "d": "?",
+      "e": "?",
+      "f": "?"
+    },
+    "numeric_converter": "0xc34bd260",
+    "numeric_mode_call": "0xc3117320",
+    "callsigns_representable_by_this_table": {
+      "R2BMP": false,
+      "RY3ACK": false,
+      "TESTA": false,
+      "2503492": true
+    },
+    "message_layout": {
+      "ergo_message_base": "SP+24",
+      "caller_address": "SP+60 = message+0x24",
+      "string_present": "SP+84 = message+0x3c",
+      "string_data": "SP+88 = message+0x40"
+    },
+    "limits": [
+      "Intervening TNCC dispatcher/context construction not exhaustively traced",
+      "Value loaded through 0xc3059bec is unresolved; no sentinel SSI is asserted",
+      "This numeric path does not exclude every vendor name mechanism"
+    ]
+  }
+}

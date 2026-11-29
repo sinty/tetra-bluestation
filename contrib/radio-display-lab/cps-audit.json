@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-28",
+  "source": "Read-only UI inspection of open unsaved R2BMP codeplug; no fresh radio read",
+  "write_performed": false,
+  "values": {
+    "TMO Voice Services/Voice Services Options/PTT ID": "Group & Private",
+    "Feature Flags/Home Mode Display": true,
+    "Feature Flags/SDS Remote Control": {
+      "value": false,
+      "editable": false
+    },
+    "Feature Flags/Status Remote Control": {
+      "value": false,
+      "editable": false
+    },
+    "Data Services/Remote Control/Always E2EE": true,
+    "Data Services/Remote Control/Controlled MT": true,
+    "Data Services/Remote Control/Controlling MT": true,
+    "Data Services/Remote Control/SDS Remote Control Services/Enable Display Management": false,
+    "Data Services/Remote Control/SDS Remote Control Services/SDS Remote Control PID": 224,
+    "Data Services/Remote Control/SDS Remote Control Services/Supported AT Commands": "Limited"
+  },
+  "authorized_issi_zero_semantics": "Not established by available help",
+  "remote_control_display_tested": false,
+  "tpi_support_or_license_gate_established": false
+}

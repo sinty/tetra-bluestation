@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-11-28T10:06:47.807235+00:00",
+  "port": "COM57",
+  "expected_issi": 2501206,
+  "baud": 9600,
+  "flow": "none",
+  "read_only": true,
+  "results": [],
+  "error": "Write timeout"
+}

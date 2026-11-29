@@ -1,0 +1,583 @@
+diff --git a/crates/tetra-core/src/typed_pdu_fields.rs b/crates/tetra-core/src/typed_pdu_fields.rs
+index 23803ae..0471ced 100644
+--- a/crates/tetra-core/src/typed_pdu_fields.rs
++++ b/crates/tetra-core/src/typed_pdu_fields.rs
+@@ -13,6 +13,10 @@ pub struct Type3FieldGeneric {
+     pub len: usize,
+     /// Up to 64 bits of data (later bits are discarded)
+     pub data: u64,
++    /// ПРАВКА R2BMP: полное содержимое элемента по одному биту на байт, когда оно
++    /// длиннее 64 бит и в `data` не помещается. Нужно для facility с SS-TPI:
++    /// имя говорящего занимает до 120 бит. Если задано, пишется оно, а не `data`.
++    pub bits: Option<Vec<u8>>,
+ }
+ 
+ /// Helper functions for dealing with type2, type3 and type4 fields for MLE, CMCE, MM and SNDCP PDUs.
+@@ -243,6 +247,7 @@ pub mod typed {
+             field_id: id,
+             len: len_bits,
+             data,
++            bits: None,
+         }))
+     }
+ 
+@@ -386,8 +391,15 @@ pub mod typed {
+             tracing::trace!("write_type3_generic field_present {}", buffer.dump_bin());
+             // Write mbit and 4-bit field ID, then write length, then the element itself
+             write_type34_header_generic(buffer, id);
+-            buffer.write_bits(elem.len as u64, 11);
+-            buffer.write_bits(elem.data, elem.len);
++            if let Some(bits) = &elem.bits {
++                buffer.write_bits(bits.len() as u64, 11);
++                for bit in bits {
++                    buffer.write_bit(*bit & 1);
++                }
++            } else {
++                buffer.write_bits(elem.len as u64, 11);
++                buffer.write_bits(elem.data, elem.len);
++            }
+         } else {
+             // Don't write anything (no mbit)
+             tracing::trace!("write_type3_generic no_field {}", buffer.dump_bin());
+diff --git a/crates/tetra-entities/src/cmce/cmce_bs.rs b/crates/tetra-entities/src/cmce/cmce_bs.rs
+index 1dbbc86..5347a17 100644
+--- a/crates/tetra-entities/src/cmce/cmce_bs.rs
++++ b/crates/tetra-entities/src/cmce/cmce_bs.rs
+@@ -101,6 +101,10 @@ impl TetraEntityTrait for CmceBs {
+                         let response = ControlResponse::SendSdsResponse { handle, success };
+                         cep.respond(response);
+                     }
++                    ControlCommand::SetTalkerName { handle, ssi, name } => {
++                        let success = self.cc.set_talker_name(ssi, &name);
++                        cep.respond(ControlResponse::SetTalkerNameResponse { handle, success });
++                    }
+                     _ => {
+                         panic!("Unsupported command {:?}", cmd);
+                     }
+diff --git a/crates/tetra-entities/src/cmce/subentities/cc_bs.rs b/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
+index 4e8159f..1c67836 100644
+--- a/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
++++ b/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
+@@ -10,6 +10,7 @@ use tetra_pdus::cmce::{
+         transmission_grant::TransmissionGrant,
+     },
+     fields::basic_service_information::BasicServiceInformation,
++    fields::ss_tpi,
+     pdus::{
+         d_call_proceeding::DCallProceeding, d_connect::DConnect, d_info::DInfo, d_release::DRelease, d_setup::DSetup,
+         d_tx_ceased::DTxCeased, d_tx_granted::DTxGranted, u_disconnect::UDisconnect, u_release::URelease, u_setup::USetup,
+@@ -53,8 +54,24 @@ pub struct CcBsSubentity {
+     /// Calls whose D-RELEASE has been sent and whose circuit teardown is deferred a few
+     /// frames so the stolen D-RELEASE transmits. These are no longer in active_calls.
+     releasing_calls: Vec<ReleasingCall>,
++    /// ПРАВКА R2BMP: имена абонентов для SS-TPI (номер -> позывной). Заполняет
++    /// панель командой SetTalkerName; имя уходит в эфир в facility элемента D-SETUP.
++    talker_names: HashMap<u32, String>,
++    /// ПРАВКА R2BMP: перебор вариантов кодирования SS-TPI, по одному на вызов.
++    /// Включается командой SetTalkerName с номером 0 и именем "probe".
++    tpi_probe: bool,
+ }
+ 
++/// ПРАВКА R2BMP: предел таблицы имён, чтобы она не росла без конца
++const TALKER_NAMES_MAX: usize = 8192;
++
++/// ПРАВКА R2BMP: сколько знаков имени уходит в эфир. D-SETUP обязан помещаться
++/// в один слот MCCH (268 бит): заголовок MAC с назначением канала занимает 78,
++/// на сам PDU остаётся 190. С именем из 8 знаков выходит 264 бита, из 9 — уже
++/// 272, и тогда UMAC откладывает пакет на следующий кадр бесконечно: вызов до
++/// раций не доходит вовсе (проверено в эфире 29.09.2026).
++const TALKER_NAME_AIR_MAX: usize = 8;
++
+ /// Origin of a group call
+ #[derive(Clone)]
+ enum CallOrigin {
+@@ -112,7 +129,42 @@ impl CcBsSubentity {
+             subscriber_groups: HashMap::new(),
+             group_listeners: HashMap::new(),
+             releasing_calls: Vec::new(),
++            talker_names: HashMap::new(),
++            tpi_probe: false,
++        }
++    }
++
++    /// ПРАВКА R2BMP: запомнить или стереть (пустое имя) позывной абонента
++    pub fn set_talker_name(&mut self, ssi: u32, name: &str) -> bool {
++        if ssi == 0 {
++            self.tpi_probe = name == "probe";
++            tracing::info!("CMCE: SS-TPI probe mode = {}", self.tpi_probe);
++            return true;
++        }
++        let name = ss_tpi::sanitize_mnemonic(name);
++        if name.is_empty() {
++            self.talker_names.remove(&ssi);
++            return true;
++        }
++        if self.talker_names.len() >= TALKER_NAMES_MAX && !self.talker_names.contains_key(&ssi) {
++            tracing::warn!("CMCE: talker name table is full, dropping name for {}", ssi);
++            return false;
+         }
++        self.talker_names.insert(ssi, name);
++        true
++    }
++
++    /// ПРАВКА R2BMP: facility с SS-TPI INFORM для говорящего, если его имя известно
++    fn tpi_facility(&self, ssi: u32, call_id: u16) -> Option<tetra_core::typed_pdu_fields::Type3FieldGeneric> {
++        if self.tpi_probe {
++            let variant = (call_id % ss_tpi::PROBE_VARIANTS as u16) as u8 + 1;
++            let name = self.talker_names.get(&ssi)?;
++            tracing::info!("CMCE: SS-TPI probe variant {} for {} call_id={}", variant, ssi, call_id);
++            return ss_tpi::build_tpi_inform_probe(name, ssi, variant);
++        }
++        let name: String = self.talker_names.get(&ssi)?.chars().take(TALKER_NAME_AIR_MAX).collect();
++        tracing::info!("CMCE: SS-TPI name for {} is '{}'", ssi, name);
++        ss_tpi::build_tpi_inform_facility(&name)
+     }
+ 
+     pub fn set_config(&mut self, config: SharedConfig) {
+@@ -575,7 +627,7 @@ impl CcBsSubentity {
+             calling_party_address_ssi: Some(calling_party.ssi),
+             calling_party_extension: None,
+             external_subscriber_number: None,
+-            facility: None,
++            facility: self.tpi_facility(calling_party.ssi, circuit.call_id),
+             dm_ms_address: None,
+             proprietary: None,
+         };
+@@ -1407,6 +1459,14 @@ impl CcBsSubentity {
+             // Send D-TX GRANTED via FACCH to notify radios of new speaker
+             self.send_d_tx_granted_facch(queue, call_id_val, source_issi, dest_gssi, ts);
+ 
++            // ПРАВКА R2BMP: повторные D-SETUP для опоздавших должны называть нынешнего
++            // говорящего. В сам D-TX GRANTED имя не помещается: полуслот всего 124 бита.
++            let facility = self.tpi_facility(source_issi, call_id_val);
++            if let Some((setup, _, _)) = self.cached_setups.get_mut(&call_id_val) {
++                setup.calling_party_address_ssi = Some(source_issi);
++                setup.facility = facility;
++            }
++
+             // Notify UMAC to resume traffic mode (exit hangtime) for this timeslot.
+             queue.push_back(SapMsg {
+                 sap: Sap::Control,
+@@ -1496,7 +1556,7 @@ impl CcBsSubentity {
+             calling_party_address_ssi: Some(source_issi),
+             calling_party_extension: None,
+             external_subscriber_number: None,
+-            facility: None,
++            facility: self.tpi_facility(source_issi, call_id),
+             dm_ms_address: None,
+             proprietary: None,
+         };
+diff --git a/crates/tetra-entities/src/net_control/commands.rs b/crates/tetra-entities/src/net_control/commands.rs
+index 434f54d..5de26b0 100644
+--- a/crates/tetra-entities/src/net_control/commands.rs
++++ b/crates/tetra-entities/src/net_control/commands.rs
+@@ -30,6 +30,11 @@ pub enum ControlCommand {
+         is_group: bool,
+         payload: Vec<u8>,
+     },
++
++    /// ПРАВКА R2BMP: сообщить станции имя (позывной) абонента для SS-TPI.
++    /// Пустое имя стирает запись. Добавлено в конец, чтобы не сдвигать
++    /// номера прежних вариантов в двоичном кодеке.
++    SetTalkerName { handle: u32, ssi: u32, name: String },
+ }
+ 
+ /// Response sent back to the remote command server after processing a [`Command`].
+@@ -39,4 +44,6 @@ pub enum ControlResponse {
+     CommandAResponse { handle: u32, result: u32 },
+     /// Response to [`Command::SendSds`].
+     SendSdsResponse { handle: u32, success: bool },
++    /// Response to [`Command::SetTalkerName`].
++    SetTalkerNameResponse { handle: u32, success: bool },
+ }
+diff --git a/crates/tetra-entities/src/net_control/worker.rs b/crates/tetra-entities/src/net_control/worker.rs
+index 7663339..a31ddbc 100644
+--- a/crates/tetra-entities/src/net_control/worker.rs
++++ b/crates/tetra-entities/src/net_control/worker.rs
+@@ -116,6 +116,7 @@ impl<T: NetworkTransport> ControlWorker<T> {
+             ControlCommand::SendSds { .. } => TetraEntity::Cmce,
+             ControlCommand::CommandA { .. } => TetraEntity::Mm,
+             ControlCommand::TestCmdB { .. } => TetraEntity::Cmce,
++            ControlCommand::SetTalkerName { .. } => TetraEntity::Cmce,
+         }
+     }
+ 
+diff --git a/crates/tetra-entities/tests/test_circuit_activity.rs b/crates/tetra-entities/tests/test_circuit_activity.rs
+index 267c643..46e1a03 100644
+--- a/crates/tetra-entities/tests/test_circuit_activity.rs
++++ b/crates/tetra-entities/tests/test_circuit_activity.rs
+@@ -21,6 +21,30 @@ use common::ComponentTest;
+ 
+ const GSSI: u32 = 2501;
+ 
++#[test]
++fn unsupported_mac_u_blck_does_not_interrupt_an_active_voice_call() {
++    let mut test = setup();
++    let (_, ts) = start(&mut test, uuid::Uuid::new_v4(), 2503492);
++    feed_voice(&mut test, ts, 18);
++    // Header logged before the real crash: fill=1, encrypted=0, label=357, req=12.
++    test.submit_message(SapMsg {
++        sap: Sap::TmvSap,
++        src: TetraEntity::Lmac,
++        dest: TetraEntity::Umac,
++        msg: SapMsgInner::TmvUnitdataInd(tetra_saps::tmv::TmvUnitdataInd {
++            pdu: tetra_core::BitBuffer::from_bitstr("1101001011001011100"),
++            block_num: tetra_core::PhyBlockNum::Both,
++            logical_channel: LogicalChannel::SchF,
++            crc_pass: true,
++            scrambling_code: 864282631,
++        }),
++    });
++    test.run_stack(Some(1));
++    assert!(dl_active(&mut test, ts));
++    feed_voice(&mut test, ts, 18);
++    assert!(dl_active(&mut test, ts), "voice circuit must survive the unsupported MAC block");
++}
++
+ fn setup() -> ComponentTest {
+     setup_components(true)
+ }
+diff --git a/crates/tetra-entities/tests/test_umac_bs.rs b/crates/tetra-entities/tests/test_umac_bs.rs
+index 742122c..7d9bef4 100644
+--- a/crates/tetra-entities/tests/test_umac_bs.rs
++++ b/crates/tetra-entities/tests/test_umac_bs.rs
+@@ -9,6 +9,95 @@ use tetra_saps::tmv::{TmvUnitdataInd, enums::logical_chans::LogicalChannel};
+ 
+ use crate::common::ComponentTest;
+ 
++fn uplink_full_slot(pdu: BitBuffer) -> SapMsg {
++    SapMsg {
++        sap: Sap::TmvSap,
++        src: TetraEntity::Lmac,
++        dest: TetraEntity::Umac,
++        msg: SapMsgInner::TmvUnitdataInd(TmvUnitdataInd {
++            pdu,
++            block_num: PhyBlockNum::Both,
++            logical_channel: LogicalChannel::SchF,
++            crc_pass: true,
++            scrambling_code: 864282631,
++        }),
++    }
++}
++
++#[test]
++fn test_mac_u_blck_is_discarded_without_delivery_or_grants() {
++    use tetra_entities::umac::umac_bs::UmacBs;
++    use tetra_pdus::umac::pdus::mac_u_blck::MacUBlck;
++
++    let mut test = ComponentTest::new(StackMode::Bs, None);
++    test.populate_entities(vec![TetraEntity::Umac], vec![TetraEntity::Llc, TetraEntity::Lmac]);
++    for label in [0, 1, 357, 1023] {
++        for reservation_req in 0..=15 {
++            for fill_bits in [false, true] {
++                for encrypted in [false, true] {
++                    let mut pdu = BitBuffer::new_autoexpand(268);
++                    MacUBlck {
++                        fill_bits,
++                        encrypted,
++                        event_label: label,
++                        reservation_req,
++                    }
++                    .to_bitbuf(&mut pdu);
++                    // Unknown-label payload must not be reinterpreted as another MAC PDU.
++                    pdu.write_bits(0, 64);
++                    pdu.seek(0);
++                    test.submit_message(uplink_full_slot(pdu));
++                    test.deliver_all_messages();
++                    assert!(test.dump_sinks().is_empty(), "unresolved event label must not reach LLC/LMAC");
++                    let umac = test
++                        .router
++                        .get_entity(TetraEntity::Umac)
++                        .unwrap()
++                        .as_any_mut()
++                        .downcast_mut::<UmacBs>()
++                        .unwrap();
++                    for ts in 1..=4 {
++                        assert!(umac.channel_scheduler.dl_take_all_grants_and_acks(ts).is_empty());
++                    }
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn test_truncated_mac_u_blck_does_not_break_the_next_signalling_message() {
++    let mut test = ComponentTest::new(StackMode::Bs, Some(TdmaTime::default().add_timeslots(2)));
++    test.populate_entities(vec![TetraEntity::Umac, TetraEntity::Llc, TetraEntity::Mle], vec![TetraEntity::Mm]);
++    let crash_header = "1101001011001011100";
++    for len in 0..=crash_header.len() {
++        test.submit_message(uplink_full_slot(BitBuffer::from_bitstr(&crash_header[..len])));
++        test.deliver_all_messages();
++        assert!(test.dump_sinks().is_empty());
++    }
++
++    // Existing MAC-ACCESS/MAC-END regression vector: a normal MM SDU must still
++    // traverse UMAC -> LLC -> MLE after the malformed/unsupported blocks.
++    test.submit_message(SapMsg {
++        sap: Sap::TmvSap,
++        src: TetraEntity::Lmac,
++        dest: TetraEntity::Umac,
++        msg: SapMsgInner::TmvUnitdataInd(TmvUnitdataInd {
++            pdu: BitBuffer::from_bitstr("00000000111111000001001111110111000100011001011100111000000011111100001000010000000000000000"),
++            block_num: PhyBlockNum::Block1,
++            logical_channel: LogicalChannel::SchHu,
++            crc_pass: true,
++            scrambling_code: 864282631,
++        }),
++    });
++    test.run_stack(Some(4));
++    test.submit_message(uplink_full_slot(BitBuffer::from_bitstr("0110001110000000000010010000000000000000000000000100010000000000000000000000000110010000000000000000000000001000001000000111111000001001111110000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000")));
++    test.run_stack(Some(1));
++    let delivered = test.dump_sinks();
++    assert_eq!(delivered.len(), 1);
++    assert_eq!(delivered[0].dest, TetraEntity::Mm);
++}
++
+ #[test]
+ fn test_in_fragmented_sch_hu_and_sch_f() {
+     // Receive SCH/HU containing MAC-ACCESS with fragmentation start
+diff --git a/crates/tetra-pdus/src/cmce/fields/mod.rs b/crates/tetra-pdus/src/cmce/fields/mod.rs
+index eba108d..1188a3d 100644
+--- a/crates/tetra-pdus/src/cmce/fields/mod.rs
++++ b/crates/tetra-pdus/src/cmce/fields/mod.rs
+@@ -1,2 +1,3 @@
+ pub mod basic_service_information;
+ pub mod sds_short_report;
++pub mod ss_tpi;
+diff --git a/crates/tetra-pdus/src/cmce/fields/ss_tpi.rs b/crates/tetra-pdus/src/cmce/fields/ss_tpi.rs
+new file mode 100644
+index 0000000..b69cbb4
+--- /dev/null
++++ b/crates/tetra-pdus/src/cmce/fields/ss_tpi.rs
+@@ -0,0 +1,174 @@
++//! ПРАВКА R2BMP: SS-TPI (Talking Party Identification), PDU INFORM.
++//!
++//! EN 300 392-12-3, таблица 14. Сеть сообщает слушающим рациям не только номер
++//! говорящего, но и его имя (mnemonic name, до 15 знаков). PDU едет внутри
++//! элемента facility (тип 3, идентификатор 3) в D-SETUP; в нисходящем
++//! направлении facility содержит сразу SS PDU, без routeing и MNI
++//! (EN 300 392-9, п. 7.2.1).
++
++use tetra_core::typed_pdu_fields::Type3FieldGeneric;
++
++use crate::cmce::enums::type3_elem_id::CmceType3ElemId;
++
++/// EN 300 392-9, таблица 5: SS type = TPI
++const SS_TYPE_TPI: u8 = 3;
++/// EN 300 392-12-3, таблица 33: TPI PDU type = INFORM
++const TPI_PDU_INFORM: u8 = 0b10001;
++/// EN 300 392-2, п. 29.5.4.1: ISO/IEC 8859-1, восьмибитные знаки
++const TEXT_CODING_LATIN1: u8 = 1;
++/// EN 300 392-12-3, п. 5.2.2.17: не больше 15 знаков
++pub const MNEMONIC_MAX_CHARS: usize = 15;
++
++fn push_bits(bits: &mut Vec<u8>, value: u64, num_bits: usize) {
++    for i in (0..num_bits).rev() {
++        bits.push(((value >> i) & 1) as u8);
++    }
++}
++
++/// Оставляет от имени только печатные знаки Latin-1 и обрезает до 15 знаков
++pub fn sanitize_mnemonic(name: &str) -> String {
++    name.trim()
++        .chars()
++        .filter(|c| {
++            let cp = *c as u32;
++            (0x20..=0x7E).contains(&cp) || (0xA0..=0xFF).contains(&cp)
++        })
++        .take(MNEMONIC_MAX_CHARS)
++        .collect()
++}
++
++/// Собирает facility с SS-TPI INFORM, несущим имя говорящего.
++/// Возвращает None, если после очистки от имени ничего не осталось.
++pub fn build_tpi_inform_facility(name: &str) -> Option<Type3FieldGeneric> {
++    let name = sanitize_mnemonic(name);
++    if name.is_empty() {
++        return None;
++    }
++
++    let mut bits = Vec::with_capacity(28 + name.len() * 8);
++    push_bits(&mut bits, SS_TYPE_TPI as u64, 6);
++    push_bits(&mut bits, TPI_PDU_INFORM as u64, 5);
++    // SS-CLIR для говорящего не задействован, значит имя показывать можно
++    push_bits(&mut bits, 0, 1);
++    push_bits(&mut bits, TEXT_CODING_LATIN1 as u64, 7);
++    // Длина имени задаётся в битах, не в знаках
++    push_bits(&mut bits, (name.chars().count() * 8) as u64, 8);
++    for c in name.chars() {
++        push_bits(&mut bits, c as u64, 8);
++    }
++    // O-bit: необязательных элементов типа 2 нет. Номер говорящего в INFORM не
++    // повторяем: в групповом вызове он уже стоит в самом D-SETUP.
++    push_bits(&mut bits, 0, 1);
++
++    Some(Type3FieldGeneric {
++        field_id: CmceType3ElemId::Facility.into_raw(),
++        len: bits.len(),
++        data: 0,
++        bits: Some(bits),
++    })
++}
++
++/// Число вариантов кодирования в режиме перебора
++pub const PROBE_VARIANTS: u8 = 6;
++
++/// Опыт: рация MTP3250 имя в стандартной кодировке не показала. Перебираем
++/// отклонения от стандарта, которые встречаются в чужих реализациях. Первым
++/// знаком имени ставится номер варианта, чтобы по экрану было видно, какой
++/// сработал. Длина имени подогнана так, чтобы D-SETUP не вышел за один слот.
++///
++///   1  Latin-1, O-bit в конце — как в стандарте
++///   2  Latin-1, без O-bit
++///   3  семибитный алфавит (кодировка 0)
++///   4  Latin-1 и номер говорящего внутри INFORM
++///   5  UCS-2 (кодировка 26), знаки по 16 бит
++///   6  Latin-1, длина в знаках, а не в битах
++pub fn build_tpi_inform_probe(name: &str, ssi: u32, variant: u8) -> Option<Type3FieldGeneric> {
++    let name = sanitize_mnemonic(name);
++    let name = name.trim_start_matches('*');
++    if name.is_empty() {
++        return None;
++    }
++    let max_chars = match variant {
++        4 => 4,
++        5 => 4,
++        _ => 8,
++    };
++    let text: String = format!("{}{}", variant, name).chars().take(max_chars).collect();
++    let nchars = text.chars().count();
++
++    let (scheme, char_bits): (u64, usize) = match variant {
++        3 => (0, 7),
++        5 => (26, 16),
++        _ => (TEXT_CODING_LATIN1 as u64, 8),
++    };
++
++    let mut bits = Vec::with_capacity(64 + nchars * char_bits);
++    push_bits(&mut bits, SS_TYPE_TPI as u64, 6);
++    push_bits(&mut bits, TPI_PDU_INFORM as u64, 5);
++    push_bits(&mut bits, 0, 1);
++    push_bits(&mut bits, scheme, 7);
++    let len_field = if variant == 6 { nchars } else { nchars * char_bits };
++    push_bits(&mut bits, len_field as u64, 8);
++    for c in text.chars() {
++        push_bits(&mut bits, (c as u64) & ((1u64 << char_bits) - 1), char_bits);
++    }
++    match variant {
++        2 => {}
++        4 => {
++            // O-bit, затем адрес говорящего: тип 01 = SSI и сам номер;
++            // приоритета запроса и внешнего номера нет
++            push_bits(&mut bits, 1, 1);
++            push_bits(&mut bits, 1, 1);
++            push_bits(&mut bits, 0b01, 2);
++            push_bits(&mut bits, ssi as u64, 24);
++            push_bits(&mut bits, 0, 1);
++            push_bits(&mut bits, 0, 1);
++        }
++        _ => push_bits(&mut bits, 0, 1),
++    }
++
++    Some(Type3FieldGeneric {
++        field_id: CmceType3ElemId::Facility.into_raw(),
++        len: bits.len(),
++        data: 0,
++        bits: Some(bits),
++    })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn inform_layout() {
++        let f = build_tpi_inform_facility("R2BMP").unwrap();
++        let s: String = f.bits.as_ref().unwrap().iter().map(|b| if *b == 1 { '1' } else { '0' }).collect();
++        // SS type 3, INFORM, CLIR 0, Latin-1, 40 бит, "R2BMP", O-bit 0
++        let expected = concat!(
++            "000011", "10001", "0", "0000001", "00101000", "01010010", "00110010", "01000010", "01001101", "01010000", "0"
++        );
++        assert_eq!(s, expected);
++        assert_eq!(f.len, 68);
++    }
++
++    #[test]
++    fn probe_fits_one_slot() {
++        // Вариант 1 с шестью знаками обязан совпасть со стандартной сборкой
++        let a = build_tpi_inform_probe("*2BMPX", 2501206, 1).unwrap();
++        let b = build_tpi_inform_facility("12BMPX").unwrap();
++        assert_eq!(a.bits, b.bits);
++        // facility длиннее 92 бит не помещается в слот вместе с D-SETUP
++        for v in 1..=PROBE_VARIANTS {
++            let f = build_tpi_inform_probe("*UA3QUPXX", 2501206, v).unwrap();
++            assert!(f.len <= 92, "variant {} is {} bits", v, f.len);
++        }
++    }
++
++    #[test]
++    fn sanitize() {
++        assert_eq!(sanitize_mnemonic("  UA3QUP\n"), "UA3QUP");
++        assert_eq!(sanitize_mnemonic("Привет"), "");
++        assert_eq!(sanitize_mnemonic("ABCDEFGHIJKLMNOPQRST").len(), 15);
++        assert!(build_tpi_inform_facility("").is_none());
++    }
++}
+diff --git a/crates/tetra-pdus/src/umac/pdus/mac_u_blck.rs b/crates/tetra-pdus/src/umac/pdus/mac_u_blck.rs
+index 834538c..655f031 100644
+--- a/crates/tetra-pdus/src/umac/pdus/mac_u_blck.rs
++++ b/crates/tetra-pdus/src/umac/pdus/mac_u_blck.rs
+@@ -63,3 +63,51 @@ impl fmt::Display for MacUBlck {
+         write!(f, " }}")
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    // Header fields logged immediately before the 2026-11-27 BS crash:
++    // type=11, subtype=0, fill=1, encrypted=0, label=357, reservation_req=12.
++    const CRASH_HEADER: &str = "1101001011001011100";
++
++    #[test]
++    fn logged_crash_header_preserves_the_following_payload() {
++        let mut bits = BitBuffer::from_bitstr(&format!("{CRASH_HEADER}10101100"));
++        let pdu = MacUBlck::from_bitbuf(&mut bits).unwrap();
++        assert!(pdu.fill_bits);
++        assert!(!pdu.encrypted);
++        assert_eq!(pdu.event_label, 357);
++        assert_eq!(pdu.reservation_req, 12);
++        assert_eq!(bits.get_len_remaining(), 8);
++        assert_eq!(bits.read_bits(8), Some(0xac));
++    }
++
++    #[test]
++    fn every_truncated_header_returns_buffer_ended() {
++        for len in 0..CRASH_HEADER.len() {
++            let mut bits = BitBuffer::from_bitstr(&CRASH_HEADER[..len]);
++            assert!(matches!(MacUBlck::from_bitbuf(&mut bits), Err(PduParseErr::BufferEnded { .. })));
++        }
++    }
++
++    #[test]
++    fn every_nineteen_bit_header_returns_a_result_without_panicking() {
++        for header in 0..(1u64 << 19) {
++            let mut bits = BitBuffer::new_autoexpand(19);
++            bits.write_bits(header, 19);
++            bits.seek(0);
++            let result = MacUBlck::from_bitbuf(&mut bits);
++            if header >> 16 == 0b110 {
++                let pdu = result.unwrap();
++                assert_eq!(pdu.fill_bits, header & (1 << 15) != 0);
++                assert_eq!(pdu.encrypted, header & (1 << 14) != 0);
++                assert_eq!(pdu.event_label, ((header >> 4) & 0x3ff) as u16);
++                assert_eq!(pdu.reservation_req, (header & 0xf) as u8);
++            } else {
++                assert!(result.is_err());
++            }
++        }
++    }
++}

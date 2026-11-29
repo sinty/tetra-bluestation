@@ -1,0 +1,11 @@
+# Preserve evidence bytes and checksum validity, including historical CRLF.
+* -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
+**/* -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
+*.patch -whitespace
+**/*.patch -whitespace
+*.log -whitespace
+**/*.log -whitespace
+*.txt -whitespace
+**/*.txt -whitespace
+*.sh text eol=lf
+**/*.sh text eol=lf

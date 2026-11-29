@@ -1,0 +1,348 @@
+--- a/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
++++ b/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
+@@ -60,6 +60,9 @@
+     /// ПРАВКА R2BMP: перебор вариантов кодирования SS-TPI, по одному на вызов.
+     /// Включается командой SetTalkerName с номером 0 и именем "probe".
+     tpi_probe: bool,
++    /// Offline group 909001 experiment: 0 normal, 1 D-INFO name, 2 D-INFO with explicit SSI.
++    tpi_info_mode: u8,
++    tpi_info_seen: HashMap<u16, (u32, TdmaTime, bool)> ,
+ }
+ 
+ /// ПРАВКА R2BMP: предел таблицы имён, чтобы она не росла без конца
+@@ -118,6 +121,29 @@
+     brew_uuid: Option<uuid::Uuid>,
+ }
+ 
++/// Controlled carrier experiment, not the normal SS-TPI group-call procedure.
++/// with_ssi is a diagnostic variant; EN 300 392-12-3 limits when that IE is present.
++pub fn build_lab_tpi_dinfo(call_id: u16, source: u32, name: &str, with_ssi: bool) -> Option<DInfo> {
++    if call_id == 0 || call_id >= 16384 || ![2501206,2503492].contains(&source) {return None;}
++    let name: String = name.chars().take(8).collect();
++    let mut facility = ss_tpi::build_tpi_inform_facility(&name)?;
++    if with_ssi {
++        let bits = facility.bits.as_mut()?;
++        assert_eq!(bits.pop(),Some(0)); // replace SS O-bit
++        bits.extend([1,1,0,1]); // O=1, address P=1, address type SSI=01
++        for i in (0..24).rev() {bits.push(((source >> i)&1) as u8);}
++        bits.extend([0,0]); // TX priority and external digit count absent
++        facility.len=bits.len();
++    }
++    Some(DInfo {
++        call_identifier:call_id,reset_call_time_out_timer_t310_:false,poll_request:false,
++        new_call_identifier:None,call_time_out:None,call_time_out_set_up_phase_t301_t302_:None,
++        call_ownership:None,modify:None,call_status:None,temporary_address:None,notification_indicator:None,
++        poll_response_percentage:None,poll_response_number:None,dtmf:None,facility:Some(facility),
++        poll_response_addresses:None,proprietary:None,
++    })
++}
++
+ impl CcBsSubentity {
+     pub fn new(config: SharedConfig) -> Self {
+         CcBsSubentity {
+@@ -131,12 +157,19 @@
+             releasing_calls: Vec::new(),
+             talker_names: HashMap::new(),
+             tpi_probe: false,
++            tpi_info_mode: 0,
++            tpi_info_seen: HashMap::new(),
+         }
+     }
+ 
+     /// ПРАВКА R2BMP: запомнить или стереть (пустое имя) позывной абонента
+     pub fn set_talker_name(&mut self, ssi: u32, name: &str) -> bool {
+         if ssi == 0 {
++            let mode = match name { "dinfo" => 1, "dinfossi" => 2, _ => 0 };
++            if mode != 0 && self.config.config().brew.is_some() { return false; }
++            self.tpi_info_mode = mode;
++            self.tpi_info_seen.clear();
++            tracing::info!("TPI DINFO LAB mode={}", mode);
+             self.tpi_probe = name == "probe";
+             tracing::info!("CMCE: SS-TPI probe mode = {}", self.tpi_probe);
+             return true;
+@@ -156,6 +189,7 @@
+ 
+     /// ПРАВКА R2BMP: facility с SS-TPI INFORM для говорящего, если его имя известно
+     fn tpi_facility(&self, ssi: u32, call_id: u16) -> Option<tetra_core::typed_pdu_fields::Type3FieldGeneric> {
++        if self.tpi_info_mode != 0 { return None; }
+         if self.tpi_probe {
+             let variant = (call_id % ss_tpi::PROBE_VARIANTS as u16) as u8 + 1;
+             let name = self.talker_names.get(&ssi)?;
+@@ -713,8 +747,40 @@
+         }
+     }
+ 
++    fn drive_tpi_info_lab(&mut self, queue: &mut MessageQueue) {
++        if self.tpi_info_mode == 0 || self.config.config().brew.is_some() { return; }
++        self.tpi_info_seen.retain(|id, _| self.active_calls.contains_key(id));
++        let mut ready = Vec::new();
++        for (&id, call) in &self.active_calls {
++            if call.dest_gssi != 909001 || !call.tx_active || ![2501206,2503492].contains(&call.source_issi) {
++                self.tpi_info_seen.remove(&id);
++                continue;
++            }
++            let state = self.tpi_info_seen.entry(id).or_insert((call.source_issi, self.dltime, false));
++            if state.0 != call.source_issi { *state = (call.source_issi, self.dltime, false); }
++            if !state.2 && tetra_core::tdma_time::time_int_diff(self.dltime.to_int(),state.1.to_int()) >= 140 {
++                if let Some(name) = self.talker_names.get(&call.source_issi) {
++                    ready.push((id,call.clone(),name.clone()));
++                    state.2 = true;
++                }
++            }
++        }
++        for (id,call,name) in ready {
++            let Some(pdu) = build_lab_tpi_dinfo(id,call.source_issi,&name,self.tpi_info_mode==2) else {continue};
++            let mut sdu = BitBuffer::new_autoexpand(40);
++            if let Err(error) = pdu.to_bitbuf(&mut sdu) {
++                tracing::warn!("TPI DINFO LAB encoding failed: {:?}",error);continue;
++            }
++            sdu.seek(0);
++            tracing::info!("TPI DINFO LAB mode={} call_id={} source={} group={} ts={} bits={}",
++                self.tpi_info_mode,id,call.source_issi,call.dest_gssi,call.ts,sdu.dump_bin());
++            queue.push_back(Self::build_sapmsg_stealing(sdu,TetraAddress::new(call.dest_gssi,SsiType::Gssi),call.ts));
++        }
++    }
++
+     pub fn tick_start(&mut self, queue: &mut MessageQueue, dltime: TdmaTime) {
+         self.dltime = dltime;
++        self.drive_tpi_info_lab(queue);
+ 
+         // Check hangtime expiry for active local calls
+         self.check_hangtime_expiry(queue);
+--- a/crates/tetra-entities/src/llc/llc_bs_ms.rs
++++ b/crates/tetra-entities/src/llc/llc_bs_ms.rs
+@@ -498,11 +498,16 @@
+         }
+ 
+         if pdu_type == LlcPduType::BlAck || pdu_type == LlcPduType::BlAckFcs {
+-            // No payload, no need to do anything further
+-            if pdu.get_len_remaining() > 4 {
+-                tracing::warn!("BL-ACK PDU with unexpected payload, ignoring extra bits: {}", pdu.dump_bin());
+-            }
+-            return;
++            // EN 300 392-2 21.2.2.1 permits an optional TL-SDU in BL-ACK.
++            // ACK sequencing was handled above. Do not schedule another ACK for this SDU.
++            if has_fcs {
++                pdu.set_raw_end(pdu.get_raw_end() - 32);
++            }
++            if pdu.get_len_remaining() == 0 { return; }
++            tracing::info!("LLC BL-ACK optional TL-SDU SSI={} bits={}", prim.main_address.ssi, pdu.get_len_remaining());
++            // This stack exposes received acknowledged TL-SDUs through TlaTlDataIndBl.
++            // Use that existing MLE path; it needs the source address and payload.
++
+         }
+ 
+         // If unacknowledged data transfer service, we send a TL-UNITDATA indication
+--- a/crates/tetra-entities/tests/test_tpi_dinfo_llc.rs
++++ b/crates/tetra-entities/tests/test_tpi_dinfo_llc.rs
+@@ -0,0 +1,210 @@
++#![allow(unused_imports)]
++mod common;
++
++use tetra_config::bluestation::StackMode;
++use tetra_core::tetra_entities::TetraEntity;
++use tetra_core::{BitBuffer, Sap, SsiType, TdmaTime, TetraAddress, TxState, debug};
++use tetra_pdus::cmce::enums::party_type_identifier::PartyTypeIdentifier;
++use tetra_pdus::cmce::fields::basic_service_information::BasicServiceInformation;
++use tetra_pdus::cmce::pdus::u_setup::USetup;
++use tetra_saps::control::brew::{BrewSubscriberAction, MmSubscriberUpdate};
++use tetra_saps::control::enums::circuit_mode_type::CircuitModeType;
++use tetra_saps::control::enums::communication_type::CommunicationType;
++use tetra_saps::lcmc::LcmcMleUnitdataInd;
++use tetra_saps::sapmsg::{SapMsg, SapMsgInner};
++
++use crate::common::ComponentTest;
++
++const TEST_GSSI: u32 = 909001;
++const TEST_ISSI: u32 = 2501206;
++
++/// Helper: register a subscriber on a GSSI so CMCE accepts calls for that group.
++fn register_subscriber(test: &mut ComponentTest, issi: u32, gssi: u32) {
++    let register = SapMsg {
++        sap: Sap::Control,
++        src: TetraEntity::Mm,
++        dest: TetraEntity::Cmce,
++        msg: SapMsgInner::MmSubscriberUpdate(MmSubscriberUpdate {
++            issi,
++            groups: vec![],
++            action: BrewSubscriberAction::Register,
++        }),
++    };
++    test.submit_message(register);
++    test.run_stack(Some(1));
++
++    let affiliate = SapMsg {
++        sap: Sap::Control,
++        src: TetraEntity::Mm,
++        dest: TetraEntity::Cmce,
++        msg: SapMsgInner::MmSubscriberUpdate(MmSubscriberUpdate {
++            issi,
++            groups: vec![gssi],
++            action: BrewSubscriberAction::Affiliate,
++        }),
++    };
++    test.submit_message(affiliate);
++    test.run_stack(Some(1));
++    test.dump_sinks();
++}
++
++/// Helper: build a U-SETUP SAP message for a group call.
++fn build_u_setup_msg(calling_issi: u32, dest_gssi: u32) -> SapMsg {
++    let u_setup = USetup {
++        area_selection: 0,
++        hook_method_selection: false,
++        simplex_duplex_selection: false,
++        basic_service_information: BasicServiceInformation {
++            circuit_mode_type: CircuitModeType::TchS,
++            encryption_flag: false,
++            communication_type: CommunicationType::P2Mp,
++            slots_per_frame: None,
++            speech_service: Some(0),
++        },
++        request_to_transmit_send_data: false,
++        call_priority: 0,
++        clir_control: 0,
++        called_party_type_identifier: PartyTypeIdentifier::Ssi,
++        called_party_ssi: Some(dest_gssi as u64),
++        called_party_short_number_address: None,
++        called_party_extension: None,
++        external_subscriber_number: None,
++        facility: None,
++        dm_ms_address: None,
++        proprietary: None,
++    };
++
++    let mut sdu = BitBuffer::new_autoexpand(80);
++    u_setup.to_bitbuf(&mut sdu).expect("Failed to serialize USetup");
++    sdu.seek(0);
++
++    SapMsg {
++        sap: Sap::LcmcSap,
++        src: TetraEntity::Mle,
++        dest: TetraEntity::Cmce,
++        msg: SapMsgInner::LcmcMleUnitdataInd(LcmcMleUnitdataInd {
++            sdu,
++            handle: 1,
++            endpoint_id: 1,
++            link_id: 1,
++            received_tetra_address: TetraAddress::new(calling_issi, SsiType::Issi),
++            chan_change_resp_req: false,
++            chan_change_handle: None,
++        }),
++    }
++}
++
++
++use tetra_entities::cmce::cmce_bs::CmceBs;
++use tetra_entities::cmce::subentities::cc_bs::{CcBsSubentity,build_lab_tpi_dinfo};
++use tetra_entities::net_control::{make_control_link,ControlCommand,ControlResponse};
++use tetra_entities::llc::components::fcs::compute_fcs;
++use tetra_pdus::cmce::pdus::{d_setup::DSetup,d_info::DInfo};
++use tetra_pdus::cmce::fields::ss_tpi::build_tpi_inform_facility;
++use tetra_saps::tma::TmaUnitdataInd;
++
++fn llc_input(raw: BitBuffer)->SapMsg {
++ SapMsg {sap:Sap::TmaSap,src:TetraEntity::Umac,dest:TetraEntity::Llc,
++  msg:SapMsgInner::TmaUnitdataInd(TmaUnitdataInd {pdu:Some(raw),
++   main_address:TetraAddress::new(2503492,SsiType::Issi),scrambling_code:0,endpoint_id:0,
++   new_endpoint_id:None,css_endpoint_id:None,air_interface_encryption:0,
++   chan_change_response_req:false,chan_change_handle:None,chan_info:None})}
++}
++fn run_llc(raw:BitBuffer)->Vec<SapMsg> {
++ let mut t=ComponentTest::new(StackMode::Bs,None);
++ t.populate_entities(vec![TetraEntity::Llc],vec![TetraEntity::Mle,TetraEntity::Umac]);
++ t.submit_message(llc_input(raw));t.run_stack(Some(8));t.dump_sinks()
++}
++fn ack_with_fcs(bad:bool)->BitBuffer {
++ let payload="01010000000001000001011010101100100000001000011011101111011001001001100";
++ let mut b=BitBuffer::from_bitstr(&format!("01111{}",payload));
++ b.seek(b.get_len());
++ let mut crc=compute_fcs(&b,5,b.get_len());
++ if bad {crc^=1;}
++ // from_bitstr is fixed capacity, make an expandable copy before appending.
++ let mut full=BitBuffer::new_autoexpand(20);b.seek(0);
++ let n=b.get_len();full.copy_bits(&mut b,n);full.write_bits(crc as u64,32);full.seek(0);full
++}
++#[test]
++fn actual_dgna_ack_payload_reaches_mle_without_ack_loop() {
++ let raw="0011101010000000001000001011010101100100000001000011011101111011001001001100";
++ let m=run_llc(BitBuffer::from_bitstr(raw));
++ assert_eq!(m.len(),1);
++ let SapMsgInner::TlaTlDataIndBl(p)=&m[0].msg else {panic!()};
++ assert_eq!(p.main_address.ssi,2503492);assert!(!p.fcs_flag);
++ assert_eq!(p.tl_sdu.as_ref().unwrap().dump_bin_unformatted(),raw[5..]);
++}
++#[test]
++fn valid_ack_fcs_is_verified_and_removed_from_the_delivered_sdu() {
++ let m=run_llc(ack_with_fcs(false));assert_eq!(m.len(),1);
++ let SapMsgInner::TlaTlDataIndBl(p)=&m[0].msg else {panic!()};
++ assert!(p.fcs_flag);
++ assert_eq!(p.tl_sdu.as_ref().unwrap().get_len(),71);
++ assert_eq!(p.tl_sdu.as_ref().unwrap().peek_bits(3),Some(2));
++}
++#[test]
++fn invalid_ack_fcs_is_discarded() {assert!(run_llc(ack_with_fcs(true)).is_empty());}
++#[test]
++fn bare_ack_produces_no_data_indication_or_ack_loop() {
++ assert!(run_llc(BitBuffer::from_bitstr("00111")).is_empty());
++}
++#[test]
++fn complete_dinfo_roundtrips_name_and_optional_identity_without_call_mutations() {
++ for source in [2501206,2503492] { for explicit in [false,true] {
++  let p=build_lab_tpi_dinfo(42,source,"INFOA",explicit).unwrap();
++  let expected=p.facility.as_ref().unwrap().bits.clone();
++  let mut b=BitBuffer::new_autoexpand(40);p.to_bitbuf(&mut b).unwrap();b.seek(0);
++  assert_eq!(b.get_len(),if explicit {146} else {117});
++  let parsed=DInfo::from_bitbuf(&mut b).unwrap();
++  assert_eq!(parsed.call_identifier,42);assert!(!parsed.reset_call_time_out_timer_t310_);assert!(!parsed.poll_request);
++  assert!(parsed.modify.is_none());assert!(parsed.new_call_identifier.is_none());
++  assert_eq!(parsed.facility.unwrap().bits,expected);
++ }}
++ assert!(build_lab_tpi_dinfo(0,2501206,"INFOA",false).is_none());
++ assert!(build_lab_tpi_dinfo(42,1234,"INFOA",false).is_none());
++}
++#[test]
++fn dinfo_mode_suppresses_setup_tpi_and_sends_one_delayed_facch() {
++ let mut t=ComponentTest::new(StackMode::Bs,None);
++ t.populate_entities(vec![],vec![TetraEntity::Mle,TetraEntity::Umac,TetraEntity::Brew]);
++ let (d,e)=make_control_link();
++ t.router.register_entity(Box::new(CmceBs::new(t.config.clone(),None,Some(e))));
++ register_subscriber(&mut t,TEST_ISSI,TEST_GSSI);register_subscriber(&mut t,2503492,TEST_GSSI);
++ for (handle,ssi,name) in [(1,TEST_ISSI,"INFOA"),(2,0,"dinfo")] {
++  d.send(ControlCommand::SetTalkerName{handle,ssi,name:name.into()});t.run_stack(Some(1));
++  assert!(matches!(d.try_recv_response(),Some(ControlResponse::SetTalkerNameResponse{success:true,..})));
++ }
++ t.dump_sinks();t.submit_message(build_u_setup_msg(TEST_ISSI,TEST_GSSI));t.run_stack(Some(1));
++ let msgs=t.dump_sinks();
++ let mut setup=false;
++ for m in msgs {
++  if let SapMsgInner::LcmcMleUnitdataReq(mut p)=m.msg {
++   if p.sdu.peek_bits(5)==Some(7) {assert!(DSetup::from_bitbuf(&mut p.sdu).unwrap().facility.is_none());setup=true;}
++   assert_ne!(p.sdu.peek_bits(5),Some(5));
++  }
++ }
++ assert!(setup);
++ // ComponentTest advances time by timeslots. The probe must wait ~2 seconds.
++ let mut infos=0;
++ for _ in 0..200 {
++  t.run_stack(Some(1));
++  for m in t.dump_sinks() {
++   if let SapMsgInner::LcmcMleUnitdataReq(p)=m.msg {
++    if p.sdu.peek_bits(5)==Some(5) {
++     assert!(p.stealing_permission);assert_eq!(p.main_address.ssi,TEST_GSSI);
++     assert!(p.chan_alloc.is_some());infos+=1;
++    }
++   }
++  }
++ }
++ assert_eq!(infos,1);
++}
++#[test]
++fn dinfo_mode_rejects_online_brew_configuration() {
++ use tetra_config::bluestation::CfgBrew;
++ let mut cfg=ComponentTest::get_default_test_config(StackMode::Bs);
++ cfg.brew=Some(CfgBrew {host:"127.0.0.1".into(),port:443,tls:false,username:None,password:None,
++  reconnect_delay:std::time::Duration::from_secs(15),jitter_initial_latency_frames:0,feature_sds_enabled:true,whitelisted_ssis:None});
++ let t=ComponentTest::from_config(cfg,None);let mut cc=CcBsSubentity::new(t.config);
++ assert!(!cc.set_talker_name(0,"dinfo"));assert!(!cc.set_talker_name(0,"dinfossi"));
++}

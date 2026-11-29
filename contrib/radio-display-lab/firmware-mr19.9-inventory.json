@@ -1,0 +1,823 @@
+{
+  "date": "2026-11-28",
+  "source": "C:\\Users\\Sinty\\Downloads\\Telegram Desktop\\MR19.9_NonE2E_Clear_FW9494_R08000205.rpk",
+  "source_bytes": 280522377,
+  "source_sha256": "a47840e7a3763a8e9475888f9594a0575da967a95cb33824e22b7e87025f9f3d",
+  "scope": "Initial read-only ZIP/XML inventory and integrity checks. Subsequent static extraction is documented in firmware-mr19.9-extraction.json and FIRMWARE-AUDIT.md; no firmware installed.",
+  "system_params": {
+    "Packet_Project_Name": "MR19.9",
+    "Packet_Scm_Version": "R08.00.02.05",
+    "Basic_Packet": "False",
+    "Packet_Guid": "d60e666a-54f0-4c55-8ca1-b85af7969f73",
+    "Link_Folder_Name": "_link_folder",
+    "Repository_Version": "I01.56"
+  },
+  "outer_crc_first_error": null,
+  "components": [
+    {
+      "name": "_link_folder/sub_packet/MR19.9_R08.00.02.05_olh.rpk",
+      "bytes": 42921225,
+      "expected_md5": "25951071F5821770D978D45632A86F6E",
+      "actual_md5": "25951071F5821770D978D45632A86F6E",
+      "checksum_matches": true,
+      "metadata": {},
+      "member_count": 27700,
+      "encrypted_member_count": 27700,
+      "model_related_members": [],
+      "member_name_sample": [
+        "_link_folder/help_customer/de-DE/APP/003b6642.html",
+        "_link_folder/help_customer/de-DE/APP/0ff492a3.html",
+        "_link_folder/help_customer/de-DE/APP/129c33e9.html",
+        "_link_folder/help_customer/de-DE/APP/13bacf65.html",
+        "_link_folder/help_customer/de-DE/APP/16961136.html",
+        "_link_folder/help_customer/de-DE/APP/17429bc6.html",
+        "_link_folder/help_customer/de-DE/APP/19ccb230.html",
+        "_link_folder/help_customer/de-DE/APP/1b23cede.html"
+      ]
+    },
+    {
+      "name": "_link_folder/sub_packet/MR19.9_R08.00.02.05_radio_feature.rpk",
+      "bytes": 212947470,
+      "expected_md5": "D6280173E0885DE9FDC8AC7619D8A966",
+      "actual_md5": "D6280173E0885DE9FDC8AC7619D8A966",
+      "checksum_matches": true,
+      "metadata": {},
+      "member_count": 1699,
+      "encrypted_member_count": 1699,
+      "model_related_members": [
+        {
+          "name": "_link_folder/model_table/model_table.ser",
+          "size": 4160,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/model_table/group_list.xml",
+          "size": 1312,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/model_table/Misc.xml",
+          "size": 400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/model_table/SupportedFeatures.xml",
+          "size": 432,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/model_table/group_config.xml",
+          "size": 520,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/comm_config/ModelHwIDMapConfig.xml",
+          "size": 1928,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/migration/model_convert.xml",
+          "size": 448,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/profile/CpCrossModelCopyVersionTable.xml",
+          "size": 2760,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/profile/CpCrossModelFieldsLimitation.xml",
+          "size": 2712,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/profile/CpCrossModelLimitation.xml",
+          "size": 640,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/AudioDevDesc/MTP3000/PMLN8325_pmln8325a.add",
+          "size": 3194,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ3AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ3BN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ5AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ5BN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ7AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ8AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63UCH6TZ3AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63UCH6TZ3BN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63UCH6TZ7AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63UCH6TZ7BN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1033/cpH63UCH6TZ8AN_1033uni00hh.dbf",
+          "size": 2728576,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ3AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ3BN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ5AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ5BN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ7AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ8AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ8BN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63UCH6TZ3AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63UCH6TZ3BN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63UCH6TZ7AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63UCH6TZ7BN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1456/cpH63UCH6TZ8AN_1456uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63PCH6TZ3BN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63PCH6TZ5BN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63PCH6TZ8AN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63PCH6TZ8BN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63UCH6TZ3AN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63UCH6TZ3BN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63UCH6TZ7AN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63UCH6TZ7BN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1458/cpH63UCH6TZ8AN_1458uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1459/cpH63PCH6TZ3BN_1459uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1459/cpH63PCH6TZ5BN_1459uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1459/cpH63PCH6TZ8AN_1459uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1459/cpH63PCH6TZ8BN_1459uni00hh.dbf",
+          "size": 4862400,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ3AN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ3BN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ5AN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ5BN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ7AN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ8AN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ8BN_1460uni00hh.dbf",
+          "size": 4862592,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63PCH6TZ3BN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63PCH6TZ5BN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63PCH6TZ8AN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63PCH6TZ8BN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63UCH6TZ3AN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63UCH6TZ3BN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63UCH6TZ7AN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63UCH6TZ7BN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1502/cpH63UCH6TZ8AN_1502uni00hh.dbf",
+          "size": 4862272,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63PCH6TZ3BN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63PCH6TZ5BN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63PCH6TZ8AN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63PCH6TZ8BN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63UCH6TZ3AN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63UCH6TZ3BN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63UCH6TZ7AN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63UCH6TZ7BN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1507/cpH63UCH6TZ8AN_1507uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63PCH6TZ3BN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63PCH6TZ5BN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63PCH6TZ8AN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63PCH6TZ8BN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63UCH6TZ3AN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63UCH6TZ3BN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63UCH6TZ7AN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63UCH6TZ7BN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1510/cpH63UCH6TZ8AN_1510uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63PCH6TZ3BN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63PCH6TZ5BN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63PCH6TZ8AN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63PCH6TZ8BN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63UCH6TZ3AN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63UCH6TZ3BN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63UCH6TZ7AN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63UCH6TZ7BN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        },
+        {
+          "name": "_link_folder/cp/freon_portable/1511/cpH63UCH6TZ8AN_1511uni00hh.dbf",
+          "size": 4862464,
+          "encrypted": true
+        }
+      ],
+      "member_name_sample": [
+        "_link_folder/audio_template_legacy/AudioTemplateInformations.xml",
+        "_link_folder/audio_template_legacy/Asia.xml",
+        "_link_folder/audio_template_legacy/Default.xml",
+        "_link_folder/audio_template_legacy/ExtendedGenUse1.xml",
+        "_link_folder/audio_template_legacy/ExtendedGenUse2.xml",
+        "_link_folder/audio_template_legacy/GeneralPurpose.xml",
+        "_link_folder/audio_template_legacy/HIT.xml",
+        "_link_folder/audio_template_legacy/Indoor.xml"
+      ]
+    },
+    {
+      "name": "_link_folder/software/R350009494.z19",
+      "bytes": 29748271,
+      "expected_md5": "CE70021017B4D0F322787AA1B9C2EE6F",
+      "actual_md5": "CE70021017B4D0F322787AA1B9C2EE6F",
+      "checksum_matches": true,
+      "metadata": {},
+      "member_count": 57,
+      "encrypted_member_count": 57,
+      "model_related_members": [],
+      "members": [
+        {
+          "name": "fp_chinese_font_15_pack.s19",
+          "size": 2946503,
+          "encrypted": true
+        },
+        {
+          "name": "fp_config_132x90_pack.s19",
+          "size": 31079,
+          "encrypted": true
+        },
+        {
+          "name": "fp_greek_font_13_pack.s19",
+          "size": 14031,
+          "encrypted": true
+        },
+        {
+          "name": "fp_greek_font_15_pack.s19",
+          "size": 17776,
+          "encrypted": true
+        },
+        {
+          "name": "fp_icon_13_pack.s19",
+          "size": 138488,
+          "encrypted": true
+        },
+        {
+          "name": "fp_icon_15_pack.s19",
+          "size": 181179,
+          "encrypted": true
+        },
+        {
+          "name": "fp_korean_font_13.s19",
+          "size": 296780,
+          "encrypted": true
+        },
+        {
+          "name": "fp_korean_font_15.s19",
+          "size": 329723,
+          "encrypted": true
+        },
+        {
+          "name": "fp_japanese_font_15_pack.s19",
+          "size": 665323,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_american_spanish_common_full_pack.s19",
+          "size": 265251,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_arabic_common_full_pack.s19",
+          "size": 575634,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_croatian_common_full_pack.s19",
+          "size": 325718,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_danish_common_full_pack.s19",
+          "size": 293154,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_dutchflemish_common_full_pack.s19",
+          "size": 299861,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_english_uk_common_full_pack.s19",
+          "size": 275039,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_finnish_common_full_pack.s19",
+          "size": 305881,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_french_common_full_pack.s19",
+          "size": 266736,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_german_common_full_pack.s19",
+          "size": 280340,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_greek_common_full_pack.s19",
+          "size": 331959,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_hebrew_common_full_pack.s19",
+          "size": 329715,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_hungarian_common_full_pack.s19",
+          "size": 312659,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_italian_common_full_pack.s19",
+          "size": 243036,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_korean_common_full_pack.s19",
+          "size": 70390,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_lithuanian_common_full_pack.s19",
+          "size": 652098,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_macedonian_common_full_pack.s19",
+          "size": 502259,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_mongolian_common_full_pack.s19",
+          "size": 88781,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_norwegian_common_full_pack.s19",
+          "size": 283500,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_polish_common_full_pack.s19",
+          "size": 214770,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_portuguese_common_full_pack.s19",
+          "size": 281383,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_russian_common_full_pack.s19",
+          "size": 579829,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_simplifiedchinese_common_full_pack.s19",
+          "size": 495015,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_spanish_common_full_pack.s19",
+          "size": 258844,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_swedish_common_full_pack.s19",
+          "size": 294876,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_icelandic_common_full_pack.s19",
+          "size": 69884,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_traditionalchinese_common_full_pack.s19",
+          "size": 689955,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_thai_common_full_pack.s19",
+          "size": 67356,
+          "encrypted": true
+        },
+        {
+          "name": "fp_language_japanese_common_full_pack.s19",
+          "size": 11415493,
+          "encrypted": true
+        },
+        {
+          "name": "fp_palette_grayscale_pack.s19",
+          "size": 3358,
+          "encrypted": true
+        },
+        {
+          "name": "fp_palette_standard_pack.s19",
+          "size": 3358,
+          "encrypted": true
+        },
+        {
+          "name": "fp_picture_132x90_13_pack.s19",
+          "size": 377273,
+          "encrypted": true
+        },
+        {
+          "name": "fp_prop_arabic_font_13_pack.s19",
+          "size": 16788,
+          "encrypted": true
+        },
+        {
+          "name": "fp_prop_arabic_font_15_pack.s19",
+          "size": 14695,
+          "encrypted": true
+        },
+        {
+          "name": "fp_prop_hebrew_font_13_pack.s19",
+          "size": 8327,
+          "encrypted": true
+        },
+        {
+          "name": "fp_prop_hebrew_font_15_pack.s19",
+          "size": 8920,
+          "encrypted": true
+        },
+        {
+          "name": "fp_prop_latin_font_13_pack.s19",
+          "size": 36775,
+          "encrypted": true
+        },
+        {
+          "name": "fp_prop_latin_font_15_pack.s19",
+          "size": 42495,
+          "encrypted": true
+        },
+        {
+          "name": "fp_russian_font_13_pack.s19",
+          "size": 20620,
+          "encrypted": true
+        },
+        {
+          "name": "fp_russian_font_15_pack.s19",
+          "size": 28180,
+          "encrypted": true
+        },
+        {
+          "name": "fp_font_thai_15_default_pack.s19",
+          "size": 7988,
+          "encrypted": true
+        },
+        {
+          "name": "fp_statusarea_132x90_15_pack.s19",
+          "size": 133819,
+          "encrypted": true
+        },
+        {
+          "name": "fp_statusarea_132x90_5_pack.s19",
+          "size": 42100,
+          "encrypted": true
+        },
+        {
+          "name": "R350009494.s19",
+          "size": 43497220,
+          "encrypted": true
+        },
+        {
+          "name": "short_info.txt",
+          "size": 146,
+          "encrypted": true
+        },
+        {
+          "name": "boot2-1.13.700.s19",
+          "size": 309860,
+          "encrypted": true
+        },
+        {
+          "name": "boot3-1.13.708.s19",
+          "size": 1521214,
+          "encrypted": true
+        },
+        {
+          "name": "upstart_kernel-1.13.707.s19",
+          "size": 4500322,
+          "encrypted": true
+        },
+        {
+          "name": "factory_upstart_kernel-1.13.707.bin",
+          "size": 914904,
+          "encrypted": true
+        }
+      ]
+    }
+  ],
+  "all_component_checksums_match": true,
+  "user_radio_model": "H63PCH6TZ5BN",
+  "matching_model_templates": [
+    "_link_folder/cp/freon_portable/1033/cpH63PCH6TZ5BN_1033uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1456/cpH63PCH6TZ5BN_1456uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1458/cpH63PCH6TZ5BN_1458uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1459/cpH63PCH6TZ5BN_1459uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1460/cpH63PCH6TZ5BN_1460uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1502/cpH63PCH6TZ5BN_1502uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1507/cpH63PCH6TZ5BN_1507uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1510/cpH63PCH6TZ5BN_1510uni00hh.dbf",
+    "_link_folder/cp/freon_portable/1511/cpH63PCH6TZ5BN_1511uni00hh.dbf"
+  ],
+  "compatibility_scope": "Matching release, Clear variant and exact model template confirmed. Direct MR15.2 upgrade path and CPS requirements have not been checked."
+}

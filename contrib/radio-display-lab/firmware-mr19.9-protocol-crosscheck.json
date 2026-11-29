@@ -1,0 +1,21 @@
+{
+  "source": "https://www.etsi.org/deliver/etsi_en/300300_300399/3003921203/01.03.01_60/en_3003921203v010301p.pdf",
+  "version": "ETSI EN 300 392-12-3 V1.3.1",
+  "checks": [
+    {
+      "section": "5.3.1",
+      "result": "Served user MS has no per-call SS-TPI conceptual state. A mandatory extra activation exchange with receiving MS is not established by this standard."
+    },
+    {
+      "section": "5.4.1.1",
+      "result": "INFORM carrying a mnemonic name in Facility is specified for D-SETUP at group call establishment and D-TX GRANTED/D-TX INTERRUPT on receive-state changes."
+    },
+    {
+      "section": "5.4.1.1",
+      "result": "Individual-call paths use D-CONNECT and D-CONNECT ACKNOWLEDGE. This differs from group D-SETUP testing."
+    }
+  ],
+  "scope_limit": "Message selection and receiver-state requirements checked; this is not a new bit-for-bit audit of all previous packets and does not prove Motorola support.",
+  "private_call_experiment_readiness": "Not ready in current local BS code: CcBsSubentity::rx_u_setup treats called_party_ssi as GSSI and checks group listeners. Genuine local P2P routing and signaling need separate implementation/verification before any operator test.",
+  "no_over_the_air_action": true
+}

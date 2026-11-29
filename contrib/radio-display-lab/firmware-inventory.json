@@ -1,0 +1,368 @@
+{
+  "date": "2026-11-28",
+  "scope": "Read-only package inventory; no executable image decrypted or analyzed",
+  "source": "D:\\Radio\\tetra\\MR2026.1_NonE2E_Clear_FW10538_R08040046.rpk",
+  "source_bytes": 655858706,
+  "source_sha256": "3f8460e6c80de1741b4310b2266c6a429a303416357b94c7dcc1b06f5adfac10",
+  "package_release": "MR2026.1",
+  "is_matching_radio_firmware": false,
+  "outer_members": [
+    {
+      "name": "_link_folder/sub_packet/MR2026.1_R08.04.00.46_olh.rpk",
+      "size": 62846659,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/sub_packet/MR2026.1_R08.04.00.46_radio_feature.rpk",
+      "size": 179039338,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R1400010538.z19",
+      "size": 20147678,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R1800010538.z19",
+      "size": 19223524,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R2700010538.z19",
+      "size": 44853783,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R3500010538.z19",
+      "size": 33054711,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R3600010538.z19",
+      "size": 67953978,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R3800010538.z19",
+      "size": 47090761,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R5400010538.z19",
+      "size": 58717192,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R5500010538.z19",
+      "size": 55347574,
+      "encrypted": false
+    },
+    {
+      "name": "_link_folder/software/R6500010538.z19",
+      "size": 67700392,
+      "encrypted": false
+    },
+    {
+      "name": "meta_info.dat",
+      "size": 2802,
+      "encrypted": false
+    }
+  ],
+  "inspected_nested_archive": "R3500010538.z19",
+  "nested_members": [
+    {
+      "name": "fp_config_132x90_pack.s19",
+      "size": 36459,
+      "encrypted": true
+    },
+    {
+      "name": "fp_greek_font_13_pack.s19",
+      "size": 14031,
+      "encrypted": true
+    },
+    {
+      "name": "fp_greek_font_15_pack.s19",
+      "size": 17776,
+      "encrypted": true
+    },
+    {
+      "name": "fp_icon_13_pack.s19",
+      "size": 138914,
+      "encrypted": true
+    },
+    {
+      "name": "fp_icon_15_pack.s19",
+      "size": 181859,
+      "encrypted": true
+    },
+    {
+      "name": "fp_korean_font_13.s19",
+      "size": 296780,
+      "encrypted": true
+    },
+    {
+      "name": "fp_korean_font_15.s19",
+      "size": 329723,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_american_spanish_common_full_pack.s19",
+      "size": 285159,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_arabic_common_full_pack.s19",
+      "size": 591031,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_croatian_common_full_pack.s19",
+      "size": 345531,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_danish_common_full_pack.s19",
+      "size": 308843,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_dutchflemish_common_full_pack.s19",
+      "size": 318845,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_english_uk_common_full_pack.s19",
+      "size": 286257,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_finnish_common_full_pack.s19",
+      "size": 320630,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_french_common_full_pack.s19",
+      "size": 286036,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_german_common_full_pack.s19",
+      "size": 301536,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_greek_common_full_pack.s19",
+      "size": 357081,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_hebrew_common_full_pack.s19",
+      "size": 341518,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_hungarian_common_full_pack.s19",
+      "size": 330655,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_italian_common_full_pack.s19",
+      "size": 259982,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_korean_common_full_pack.s19",
+      "size": 81434,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_lithuanian_common_full_pack.s19",
+      "size": 670679,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_macedonian_common_full_pack.s19",
+      "size": 524371,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_mongolian_common_full_pack.s19",
+      "size": 109337,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_norwegian_common_full_pack.s19",
+      "size": 299419,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_polish_common_full_pack.s19",
+      "size": 234820,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_portuguese_common_full_pack.s19",
+      "size": 300525,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_russian_common_full_pack.s19",
+      "size": 603727,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_spanish_common_full_pack.s19",
+      "size": 279771,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_swedish_common_full_pack.s19",
+      "size": 311482,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_icelandic_common_full_pack.s19",
+      "size": 86632,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_thai_common_full_pack.s19",
+      "size": 73668,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_simplifiedchinese_common_full_pack.s19",
+      "size": 507576,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_traditionalchinese_common_full_pack.s19",
+      "size": 701789,
+      "encrypted": true
+    },
+    {
+      "name": "fp_language_japanese_common_full_pack.s19",
+      "size": 11431917,
+      "encrypted": true
+    },
+    {
+      "name": "fp_palette_grayscale_pack.s19",
+      "size": 6510,
+      "encrypted": true
+    },
+    {
+      "name": "fp_palette_standard_pack.s19",
+      "size": 6510,
+      "encrypted": true
+    },
+    {
+      "name": "fp_picture_132x90_13_pack.s19",
+      "size": 377273,
+      "encrypted": true
+    },
+    {
+      "name": "fp_prop_arabic_font_13_pack.s19",
+      "size": 16788,
+      "encrypted": true
+    },
+    {
+      "name": "fp_prop_arabic_font_15_pack.s19",
+      "size": 14695,
+      "encrypted": true
+    },
+    {
+      "name": "fp_prop_hebrew_font_13_pack.s19",
+      "size": 8327,
+      "encrypted": true
+    },
+    {
+      "name": "fp_prop_hebrew_font_15_pack.s19",
+      "size": 8920,
+      "encrypted": true
+    },
+    {
+      "name": "fp_prop_latin_font_13_pack.s19",
+      "size": 36775,
+      "encrypted": true
+    },
+    {
+      "name": "fp_prop_latin_font_15_pack.s19",
+      "size": 42495,
+      "encrypted": true
+    },
+    {
+      "name": "fp_russian_font_13_pack.s19",
+      "size": 20620,
+      "encrypted": true
+    },
+    {
+      "name": "fp_russian_font_15_pack.s19",
+      "size": 28180,
+      "encrypted": true
+    },
+    {
+      "name": "fp_font_thai_15_default_pack.s19",
+      "size": 7988,
+      "encrypted": true
+    },
+    {
+      "name": "fp_statusarea_132x90_15_pack.s19",
+      "size": 147920,
+      "encrypted": true
+    },
+    {
+      "name": "fp_statusarea_132x90_5_pack.s19",
+      "size": 58018,
+      "encrypted": true
+    },
+    {
+      "name": "fp_chinese_font_15_pack.s19",
+      "size": 2946503,
+      "encrypted": true
+    },
+    {
+      "name": "fp_japanese_font_15_pack.s19",
+      "size": 665323,
+      "encrypted": true
+    },
+    {
+      "name": "R3500010538.s19",
+      "size": 49465358,
+      "encrypted": true
+    },
+    {
+      "name": "short_info.txt",
+      "size": 144,
+      "encrypted": true
+    },
+    {
+      "name": "boot2-1.27.1.s19",
+      "size": 312471,
+      "encrypted": true
+    },
+    {
+      "name": "boot3-1.27.146.s19",
+      "size": 1611022,
+      "encrypted": true
+    },
+    {
+      "name": "upstart_kernel-1.27.113.s19",
+      "size": 4633674,
+      "encrypted": true
+    },
+    {
+      "name": "factory_upstart_kernel-1.27.113.bin",
+      "size": 940432,
+      "encrypted": true
+    }
+  ],
+  "nested_encrypted_count": 57,
+  "matching_MR15_2_or_MR19_x_downloaded": false,
+  "published_MR19_0_Clear_download_probe": {
+    "url": "https://radiosoftware.online/MOTOROLA/FIRMWARE/TETRA/MR19.0/MR19.0_NonE2E_Clear_FW9426_R07407023.zip",
+    "http_status": 403,
+    "bytes_downloaded": 0
+  },
+  "ss_tpi_functionality_verdict": "Not established by firmware analysis",
+  "ui_or_radio_changes": false
+}

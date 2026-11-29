@@ -79,7 +79,8 @@ sudo chown <пользователь>:<пользователь> /var/lib/tetra-
 ```sh
 python3 -m venv ~/tetra-dash-venv          # нужен пакет python3-venv
 ~/tetra-dash-venv/bin/pip install websockets
-mkdir -p ~/tetra-dash && cp ../dash/*.py ../dash/*.html ~/tetra-dash/
+mkdir -p ~/tetra-dash
+cp ../tetra_dash.py ../system_metrics.py ../dash.html ../dash.css ../dash.js ~/tetra-dash/
 ```
 
 ## 7. Юниты

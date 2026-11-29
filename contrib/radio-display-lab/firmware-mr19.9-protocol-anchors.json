@@ -1,0 +1,60 @@
+{
+  "hits": [
+    {
+      "component": "DSP",
+      "address": "0xc38f1caa",
+      "text": "HW_manage_process_alert_tone_rq: opcode[%d]"
+    },
+    {
+      "component": "DSP",
+      "address": "0xc38f1f96",
+      "text": "HW_manage_process_alert_tone_rq"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x273b",
+      "text": "waitpid"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x3667",
+      "text": "getpid"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x5d4aee",
+      "text": "ab_send_ergo_resp:ergo_ab_msg_type = DGNA_PROCESSING_RESP dgna_bkgd_needs_ack = %d, foreign_dgna_folder_clear = %d"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x5e0700",
+      "text": "+DGNA_IND:"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x5fa326",
+      "text": "%s:%d, waitpid err: %s (%d)"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x6287cc",
+      "text": "ergo_send_bkgd_idgna_assign_msg:num_groups = %u ack_request =%u assigned_groups ="
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x6288b0",
+      "text": "ergo_send_bkgd_idgna_deassign_msg:"
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x6288fd",
+      "text": "ergo_send_bkgd_idgna_deassign_msg:num_groups = %u ack_request =%u assigned_groups ="
+    },
+    {
+      "component": "ARM",
+      "file_offset": "0x6700a7",
+      "text": "DataSvcMsg{%p}: SetPI {PI=%d,PrevPI=%d,RefNum=%d}"
+    }
+  ],
+  "limits": "Text anchors only; absence does not establish lack of support."
+}

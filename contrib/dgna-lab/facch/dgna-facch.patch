@@ -1,0 +1,136 @@
+--- a/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
++++ b/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
+@@ -778,6 +778,39 @@
+         }
+     }
+ 
++
++    fn is_dgna_facch_receiver(call: &ActiveCall, dest: u32) -> bool {
++        call.dest_gssi == 909001 && call.tx_active && call.hangtime_start.is_none()
++            && [2501206,2503492].contains(&call.source_issi) && call.source_issi != dest
++            && (2..=4).contains(&call.ts) && matches!(call.origin, CallOrigin::Local { .. })
++    }
++
++    /// Isolated lab: one individually addressed DGNA assignment on the live call's STCH.
++    pub fn send_dgna_facch_lab(&self, queue: &mut MessageQueue, dest: u32,
++                              gssi: u32, name: &str, mode: u8) -> Result<usize, &'static str> {
++        if self.config.config().brew.is_some() { return Err("Brew must be disabled"); }
++        if gssi != 909001 || ![2501206,2503492].contains(&dest) {
++            return Err("Only laboratory radios and GSSI909001 are allowed");
++        }
++        if !self.config.state_read().subscribers.is_registered(dest) {
++            return Err("Receiver is not registered");
++        }
++        if !self.subscriber_groups.get(&dest).is_some_and(|groups| groups.contains(&gssi)) {
++            return Err("Receiver is not affiliated to laboratory group");
++        }
++        let mut calls = self.active_calls.iter().filter(|(_, call)| Self::is_dgna_facch_receiver(call,dest));
++        let Some((&id, call)) = calls.next() else { return Err("No active laboratory voice call for receiver"); };
++        if calls.next().is_some() { return Err("Ambiguous laboratory calls"); }
++        let sdu = super::ss_bs::build_dgna_lab(gssi,name,false,mode)?;
++        let len = sdu.get_len();
++        tracing::info!("DGNA FACCH LAB TX call_id={} source={} dest={} gssi={} ts={} mode={} name={:?} bits={}",
++            id,call.source_issi,dest,gssi,call.ts,mode,name,sdu.dump_bin());
++        // Use the same unacknowledged STCH transport as existing call signalling.
++        // DGNA's own ASSIGN ACK is the application-level confirmation.
++        queue.push_back(Self::build_sapmsg_stealing(sdu,TetraAddress::new(dest,SsiType::Issi),call.ts));
++        Ok(len)
++    }
++
+     pub fn tick_start(&mut self, queue: &mut MessageQueue, dltime: TdmaTime) {
+         self.dltime = dltime;
+         self.drive_tpi_info_lab(queue);
+@@ -1849,3 +1882,33 @@
+         queue.push_back(msg);
+     }
+ }
++
++#[cfg(test)]
++mod dgna_facch_guard_tests {
++    use super::*;
++    fn voice_call() -> ActiveCall {
++        ActiveCall { origin: CallOrigin::Local {caller_addr:TetraAddress::new(2501206,SsiType::Issi)},
++            dest_gssi:909001,source_issi:2501206,ts:3,usage:4,tx_active:true,
++            timer_refreshed:TdmaTime::default(),hangtime_start:None,brew_uuid:None }
++    }
++    #[test]
++    fn dgna_facch_only_targets_listener_of_active_local_lab_voice() {
++        let call=voice_call();
++        assert!(CcBsSubentity::is_dgna_facch_receiver(&call,2503492));
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&call,2501206));
++        let mut hang=call.clone();hang.hangtime_start=Some(TdmaTime::default());
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&hang,2503492));
++        let mut idle=call.clone();idle.tx_active=false;
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&idle,2503492));
++        let mut normal=call.clone();normal.dest_gssi=2501206;
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&normal,2503492));
++        let mut foreign=call.clone();foreign.source_issi=1234;
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&foreign,2503492));
++        let mut network=call.clone();network.origin=CallOrigin::Network {brew_uuid:uuid::Uuid::nil()};
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&network,2503492));
++        for ts in [0,1,5] {
++            let mut invalid=call.clone();invalid.ts=ts;
++            assert!(!CcBsSubentity::is_dgna_facch_receiver(&invalid,2503492));
++        }
++    }
++}
+--- a/crates/tetra-entities/src/net_control/commands.rs
++++ b/crates/tetra-entities/src/net_control/commands.rs
+@@ -37,6 +37,7 @@
+     SetTalkerName { handle: u32, ssi: u32, name: String },
+     /// Isolated lab only: one dedicated temporary DGNA group.
+     DgnaLab { handle: u32, dest_issi: u32, gssi: u32, name: String, remove: bool, attachment_mode: u8 },
++    DgnaLabFacch { handle: u32, dest_issi: u32, gssi: u32, name: String, attachment_mode: u8 },
+ }
+ 
+ /// Response sent back to the remote command server after processing a [`Command`].
+--- a/crates/tetra-entities/src/net_control/worker.rs
++++ b/crates/tetra-entities/src/net_control/worker.rs
+@@ -118,6 +118,7 @@
+             ControlCommand::TestCmdB { .. } => TetraEntity::Cmce,
+             ControlCommand::SetTalkerName { .. } => TetraEntity::Cmce,
+             ControlCommand::DgnaLab { .. } => TetraEntity::Cmce,
++            ControlCommand::DgnaLabFacch { .. } => TetraEntity::Cmce,
+         }
+     }
+ 
+--- a/crates/tetra-entities/src/cmce/cmce_bs.rs
++++ b/crates/tetra-entities/src/cmce/cmce_bs.rs
+@@ -104,6 +104,14 @@
+                         let success = self.cc.set_talker_name(ssi, &name);
+                         cep.respond(ControlResponse::SetTalkerNameResponse { handle, success });
+                     }
++                    ControlCommand::DgnaLabFacch { handle, dest_issi, gssi, name, attachment_mode } => {
++                        let result = self.cc.send_dgna_facch_lab(queue,dest_issi,gssi,&name,attachment_mode);
++                        let (queued,detail) = match result {
++                            Ok(bits) => (true,format!("FACCH queued {} bits; DGNA application ACK still required",bits)),
++                            Err(error) => (false,error.to_string()),
++                        };
++                        cep.respond(ControlResponse::DgnaLabResponse {handle,queued,detail});
++                    }
+                     ControlCommand::DgnaLab { handle, dest_issi, gssi, name, remove, attachment_mode } => {
+                         let result = self.ss.send_lab(queue, dest_issi, gssi, &name, remove, attachment_mode);
+                         let (queued, detail) = match result {
+--- a/tetra_dash_dgna.py
++++ b/tetra_dash_dgna.py
+@@ -223,6 +223,7 @@
+ def snapshot():
+     return {
+         "type": "snapshot",
++        "dgna_facch_lab": True,
+         "telemetry_link": STATE.telemetry_link,
+         "control_link": STATE.control_link,
+         "backhaul": STATE.backhaul,
+@@ -666,6 +667,12 @@
+                        "gssi": 909001, "name": str(req.get("name", "")),
+                        "remove": bool(req.get("remove", False)),
+                        "attachment_mode": int(req.get("mode", 4))}}
++    if req.get("facch"):
++        if req.get("remove"):
++            return {"ok": False, "error": "FACCH removal not permitted; remove while idle"}
++        fields = cmd["DgnaLab"]
++        fields.pop("remove")
++        cmd = {"DgnaLabFacch": fields}
+     fut = asyncio.get_running_loop().create_future()
+     STATE.pending[handle] = fut
+     try:

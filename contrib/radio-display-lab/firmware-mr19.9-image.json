@@ -1,0 +1,80 @@
+{
+  "main_s19_sha256": "5d645ee92468aed448565b525972ef2ec80de9f1b2caa2de20a307394ceac973",
+  "record_types": {
+    "0": 1,
+    "3": 550598,
+    "7": 1
+  },
+  "bad_record_lines": [],
+  "overlap_count": 0,
+  "segments": [
+    {
+      "address": 50331648,
+      "address_hex": "0x3000000",
+      "bytes": 336,
+      "sha256": "20eb3839700d05bbc5d387bb3e0c972ebb5bbf1b1b85dd45215560994d6c9a46",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-00-03000000.bin",
+      "header_hex": "0012f60c50010000000000000000000052333530303039343934202020202020"
+    },
+    {
+      "address": 83886080,
+      "address_hex": "0x5000000",
+      "bytes": 1320992,
+      "sha256": "590abc4476edc38c70a203c94ca06e99648c18c4df48913253121180b064e202",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-01-05000000.bin",
+      "header_hex": "8032f60c2028140000000000000000006933342e3030302e3934393430202020"
+    },
+    {
+      "address": 100663296,
+      "address_hex": "0x6000000",
+      "bytes": 716832,
+      "sha256": "40dd2960505edc3b83365a302acfeaceb94c152bdd414fdc7a91d04357b6c8bd",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-02-06000000.bin",
+      "header_hex": "9032f60c20f00a0000000000000000006933342e3030302e3934393430202020"
+    },
+    {
+      "address": 268435456,
+      "address_hex": "0x10000000",
+      "bytes": 2490160,
+      "sha256": "e80ba1a55373a7a1557efc4b5cf0e4b98ce0924b8bde22e28e3db52149569f9e",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-03-10000000.bin",
+      "header_hex": "4031f60c30ff25000000000000000000322e362e33342e362d31333730364153"
+    },
+    {
+      "address": 285212672,
+      "address_hex": "0x11000000",
+      "bytes": 5516896,
+      "sha256": "ecdef80ec060fcd1ddd5cd83042de726de90d6017332d6463010d17fcb416469",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-04-11000000.bin",
+      "header_hex": "2031f60c602e540000000000000000005233332e3030302e393439345c305300"
+    },
+    {
+      "address": 318767104,
+      "address_hex": "0x13000000",
+      "bytes": 5955920,
+      "sha256": "b245a1082720c092308c8426f8d91faef409cbd7afbaaa3101cc6bebab1445b6",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-05-13000000.bin",
+      "header_hex": "5031f60c50e15a0000000000000000005233342e3030302e3934393430532020"
+    },
+    {
+      "address": 419430400,
+      "address_hex": "0x19000000",
+      "bytes": 1617952,
+      "sha256": "1abba88f014f8de6db90eaa9a2fbb5f39fc5e80e8adf041e16d94d5deeca55b8",
+      "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\segment-06-19000000.bin",
+      "header_hex": "d032f60c20b0180000000000000000006933342e3030302e3934393430202020"
+    }
+  ],
+  "strings": [
+    {
+      "address": 420234685,
+      "address_hex": "0x190c45bd",
+      "text": "C!TPI"
+    },
+    {
+      "address": 420953701,
+      "address_hex": "0x19173e65",
+      "text": "syslog: unknown facility/priority: %x"
+    }
+  ]
+}

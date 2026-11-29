@@ -1,0 +1,71 @@
+{
+  "elf": "teds_app",
+  "mode": "ARM little endian",
+  "target_strings": {
+    "0x5dcaee": "ab_send_ergo_resp:ergo_ab_msg_type = DGNA_PROCESSING_RESP dgna_bkgd_needs_ack = %d, foreign_dgna_folder_clear = %d",
+    "0x5e8700": "+DGNA_IND:",
+    "0x6307cc": "ergo_send_bkgd_idgna_assign_msg:num_groups = %u ack_request =%u assigned_groups =",
+    "0x6308b0": "ergo_send_bkgd_idgna_deassign_msg:",
+    "0x6308fd": "ergo_send_bkgd_idgna_deassign_msg:num_groups = %u ack_request =%u assigned_groups ="
+  },
+  "absolute_pointer_pools": {
+    "0x393d8": {
+      "target": "0x5dcaee",
+      "text": "ab_send_ergo_resp:ergo_ab_msg_type = DGNA_PROCESSING_RESP dgna_bkgd_needs_ack = %d, foreign_dgna_folder_clear = %d"
+    },
+    "0x78ce0": {
+      "target": "0x5e8700",
+      "text": "+DGNA_IND:"
+    },
+    "0x2137bc": {
+      "target": "0x6307cc",
+      "text": "ergo_send_bkgd_idgna_assign_msg:num_groups = %u ack_request =%u assigned_groups ="
+    },
+    "0x2138e4": {
+      "target": "0x6308b0",
+      "text": "ergo_send_bkgd_idgna_deassign_msg:"
+    },
+    "0x2138ec": {
+      "target": "0x6308fd",
+      "text": "ergo_send_bkgd_idgna_deassign_msg:num_groups = %u ack_request =%u assigned_groups ="
+    }
+  },
+  "literal_ldr_references": [
+    {
+      "instruction_address": "0x39104",
+      "instruction": "ldr r3, [pc, #0x2cc]",
+      "pool": "0x393d8",
+      "target": "0x5dcaee",
+      "text": "ab_send_ergo_resp:ergo_ab_msg_type = DGNA_PROCESSING_RESP dgna_bkgd_needs_ack = %d, foreign_dgna_folder_clear = %d"
+    },
+    {
+      "instruction_address": "0x78cb8",
+      "instruction": "ldr r1, [pc, #0x20]",
+      "pool": "0x78ce0",
+      "target": "0x5e8700",
+      "text": "+DGNA_IND:"
+    },
+    {
+      "instruction_address": "0x213704",
+      "instruction": "ldr r3, [pc, #0xb0]",
+      "pool": "0x2137bc",
+      "target": "0x6307cc",
+      "text": "ergo_send_bkgd_idgna_assign_msg:num_groups = %u ack_request =%u assigned_groups ="
+    },
+    {
+      "instruction_address": "0x213818",
+      "instruction": "ldreq r3, [pc, #0xc4]",
+      "pool": "0x2138e4",
+      "target": "0x6308b0",
+      "text": "ergo_send_bkgd_idgna_deassign_msg:"
+    },
+    {
+      "instruction_address": "0x21383c",
+      "instruction": "ldr r3, [pc, #0xa8]",
+      "pool": "0x2138ec",
+      "target": "0x6308fd",
+      "text": "ergo_send_bkgd_idgna_deassign_msg:num_groups = %u ack_request =%u assigned_groups ="
+    }
+  ],
+  "limits": "Literal references only; exact function boundaries and DGNA-to-SS parser relationship not yet established."
+}

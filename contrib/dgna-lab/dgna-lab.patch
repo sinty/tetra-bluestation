@@ -1,0 +1,279 @@
+--- a/crates/tetra-entities/src/cmce/subentities/ss_bs.rs
++++ b/crates/tetra-entities/src/cmce/subentities/ss_bs.rs
+@@ -1,18 +1,118 @@
++//! Bounded local DGNA experiment, EN 300 392-9 table 4 and
++//! EN 300 392-12-22 tables 18-21, 45-48. Not a general DGNA service.
+ use crate::MessageQueue;
+-use tetra_saps::SapMsg;
++use tetra_config::bluestation::SharedConfig;
++use tetra_core::{BitBuffer, Layer2Service, Sap, SsiType, TetraAddress};
++use tetra_core::tetra_entities::TetraEntity;
++use tetra_saps::{SapMsg, SapMsgInner};
++use tetra_saps::lcmc::LcmcMleUnitdataReq;
+ 
+-/// Clause 12 Supplementary Services CMCE sub-entity
+-pub struct SsBsSubentity {}
++pub const LAB_GSSI: u32 = 909001;
++pub struct SsBsSubentity { config: SharedConfig }
+ 
++pub fn build_dgna_lab(gssi: u32, name: &str, remove: bool, mode: u8) -> Result<BitBuffer, &'static str> {
++    if gssi != LAB_GSSI { return Err("only the dedicated lab group is permitted"); }
++    if ![1,4].contains(&mode) { return Err("only attachment mode 1 or 4 is permitted"); }
++    if !remove && (name.is_empty() || name.len()>8 || !name.bytes().all(|b| (32..=126).contains(&b))) {
++        return Err("name must contain 1-8 printable ASCII characters");
++    }
++    let mut ss=BitBuffer::new_autoexpand(32);
++    ss.write_bits(22,6);
++    ss.write_bits(if remove {9} else {7},5);
++    ss.write_bits(1,5); // Exactly ONE group. Zero in DEASSIGN would remove all groups.
++    ss.write_bits(gssi as u64,24);
++    ss.write_bits(0,1); // Group extension absent, current MNI.
++    if !remove {
++        ss.write_bits(mode as u64,3);
++        ss.write_bits(1,1); // Group assignment O-bit: type-2 elements follow.
++        ss.write_bits((mode==1) as u64,1); // Class of usage mandatory for attached group.
++        if mode==1 { ss.write_bits(4,3); } // Selected group, changeable by user.
++        ss.write_bits(1,1); // Mnemonic present.
++        ss.write_bits(1,7); // ISO 8859-1 alphabet, EN 300 392-9 table 17.
++        ss.write_bits((name.len()*8) as u64,8); // Length in BITS.
++        for b in name.bytes() { ss.write_bits(b as u64,8); }
++        ss.write_bits(0,3); // Security length, additional length, VGSSI absent.
++    }
++    ss.write_bits(1,1); // Application acknowledgement requested.
++    ss.write_bits(0,1); // SS terminating O-bit.
++    let mut out=BitBuffer::new_autoexpand(40);
++    out.write_bits(16,5); // D-FACILITY.
++    out.write_bits(1,4); // One SS PDU, NO routing field in the downlink.
++    out.write_bits(ss.get_len() as u64,11);
++    ss.seek(0);
++    let ss_len=ss.get_len();
++    out.copy_bits(&mut ss,ss_len);
++    out.write_bits(0,1); // D-FACILITY terminating O-bit.
++    out.seek(0);
++    Ok(out)
++}
++#[derive(Debug, PartialEq, Eq)]
++pub struct LabAck { pub kind: u8, pub gssi: u32, pub result: u8, pub attached: Option<bool>, pub complete: Option<bool> }
++fn read(buf: &mut BitBuffer, n: usize) -> Result<u64, &'static str> {
++    buf.read_bits(n).ok_or("truncated facility")
++}
++pub fn parse_dgna_lab_acks(buf: &mut BitBuffer) -> Result<Vec<LabAck>, &'static str> {
++    if read(buf,5)? != 16 { return Err("not U-FACILITY"); }
++    let routing=read(buf,2)?;
++    if routing==3 { read(buf,24)?; }
++    else if routing!=0 { return Err("unsupported routing"); }
++    let n=read(buf,4)?;
++    if n==0 { return Err("no SS PDU"); }
++    let mut acks=Vec::new();
++    for _ in 0..n {
++        let len=read(buf,11)? as usize;
++        if len>buf.get_len_remaining() { return Err("SS length exceeds facility"); }
++        let mut ss=BitBuffer::new(len);
++        ss.copy_bits(buf,len);
++        ss.seek(0);
++        let ss_type=read(&mut ss,6)?;
++        if ss_type!=22 { continue; }
++        let kind=read(&mut ss,5)? as u8;
++        if kind!=8 && kind!=10 { continue; }
++        let count=read(&mut ss,5)?;
++        let first=acks.len();
++        for _ in 0..count {
++            let gssi=read(&mut ss,24)? as u32;
++            if read(&mut ss,1)?!=0 { read(&mut ss,24)?; }
++            let result=read(&mut ss,2)? as u8;
++            let attached=if kind==8 { Some(read(&mut ss,1)?!=0) } else { None };
++            acks.push(LabAck {kind,gssi,result,attached,complete:None});
++        }
++        if kind==10 {
++            let complete=read(&mut ss,1)?!=0;
++            for ack in &mut acks[first..] { ack.complete=Some(complete); }
++        }
++        if read(&mut ss,1)?!=0 { return Err("unsupported SS optional elements"); }
++        if ss.get_len_remaining()!=0 { return Err("unconsumed SS bits"); }
++    }
++    if buf.get_len_remaining()>0 && read(buf,1)?!=0 { return Err("unsupported outer optional elements"); }
++    Ok(acks)
++}
+ impl SsBsSubentity {
+-    pub fn new() -> Self {
+-        SsBsSubentity {}
++    pub fn new(config: SharedConfig) -> Self { Self {config} }
++    pub fn send_lab(&self, queue: &mut MessageQueue, dest: u32, gssi: u32, name: &str, remove: bool, mode: u8) -> Result<usize,&'static str> {
++        if self.config.config().brew.is_some() { return Err("Brew must be disabled for this lab"); }
++        if ![2501206,2503492].contains(&dest) { return Err("destination is not a lab radio"); }
++        if !self.config.state_read().subscribers.is_registered(dest) { return Err("destination is not registered"); }
++        let sdu=build_dgna_lab(gssi,name,remove,mode)?;
++        let len=sdu.get_len();
++        tracing::info!("DGNA LAB TX dest={} gssi={} remove={} mode={} name={:?} bits={}",dest,gssi,remove,mode,name,sdu.dump_bin());
++        queue.push_back(SapMsg {sap:Sap::LcmcSap,src:TetraEntity::Cmce,dest:TetraEntity::Mle,
++            msg:SapMsgInner::LcmcMleUnitdataReq(LcmcMleUnitdataReq {
++                sdu,handle:0,endpoint_id:0,link_id:0,layer2service:Layer2Service::Acknowledged,
++                pdu_prio:0,layer2_qos:0,stealing_permission:false,stealing_repeats_flag:false,
++                chan_alloc:None,main_address:TetraAddress::new(dest,SsiType::Issi),tx_reporter:None,
++            })});
++        Ok(len)
+     }
+-
+-    pub fn route_re_deliver(&mut self, _queue: &mut MessageQueue, mut _message: SapMsg) {
+-        tracing::trace!("route_re_deliver");
+-
+-        // Handle the incoming unit data indication
+-        unimplemented!();
++    pub fn route_re_deliver(&mut self, _queue: &mut MessageQueue, mut message: SapMsg) {
++        let SapMsgInner::LcmcMleUnitdataInd(prim)=&mut message.msg else { return; };
++        let issi=prim.received_tetra_address.ssi;
++        tracing::info!("DGNA LAB U-FACILITY issi={} bits={}",issi,prim.sdu.dump_bin());
++        match parse_dgna_lab_acks(&mut prim.sdu) {
++            Ok(acks)=>for ack in acks { tracing::info!("DGNA LAB ACK issi={} kind={} gssi={} result={} attached={:?} complete={:?}",
++                issi,ack.kind,ack.gssi,ack.result,ack.attached,ack.complete); },
++            Err(error)=>tracing::warn!("DGNA LAB U-FACILITY issi={} ignored: {}",issi,error),
++        }
+     }
+ }
+--- a/crates/tetra-entities/src/cmce/cmce_bs.rs
++++ b/crates/tetra-entities/src/cmce/cmce_bs.rs
+@@ -30,7 +30,7 @@
+             control,
+             sds: SdsBsSubentity::new(config.clone()),
+             cc: CcBsSubentity::new(config.clone()),
+-            ss: SsBsSubentity::new(),
++            ss: SsBsSubentity::new(config.clone()),
+         }
+     }
+ 
+@@ -69,8 +69,7 @@
+                 self.sds.route_rf_deliver(_queue, message);
+             }
+             CmcePduTypeUl::UFacility => {
+-                unimplemented_log!("{:?}", pdu_type);
+-                // self.ss.route_xx_deliver(_queue, message);
++                self.ss.route_re_deliver(_queue, message);
+             }
+             CmcePduTypeUl::CmceFunctionNotSupported => {
+                 unimplemented_log!("{:?}", pdu_type);
+@@ -104,6 +103,14 @@
+                     ControlCommand::SetTalkerName { handle, ssi, name } => {
+                         let success = self.cc.set_talker_name(ssi, &name);
+                         cep.respond(ControlResponse::SetTalkerNameResponse { handle, success });
++                    }
++                    ControlCommand::DgnaLab { handle, dest_issi, gssi, name, remove, attachment_mode } => {
++                        let result = self.ss.send_lab(queue, dest_issi, gssi, &name, remove, attachment_mode);
++                        let (queued, detail) = match result {
++                            Ok(bits) => (true, format!("queued {} bits; application ACK still required", bits)),
++                            Err(error) => (false, error.to_string()),
++                        };
++                        cep.respond(ControlResponse::DgnaLabResponse { handle, queued, detail });
+                     }
+                     _ => {
+                         panic!("Unsupported command {:?}", cmd);
+--- a/crates/tetra-entities/src/net_control/commands.rs
++++ b/crates/tetra-entities/src/net_control/commands.rs
+@@ -35,6 +35,8 @@
+     /// Пустое имя стирает запись. Добавлено в конец, чтобы не сдвигать
+     /// номера прежних вариантов в двоичном кодеке.
+     SetTalkerName { handle: u32, ssi: u32, name: String },
++    /// Isolated lab only: one dedicated temporary DGNA group.
++    DgnaLab { handle: u32, dest_issi: u32, gssi: u32, name: String, remove: bool, attachment_mode: u8 },
+ }
+ 
+ /// Response sent back to the remote command server after processing a [`Command`].
+@@ -46,4 +48,5 @@
+     SendSdsResponse { handle: u32, success: bool },
+     /// Response to [`Command::SetTalkerName`].
+     SetTalkerNameResponse { handle: u32, success: bool },
++    DgnaLabResponse { handle: u32, queued: bool, detail: String },
+ }
+--- a/crates/tetra-entities/src/net_control/worker.rs
++++ b/crates/tetra-entities/src/net_control/worker.rs
+@@ -117,6 +117,7 @@
+             ControlCommand::CommandA { .. } => TetraEntity::Mm,
+             ControlCommand::TestCmdB { .. } => TetraEntity::Cmce,
+             ControlCommand::SetTalkerName { .. } => TetraEntity::Cmce,
++            ControlCommand::DgnaLab { .. } => TetraEntity::Cmce,
+         }
+     }
+ 
+--- a/crates/tetra-entities/tests/test_dgna_lab.rs
++++ b/crates/tetra-entities/tests/test_dgna_lab.rs
+@@ -0,0 +1,81 @@
++mod common;
++use common::ComponentTest;
++use tetra_config::bluestation::{StackMode,CfgBrew};
++use tetra_core::{BitBuffer,Layer2Service,SsiType};
++use tetra_entities::cmce::subentities::ss_bs::{build_dgna_lab,parse_dgna_lab_acks,SsBsSubentity,LAB_GSSI};
++use tetra_saps::SapMsgInner;
++use tetra_entities::MessageQueue;
++fn r(b: &mut BitBuffer,n: usize)->u64 { b.read_bits(n).unwrap() }
++#[test]
++fn assignment_has_expected_standard_fields_and_bounded_name() {
++ for mode in [1,4] { for name in ["LAB A","12345678"] {
++    let mut b=build_dgna_lab(LAB_GSSI,name,false,mode).unwrap();
++    assert_eq!(r(&mut b,5),16); assert_eq!(r(&mut b,4),1);
++    let ss_len=r(&mut b,11) as usize;
++    assert_eq!(b.get_len_remaining(),ss_len+1);
++    assert_eq!(r(&mut b,6),22); assert_eq!(r(&mut b,5),7); assert_eq!(r(&mut b,5),1);
++    assert_eq!(r(&mut b,24),909001); assert_eq!(r(&mut b,1),0); assert_eq!(r(&mut b,3),mode as u64);
++    assert_eq!(r(&mut b,1),1); assert_eq!(r(&mut b,1),(mode==1) as u64);
++    if mode==1 { assert_eq!(r(&mut b,3),4); }
++    assert_eq!(r(&mut b,1),1); assert_eq!(r(&mut b,7),1);
++    assert_eq!(r(&mut b,8),name.len() as u64*8);
++    for byte in name.bytes() { assert_eq!(r(&mut b,8),byte as u64); }
++    assert_eq!(r(&mut b,3),0); assert_eq!(r(&mut b,1),1); assert_eq!(r(&mut b,2),0);
++    assert_eq!(b.get_len_remaining(),0);
++    assert!(b.get_len()<=155);
++ }}
++ for (g,n,m) in [(2501206,"LAB A",4),(0,"LAB A",4),(909001,"",4),(909001,"123456789",4),(909001,"bad\n",4),(909001,"LAB A",0)] {
++    assert!(build_dgna_lab(g,n,false,m).is_err());
++ }
++}
++#[test]
++fn removal_can_only_address_one_dedicated_group() {
++ let mut b=build_dgna_lab(LAB_GSSI,"",true,4).unwrap();
++ assert_eq!(r(&mut b,5),16); assert_eq!(r(&mut b,4),1); assert_eq!(r(&mut b,11),43);
++ assert_eq!(r(&mut b,6),22); assert_eq!(r(&mut b,5),9); assert_eq!(r(&mut b,5),1);
++ assert_eq!(r(&mut b,24),909001); assert_eq!(r(&mut b,1),0);
++ assert_eq!(r(&mut b,1),1); assert_eq!(r(&mut b,2),0); assert_eq!(b.get_len_remaining(),0);
++ assert!(build_dgna_lab(2501206,"",true,4).is_err());
++}
++fn ack_packet(kind:u64)->BitBuffer {
++ let mut b=BitBuffer::new_autoexpand(20);
++ b.write_bits(16,5);b.write_bits(0,2);b.write_bits(1,4);b.write_bits(45,11);
++ b.write_bits(22,6);b.write_bits(kind,5);b.write_bits(1,5);b.write_bits(909001,24);
++ b.write_bits(0,1);b.write_bits(1,2);b.write_bits(1,1);b.write_bits(0,2);b.seek(0);b
++}
++#[test]
++fn application_ack_parser_accepts_both_kinds_and_rejects_every_truncation() {
++ for kind in [8,10] {
++    let original=ack_packet(kind);
++    let acks=parse_dgna_lab_acks(&mut original.clone()).unwrap();
++    assert_eq!(acks.len(),1);assert_eq!(acks[0].gssi,909001);assert_eq!(acks[0].result,1);
++    if kind==8 {assert_eq!(acks[0].attached,Some(true));} else {assert_eq!(acks[0].complete,Some(true));}
++    // Optional outer O-bit may be omitted by a peer; every other truncation must fail.
++    for len in 0..original.get_len()-1 {
++        let mut truncated=BitBuffer::new(len);truncated.copy_bits(&mut original.clone(),len);truncated.seek(0);
++        assert!(parse_dgna_lab_acks(&mut truncated).is_err(),"accepted {} bits",len);
++    }
++ }
++}
++#[test]
++fn sender_requires_offline_local_registered_radio_and_uses_acknowledged_unicast() {
++ let test=ComponentTest::new(StackMode::Bs,None);
++ let ss=SsBsSubentity::new(test.config.clone());
++ let mut q=MessageQueue::new();
++ assert!(ss.send_lab(&mut q,2501206,LAB_GSSI,"LAB A",false,4).is_err());
++ test.config.state_write().subscribers.register(2501206);
++ assert!(ss.send_lab(&mut q,1234,LAB_GSSI,"LAB A",false,4).is_err());
++ assert!(ss.send_lab(&mut q,2501206,2501206,"LAB A",false,4).is_err());
++ ss.send_lab(&mut q,2501206,LAB_GSSI,"LAB A",false,4).unwrap();
++ let SapMsgInner::LcmcMleUnitdataReq(p)=q.pop_front().unwrap().msg else {panic!()};
++ assert_eq!(p.main_address.ssi,2501206);assert_eq!(p.main_address.ssi_type,SsiType::Issi);
++ assert!(matches!(p.layer2service,Layer2Service::Acknowledged));assert!(!p.stealing_permission);assert!(p.chan_alloc.is_none());
++ assert!(q.pop_front().is_none());
++ let mut cfg=ComponentTest::get_default_test_config(StackMode::Bs);
++ cfg.brew=Some(CfgBrew { host:"127.0.0.1".into(),port:443,tls:false,username:None,password:None,reconnect_delay:std::time::Duration::from_secs(15),jitter_initial_latency_frames:0,feature_sds_enabled:true,whitelisted_ssis:None });
++ let online=ComponentTest::from_config(cfg,None);
++ online.config.state_write().subscribers.register(2501206);
++ let ss=SsBsSubentity::new(online.config);
++ assert!(ss.send_lab(&mut q,2501206,LAB_GSSI,"LAB A",false,4).is_err());
++ assert!(q.pop_front().is_none());
++}

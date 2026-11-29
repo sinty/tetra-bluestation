@@ -20,6 +20,30 @@ The documentation repository contains:
 
 Contributions to the documentation follow the same pull-request-based workflow as the main codebase, see the appropriate "Contributions" chapter.
 
+### Dashboard and local research notes
+
+The following project notes are in Russian:
+
+- [tetra-dash](contrib/tetra-dash/README.md): live dashboard, SDS and Home Mode
+  Display, waiting for radio-channel release, deployment and rollback on Windows
+  and macOS. Confirmed messaging results are in
+  [the diagnostic evidence](contrib/tetra-dash/evidence/message-diagnosis-20261129.json).
+- [Radio display research](contrib/radio-display-lab/README.md): confirmed packet
+  formats, RF decoding, firmware audits, and the limits of SS-TPI and remote
+  display commands. Firmware binaries and raw IQ captures are not included.
+- [DGNA research](contrib/dgna-lab/README.md) and
+  [FACCH results](contrib/dgna-lab/FACCH.md): isolated trials, acknowledgements,
+  affiliation fixes, cleanup, and the return to ordinary operation.
+- [Project knowledge](AGENTS.md): current operational facts and historical
+  observations. Historical lab states do not authorize new experiments.
+
+Research directories retain their historical checkpoint manifests. Their
+`publication-sha256.json` files describe the published snapshot; publication
+metadata identifies reports with private endpoint addresses removed. The
+unredacted local originals and transient deployment reports remain outside Git.
+The [archived worktree patch](contrib/radio-display-lab/worktree-research-candidate.patch)
+preserves separate Rust research changes without applying them to this revision.
+
 ## Acknowledgements
 
 - Thanks to Harald Welte and the osmocom crew for their amazing initial work on osmocom-tetra, without which this project would not have existed. 

@@ -1,0 +1,16 @@
+{
+  "armed_at_utc": "2026-11-28T19:37:45.709866+00:00",
+  "until_utc": "2026-11-28T20:37:45.929555+00:00",
+  "wait_seconds": 3600,
+  "source": 2501206,
+  "dest": 2503492,
+  "gssi": 909001,
+  "name": "LAB F1",
+  "one_shot": true,
+  "exec_session": 14566,
+  "status": "completed_one_facch_packet_at_22:39:26_MSK",
+  "cleanup_required": false,
+  "reconnect_brandmeister_authorized": false,
+  "restoration_authorized_later": "User requested restoring radios and BS to working state",
+  "final_state": "Original BS and dashboard active, BrandMeister connected; both radios2501206; no909001"
+}

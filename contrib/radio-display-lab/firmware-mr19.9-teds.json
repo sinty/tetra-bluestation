@@ -1,0 +1,45 @@
+{
+  "file": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\teds_app",
+  "bytes": 7094508,
+  "sha256": "db6290ae598436e2e568eda0a2604ef349ed1675f71dca1889abd7e73dc46a88",
+  "elf": {
+    "class": 1,
+    "endian": 1,
+    "machine": 40,
+    "entry": "0x134d8"
+  },
+  "matching_strings": [
+    {
+      "offset": 10043,
+      "text": "waitpid"
+    },
+    {
+      "offset": 13927,
+      "text": "getpid"
+    },
+    {
+      "offset": 6141838,
+      "text": "RESPONSE_HANDLER::HandlePeiAtcmdTnccResp(msg_ptr{ tncmce_msg_type == %s, tncc_request_type == %s, reason == %s  }){"
+    },
+    {
+      "offset": 6265522,
+      "text": "CMCE_SDS_TASK"
+    },
+    {
+      "offset": 6265536,
+      "text": "CMCE_PC_TASK"
+    },
+    {
+      "offset": 6265549,
+      "text": "CMCE_CC_TASK"
+    },
+    {
+      "offset": 6267686,
+      "text": "%s:%d, waitpid err: %s (%d)"
+    },
+    {
+      "offset": 6750375,
+      "text": "DataSvcMsg{%p}: SetPI {PI=%d,PrevPI=%d,RefNum=%d}"
+    }
+  ]
+}

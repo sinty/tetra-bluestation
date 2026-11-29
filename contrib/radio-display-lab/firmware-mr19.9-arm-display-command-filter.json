@@ -1,0 +1,44 @@
+{
+  "membership_helper": "0x6e460",
+  "table_address": "0x5e5860",
+  "command_ids": [
+    "0x59",
+    "0x5b",
+    "0x5a"
+  ],
+  "caller_regions": {
+    "0x751dc": [
+      "0007519c: pop      {r4, r5, fp, lr}",
+      "000751a0: b        #0x6e444",
+      "000751a4: push     {r4, r5, fp, lr}",
+      "000751a8: mov      r4, r0",
+      "000751ac: ldr      r0, [r0, #8]",
+      "000751b0: add      fp, sp, #0xc",
+      "000751b4: ldr      r3, [r0]",
+      "000751b8: mov      r5, r1",
+      "000751bc: ldr      r3, [r3, #8]",
+      "000751c0: mov      r1, #0x25",
+      "000751c4: blx      r3",
+      "000751c8: cmp      r0, #0",
+      "000751cc: popeq    {r4, r5, fp, pc}",
+      "000751d0: ldr      r0, [r4, #4]",
+      "000751d4: mov      r1, r5",
+      "000751d8: pop      {r4, r5, fp, lr}",
+      "000751dc: b        #0x6e460",
+      "000751e0: push     {r4, r5, fp, lr}",
+      "000751e4: mov      r4, r0",
+      "000751e8: ldr      r0, [r0, #8]",
+      "000751ec: add      fp, sp, #0xc",
+      "000751f0: ldr      r3, [r0]",
+      "000751f4: mov      r5, r1",
+      "000751f8: ldr      r3, [r3, #8]",
+      "000751fc: mov      r1, #0x23",
+      "00075200: blx      r3",
+      "00075204: cmp      r0, #0",
+      "00075208: bne      #0x75294",
+      "0007520c: mov      r0, r4",
+      "00075210: mov      r1, r5"
+    ]
+  },
+  "scope": "Observed membership and surrounding gates; codeplug field identities require separate mapping"
+}

@@ -1,0 +1,496 @@
+{
+  "release": "MR19.9",
+  "source_model_family": "freon_portable",
+  "mapped_setting_count": 3612,
+  "relevant_settings": [
+    {
+      "key": "0070120020",
+      "path": "Audio Settings / User Profile 1 / Profile Alias/Name",
+      "help_url": "5b03ddf7.html"
+    },
+    {
+      "key": "00100",
+      "path": "Contact Book / Contact List",
+      "help_url": "62ed4bed.html"
+    },
+    {
+      "key": "0001000010",
+      "path": "Contact Book / Contact List / ____Name____",
+      "help_url": "48b95bbe.html"
+    },
+    {
+      "key": "0001000070",
+      "path": "Contact Book / Contact List / ___Home___",
+      "help_url": "304bc603.html"
+    },
+    {
+      "key": "0001000120",
+      "path": "Contact Book / Contact List / ___Other__",
+      "help_url": "178fd8f1.html"
+    },
+    {
+      "key": "0001000110",
+      "path": "Contact Book / Contact List / ___PABX___",
+      "help_url": "bb64b2af.html"
+    },
+    {
+      "key": "0001000100",
+      "path": "Contact Book / Contact List / ___Work___",
+      "help_url": "7ee16beb.html"
+    },
+    {
+      "key": "0001000090",
+      "path": "Contact Book / Contact List / __Mobile__",
+      "help_url": "2b40d4bf.html"
+    },
+    {
+      "key": "0001000030",
+      "path": "Contact Book / Contact List / __Private_",
+      "help_url": "6507e938.html"
+    },
+    {
+      "key": "0001000060",
+      "path": "Contact Book / Contact List / End-to-End^Encryption^Mode",
+      "help_url": "1561d60f.html"
+    },
+    {
+      "key": "0001000080",
+      "path": "Contact Book / Contact List / Speed^Dial",
+      "help_url": "2d2df1b5.html"
+    },
+    {
+      "key": "0001000020",
+      "path": "Contact Book / Contact List / Status",
+      "help_url": "5816724a.html"
+    },
+    {
+      "key": "0112580100",
+      "path": "Data Services / SDS Remote Control / Remote Control Services / Enable Display Management",
+      "help_url": "7e628b65.html"
+    },
+    {
+      "key": "00105",
+      "path": "Display Parameters / Home Mode Display",
+      "help_url": "b5811902.html"
+    },
+    {
+      "key": "0001050020",
+      "path": "Display Parameters / Home Mode Display / Home Mode Display Protocol Identifier",
+      "help_url": "97c7c239.html"
+    },
+    {
+      "key": "0001050010",
+      "path": "Display Parameters / Home Mode Display / Home Mode Display Text",
+      "help_url": "abaeef8a.html"
+    },
+    {
+      "key": "0001050030",
+      "path": "Display Parameters / Home Mode Display / Welcome Screen",
+      "help_url": "85bc58b3.html"
+    },
+    {
+      "key": "0086020200",
+      "path": "Display Parameters / Menu Configuration / Contacts / Contact List",
+      "help_url": "f6564371.html"
+    },
+    {
+      "key": "0203040050",
+      "path": "Emergency Options / Disaster Alert / Disaster Alert Alias",
+      "help_url": "a7db0ebb.html"
+    },
+    {
+      "key": "0203410050",
+      "path": "Emergency Options / Emergency Call Options / Emergency Call Destination - TMO / Non-Tactical Alias",
+      "help_url": "d55de120.html"
+    },
+    {
+      "key": "0020350030",
+      "path": "Emergency Options / Emergency SDS Status Options / Emergency SDS Status Alias",
+      "help_url": "12d29313.html"
+    },
+    {
+      "key": "0000060190",
+      "path": "Feature Flags / Home Mode Display",
+      "help_url": "a75bbebf.html"
+    },
+    {
+      "key": "0000290030",
+      "path": "Mobility and System Parameters / Address Extension / __Alias___",
+      "help_url": "c1e13505.html"
+    },
+    {
+      "key": "0050000270",
+      "path": "Mobility and System Parameters / Mobility Parameters / SIM Card Network Alias",
+      "help_url": "cf5b75f7.html"
+    },
+    {
+      "key": "0000010280",
+      "path": "Subscriber Unit Parameters / Country Identification",
+      "help_url": "2a341b70.html"
+    },
+    {
+      "key": "0000010070",
+      "path": "Subscriber Unit Parameters / Network Identification Code",
+      "help_url": "3eadb645.html"
+    },
+    {
+      "key": "0203110030",
+      "path": "TMO Voice Services / Announcement Call / Announcement Call Alias",
+      "help_url": "6dcce5cb.html"
+    },
+    {
+      "key": "0080340030",
+      "path": "TMO Voice Services / Emergency Options / Address List 2 / Non-Tactical Alias",
+      "help_url": "16251940.html"
+    },
+    {
+      "key": "0002030170",
+      "path": "TMO Voice Services / Emergency Options / Emergency SDS Alias",
+      "help_url": "12d29313.html"
+    },
+    {
+      "key": "0002020070",
+      "path": "TMO Voice Services / Voice Services Options / PTT ID",
+      "help_url": "6ef4f098.html"
+    },
+    {
+      "key": "0112730030",
+      "path": "User Application / RMS / RMS Settings / Calling Party Address",
+      "help_url": "0c05252b.html"
+    },
+    {
+      "key": "0203420030",
+      "path": "Emergency Options / Emergency Call Options / Emergency Call Destination - DMO / Non-Tactical Alias",
+      "help_url": "16251940.html"
+    },
+    {
+      "key": "0080330030",
+      "path": "TMO Voice Services / Emergency Options / Address List 1 / Non-Tactical Alias",
+      "help_url": "16251940.html"
+    },
+    {
+      "key": "0112730040",
+      "path": "User Application / RMS / RMS Settings / Calling Party Base Address",
+      "help_url": "fc3b083d.html"
+    },
+    {
+      "key": "0112730050",
+      "path": "User Application / RMS / RMS Settings / Calling Party Upper Address",
+      "help_url": "d080ea51.html"
+    },
+    {
+      "key": "0086020160",
+      "path": "Display Parameters / Menu Configuration / Messages / Additional Address / Select Additional Address / Alias List",
+      "help_url": "fe953ea3.html"
+    },
+    {
+      "key": "0009280010",
+      "path": "TalkGroups / TMO / TMO Additional Address List / __Alias___",
+      "help_url": "b6374065.html"
+    },
+    {
+      "key": "0113580090",
+      "path": "Data Services / Remote Control / SDS Remote Control Services / Enable Display Management",
+      "help_url": "7e628b65.html"
+    },
+    {
+      "key": "0080270010",
+      "path": "User Application / Call-Out / Call-Out Pre-Coded Status / __Alias___",
+      "help_url": "0dc1ede5.html"
+    },
+    {
+      "key": "0112750030",
+      "path": "User Application / RMS / RMS Buttons / RMS Alias",
+      "help_url": "5b349da9.html"
+    },
+    {
+      "key": "0112770010",
+      "path": "User Application / RMS / RMS Address Bundles Masks List / __Alias___",
+      "help_url": "55dd84f1.html"
+    },
+    {
+      "key": "0037000030",
+      "path": "Connectivity / Bluetooth / SPP Device Routing Table / SPP UUID Alias",
+      "help_url": "1e0cf7a9.html"
+    },
+    {
+      "key": "0037200010",
+      "path": "Connectivity / Bluetooth / SPP Device Routing Table / Serial Port Profile Customized UUID Mapping Table / SPP UUID Alias",
+      "help_url": "8473c6ed.html"
+    },
+    {
+      "key": "0001290030",
+      "path": "Mobility and System Parameters / Networks / Alias",
+      "help_url": "0e3eb819.html"
+    },
+    {
+      "key": "0001290220",
+      "path": "Mobility and System Parameters / Networks / Non-Tactical Alias",
+      "help_url": "b54e5f85.html"
+    },
+    {
+      "key": "0938200010",
+      "path": "TalkGroups / TMO / International Talkgroups / Link 1 / Link / Alias",
+      "help_url": "bc39e4eb.html"
+    },
+    {
+      "key": "0080290010",
+      "path": "User Application / Call-Out / Availability Status / Alias",
+      "help_url": "071d4d09.html"
+    },
+    {
+      "key": "66711",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters",
+      "help_url": "cb5d7e58.html"
+    },
+    {
+      "key": "0667110010",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 1",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110020",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 2",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110030",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 3",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110040",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 4",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110050",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 5",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110060",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 6",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110070",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 7",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110080",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 8",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110090",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 9",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110100",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 10",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110110",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 11",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110120",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 12",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667130010",
+      "path": "User Profile / User Profile 1 / Callout Alert Indication / Indication for Alert from Other Calling Parties",
+      "help_url": "a83a2e46.html"
+    },
+    {
+      "key": "0667140010",
+      "path": "User Profile / User Profile 1 / Message Indication / Indication for Message from My Calling Party",
+      "help_url": "2fb45838.html"
+    },
+    {
+      "key": "0667140020",
+      "path": "User Profile / User Profile 1 / Message Indication / Indication for Message from Other Calling Parties",
+      "help_url": "97ff1061.html"
+    },
+    {
+      "key": "0667150010",
+      "path": "User Profile / User Profile 1 / Status Indication / Indication for Status from My Calling Party",
+      "help_url": "ae93b0c8.html"
+    },
+    {
+      "key": "0667150020",
+      "path": "User Profile / User Profile 1 / Status Indication / Indication for Status from Other Calling Parties",
+      "help_url": "08f5f3f3.html"
+    },
+    {
+      "key": "0077200010",
+      "path": "User Indication / Alias",
+      "help_url": "127d86bc.html"
+    },
+    {
+      "key": "0129100030",
+      "path": "Mobility and System Parameters / Networks / Home / Network Alias",
+      "help_url": "bc6c3c24.html"
+    },
+    {
+      "key": "0667110130",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 13",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110140",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 14",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110150",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 15",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0667110160",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 16",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0203510030",
+      "path": "Emergency Options / Emergency Call Options / Emergency Call Destination - TMO in LST / Non-Tactical Alias",
+      "help_url": "1a6f7daf.html"
+    },
+    {
+      "key": "0077230030",
+      "path": "Emergency Options / Emergency SDS Status Options / Emergency SDS Status Options - TMO / Emergency SDS Status Alias",
+      "help_url": "12d29313.html"
+    },
+    {
+      "key": "0077210030",
+      "path": "Emergency Options / Emergency SDS Status Options / Emergency SDS Status Options - TMO in LST / Emergency SDS Status Alias",
+      "help_url": "5eb5a6a7.html"
+    },
+    {
+      "key": "0001000040",
+      "path": "Contact Book / Contact List / Simplex Hook Method",
+      "help_url": "4a6a2c4f.html"
+    },
+    {
+      "key": "0001000050",
+      "path": "Contact Book / Contact List / Duplex Hook Method",
+      "help_url": "44e8c5b8.html"
+    },
+    {
+      "key": "0001050025",
+      "path": "Display Parameters / Home Mode Display / Home Mode Display Volume Level",
+      "help_url": "260d402d.html"
+    },
+    {
+      "key": "0066815020",
+      "path": "User Profile / User Profile 1 / TMO Sub-Address / Sub-Address 1 / Entries / Alias",
+      "help_url": "c2349b41.html"
+    },
+    {
+      "key": "0066917020",
+      "path": "User Profile / User Profile 1 / DMO Sub-Address / Sub-Address 1 / Entries / Alias",
+      "help_url": "8015e5e4.html"
+    },
+    {
+      "key": "0112800060",
+      "path": "Data Services / AT Commands / Preferred Incoming Caller ID",
+      "help_url": "8e1ea273.html"
+    },
+    {
+      "key": "0066319010",
+      "path": "User Application / Call-Out / Call-Out Sub-Address / TMO Sub-Address / Sub-Address 1 / Entries / Alias",
+      "help_url": "0e05ede9.html"
+    },
+    {
+      "key": "0066419010",
+      "path": "User Application / Call-Out / Call-Out Sub-Address / DMO Sub-Address / Sub-Address 1 / Entries / Alias",
+      "help_url": "72b54a32.html"
+    },
+    {
+      "key": "0067711010",
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party [%d+1]",
+      "help_url": "5a50a3c9.html"
+    },
+    {
+      "key": "0108000020",
+      "path": "Ergonomic Parameters / User Tones / User Tone Alias",
+      "help_url": "c9794e14.html"
+    },
+    {
+      "key": "0066710010",
+      "path": "User Profile / User Profile 1 / Alias",
+      "help_url": "f72bc747.html"
+    },
+    {
+      "key": "0066710040",
+      "path": "User Profile / User Profile 1 / Home Mode Display Text",
+      "help_url": "caf69f5a.html"
+    },
+    {
+      "key": "0080130390",
+      "path": "User Application / Call-Out / Alias for 0x0000 Sub-Address",
+      "help_url": "a17a5a1f.html"
+    }
+  ],
+  "searched_path_terms": [
+    "mnemonic",
+    "talking",
+    "caller",
+    "calling",
+    "alias",
+    "PTT ID",
+    "Home Mode Display",
+    "Display Management",
+    "identification"
+  ],
+  "limits": "Shared family map does not establish every field is editable or applicable on H63PCH6TZ5BN. No radio read performed.",
+  "selected_german_help": [
+    {
+      "setting": {
+        "key": "0112580100",
+        "path": "Data Services / SDS Remote Control / Remote Control Services / Enable Display Management",
+        "help_url": "7e628b65.html"
+      },
+      "member": "_link_folder/help_customer/de-DE/RPK/7e628b65.html",
+      "raw_sha256": "5682906caae257f97405eff7cabb140f05847c13a18e8aef9c086adee4bc5986",
+      "text": "Anzeigeverwaltung aktivieren Anzeigeverwaltung aktivieren Falls aktiviert, akzeptiert das Funkgerät kurze Mitteilungen von einem Remoteverwaltungsfunkgerät. Beispiel: Mark wählt die Nummer 1234 , um Peter anzurufen. Da Peter bereits mit einer anderen Person telefoniert, wird Marks Anruf an die Nummer 9999 von Johannes weitergeleitet (diese Nummer wurde als Vertretung für Peter festgelegt). Bei Marks Funkgerät ist die Option Anzeigeverwaltung aktivieren festgelegt, deshalb wird während der Rufweiterleitung eine Mitteilung auf dem Funkbildschirm angezeigt, z. B.: Anruf weitergeleitet Johannes 9999 Übergeordnetes Thema: Fernbedienungsdienste"
+    },
+    {
+      "setting": {
+        "key": "0001050020",
+        "path": "Display Parameters / Home Mode Display / Home Mode Display Protocol Identifier",
+        "help_url": "97c7c239.html"
+      },
+      "member": "_link_folder/help_customer/de-DE/RPK/97c7c239.html",
+      "raw_sha256": "2ca749c7be53409c64169548247424c146ee13f4d82473cc34ea04d04a78c2cd",
+      "text": "Startmodus Protokoll-ID Startmodus Protokoll-ID Dieses Feld legt das Protokoll fest, mit dem der Nachrichtentyp des Ausgangsmodus-Anzeigetexts identifiziert werden kann. Übergeordnetes Thema: Startmodus-Anzeige"
+    },
+    {
+      "setting": {
+        "key": "0002020070",
+        "path": "TMO Voice Services / Voice Services Options / PTT ID",
+        "help_url": "6ef4f098.html"
+      },
+      "member": "_link_folder/help_customer/de-DE/RPK/6ef4f098.html",
+      "raw_sha256": "bea7b464e24d5ca12d22c7fc322a9f60760419755e0eacaf89fa295e2cb39ac4",
+      "text": "PTT-ID PTT-ID In diesem Feld können Sie festlegen, wie aktive Anrufer identifiziert werden (Anrufer-ID). Die verfügbaren Optionen sind: Ohne Gruppen u. Einzelruf – Auf dem Funkgerät wird die Anrufer-ID für Gruppen- und Einzelrufe angezeigt. Gruppe — Auf dem Funkgerät wird die Anrufer-ID für Gruppenrufe angezeigt. Einzelruf — Auf dem Funkgerät wird die Anrufer-ID für Einzelrufe angezeigt. Übergeordnetes Thema: Sprachdienst-Optionen"
+    },
+    {
+      "setting": {
+        "key": "0113580090",
+        "path": "Data Services / Remote Control / SDS Remote Control Services / Enable Display Management",
+        "help_url": "7e628b65.html"
+      },
+      "member": "_link_folder/help_customer/de-DE/RPK/7e628b65.html",
+      "raw_sha256": "5682906caae257f97405eff7cabb140f05847c13a18e8aef9c086adee4bc5986",
+      "text": "Anzeigeverwaltung aktivieren Anzeigeverwaltung aktivieren Falls aktiviert, akzeptiert das Funkgerät kurze Mitteilungen von einem Remoteverwaltungsfunkgerät. Beispiel: Mark wählt die Nummer 1234 , um Peter anzurufen. Da Peter bereits mit einer anderen Person telefoniert, wird Marks Anruf an die Nummer 9999 von Johannes weitergeleitet (diese Nummer wurde als Vertretung für Peter festgelegt). Bei Marks Funkgerät ist die Option Anzeigeverwaltung aktivieren festgelegt, deshalb wird während der Rufweiterleitung eine Mitteilung auf dem Funkbildschirm angezeigt, z. B.: Anruf weitergeleitet Johannes 9999 Übergeordnetes Thema: Fernbedienungsdienste"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "captured_at": "2026-11-28T21:19:25+03:00",
+  "service": "MainPID=1184879\nNRestarts=0\nActiveState=active\n",
+  "sockets": "ESTAB 0      0      192.168.2.10:43592 192.168.2.1:30431 users:((\"bluestation-bs\",pid=1184879,fd=9))                                \nESTAB 0      0         127.0.0.1:47314   127.0.0.1:9001  users:((\"bluestation-bs\",pid=1184879,fd=13))                               \nESTAB 0      0         127.0.0.1:9002    127.0.0.1:54502 users:((\"python\",pid=1186158,fd=13))                                       \nESTAB 0      0         <BS_LAN_IP>:22      <OPERATOR_LAN_IP>:64202 users:((\"sshd-session\",pid=1201149,fd=7),(\"sshd-session\",pid=1201092,fd=7))\nESTAB 0      0         <BS_LAN_IP>:8088    <OPERATOR_LAN_IP>:55790 users:((\"python\",pid=1186158,fd=12))                                       \nESTAB 0      0         127.0.0.1:54502   127.0.0.1:9002  users:((\"bluestation-bs\",pid=1184879,fd=12))                               \nESTAB 0      0         127.0.0.1:9001    127.0.0.1:47314 users:((\"python\",pid=1186158,fd=14))                                       \n",
+  "firewall": "table inet codex_callsign_lab {\n\tchain output {\n\t\ttype filter hook output priority -20; policy accept;\n\t\toifname \"lo\" accept\n\t\tip daddr { 10.1.1.0/24, 192.168.2.0/24 } accept\n\t\tip daddr 255.255.255.255 udp sport 68 udp dport 67 accept\n\t\tcounter packets 207 bytes 31840 drop comment \"No external egress during TETRA callsign experiment\"\n\t}\n}\n",
+  "isolation": {
+    "service": [
+      "MainPID=1184879",
+      "NRestarts=0",
+      "ExecMainStartTimestamp=Sat 2026-11-28 21:10:11 MSK",
+      "ActiveState=active"
+    ],
+    "cmdline": "/home/claude/src/tetra-bluestation/target/release/bluestation-bs /home/claude/tetra-callsign-lab/20261128-01a220e2/offline.toml ",
+    "sockets": [],
+    "guard_installed": true,
+    "firewall_installed": true,
+    "running_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+    "offline_has_brew": false,
+    "firewall": "table inet codex_callsign_lab {\n\tchain output {\n\t\ttype filter hook output priority -20; policy accept;\n\t\toifname \"lo\" accept\n\t\tip daddr { 10.1.1.0/24, 192.168.2.0/24 } accept\n\t\tip daddr 255.255.255.255 udp sport 68 udp dport 67 accept\n\t\tcounter packets 36 bytes 8072 drop comment \"No external egress during TETRA callsign experiment\"\n\t}\n}\n",
+    "public_connection_blocked": true
+  },
+  "_publication": {
+    "private_management_host_addresses_redacted": true,
+    "original_sha256": "d5111b8c96a0c28da3327ee4d92d29dee40b2725f299d98d75ed9b183b971125",
+    "note": "Unredacted local evidence is retained outside Git; radio/protocol observations are unchanged."
+  }
+}

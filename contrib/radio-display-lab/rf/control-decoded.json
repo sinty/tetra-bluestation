@@ -1,0 +1,244 @@
+{
+  "source": "Independent RTL IQ; CCH CRC checks precede MAC/LLC/CMCE parsing",
+  "continuity": {
+    "sync_blocks": 966,
+    "intervals": 965,
+    "network": [
+      [
+        901,
+        9999,
+        1
+      ]
+    ],
+    "expected_elapsed_seconds": 17.96333333333345,
+    "recorded_elapsed_seconds": 17.963444444444445,
+    "total_shortfall_seconds": -0.00011111111111293537,
+    "largest_absolute_interval_error_seconds": 5.5555555555461544e-05,
+    "first_intervals": [
+      {
+        "seconds": 0.029777777777777778,
+        "slot_delta": 2,
+        "expected_seconds": 0.028333333333333332,
+        "observed_seconds": 0.028333333333333335,
+        "shortfall_seconds": -3.469446951953614e-18
+      },
+      {
+        "seconds": 0.043944444444444446,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666666668,
+        "shortfall_seconds": -1.734723475976807e-18
+      },
+      {
+        "seconds": 0.05811111111111111,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666666668,
+        "shortfall_seconds": -1.734723475976807e-18
+      },
+      {
+        "seconds": 0.08644444444444445,
+        "slot_delta": 2,
+        "expected_seconds": 0.028333333333333332,
+        "observed_seconds": 0.028333333333333335,
+        "shortfall_seconds": -3.469446951953614e-18
+      },
+      {
+        "seconds": 0.10061111111111111,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.01416666666666666,
+        "shortfall_seconds": 5.204170427930421e-18
+      },
+      {
+        "seconds": 0.11477777777777778,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666666675,
+        "shortfall_seconds": -8.673617379884035e-18
+      },
+      {
+        "seconds": 0.1431111111111111,
+        "slot_delta": 2,
+        "expected_seconds": 0.028333333333333332,
+        "observed_seconds": 0.02833333333333332,
+        "shortfall_seconds": 1.0408340855860843e-17
+      },
+      {
+        "seconds": 0.15727777777777777,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.01416666666666666,
+        "shortfall_seconds": 5.204170427930421e-18
+      }
+    ]
+  },
+  "decoded_messages": [
+    {
+      "seconds": 3.415611111111111,
+      "timeslot": 1,
+      "dest_ssi": 2503492,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 23,
+          "address_type": 1,
+          "ssi": 2503492,
+          "fragment_start": false,
+          "header_bits": 43,
+          "consumed": 184,
+          "seconds": 3.415611111111111,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 1,
+      "llc_fcs": false,
+      "llc_bits": 141,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 15,
+        "bits": "0111101001001100010101001010110110000101100011011100000000000000001100000001010100100100011000100000010011100100010101010111001100010",
+        "kind": "D-SDS-DATA",
+        "source_ssi": 2501206,
+        "sds_bits": 88,
+        "sds_hex": "dc0003015246204e455731",
+        "pid": 220,
+        "message_reference": 3,
+        "encoding": 1,
+        "text": "RF NEW1"
+      }
+    },
+    {
+      "seconds": 6.475611111111111,
+      "timeslot": 1,
+      "dest_ssi": 2503492,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 23,
+          "address_type": 1,
+          "ssi": 2503492,
+          "fragment_start": false,
+          "header_bits": 43,
+          "consumed": 184,
+          "seconds": 6.475611111111111,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 1,
+      "llc_fcs": false,
+      "llc_bits": 141,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 15,
+        "bits": "0111101001001100010101001010110110000101100011011100000000000000010000000001010100100100011000100000010011100100010101010111001100100",
+        "kind": "D-SDS-DATA",
+        "source_ssi": 2501206,
+        "sds_bits": 88,
+        "sds_hex": "dc0004015246204e455732",
+        "pid": 220,
+        "message_reference": 4,
+        "encoding": 1,
+        "text": "RF NEW2"
+      }
+    },
+    {
+      "seconds": 9.365666666666666,
+      "timeslot": 1,
+      "dest_ssi": 2503492,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 23,
+          "address_type": 1,
+          "ssi": 2503492,
+          "fragment_start": false,
+          "header_bits": 43,
+          "consumed": 184,
+          "seconds": 9.365666666666666,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 1,
+      "llc_fcs": false,
+      "llc_bits": 141,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 15,
+        "bits": "0111101001001100010101001010110110000101100011011100000000000000010100000001010100100100011000100000010011100100010101010111001100110",
+        "kind": "D-SDS-DATA",
+        "source_ssi": 2501206,
+        "sds_bits": 88,
+        "sds_hex": "dc0005015246204e455733",
+        "pid": 220,
+        "message_reference": 5,
+        "encoding": 1,
+        "text": "RF NEW3"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "kind": 0,
+      "encryption": 0,
+      "length": 23,
+      "address_type": 1,
+      "ssi": 2503492,
+      "fragment_start": false,
+      "header_bits": 43,
+      "consumed": 184,
+      "seconds": 3.415611111111111,
+      "channel": "SchF",
+      "timeslot": 1
+    },
+    {
+      "kind": 0,
+      "encryption": 0,
+      "length": 23,
+      "address_type": 1,
+      "ssi": 2503492,
+      "fragment_start": false,
+      "header_bits": 43,
+      "consumed": 184,
+      "seconds": 6.475611111111111,
+      "channel": "SchF",
+      "timeslot": 1
+    },
+    {
+      "kind": 0,
+      "encryption": 0,
+      "length": 23,
+      "address_type": 1,
+      "ssi": 2503492,
+      "fragment_start": false,
+      "header_bits": 43,
+      "consumed": 184,
+      "seconds": 9.365666666666666,
+      "channel": "SchF",
+      "timeslot": 1
+    }
+  ],
+  "parse_errors": {},
+  "unfinished_fragments": 0
+}

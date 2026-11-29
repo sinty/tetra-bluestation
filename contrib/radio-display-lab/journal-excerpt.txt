@@ -1,0 +1,8 @@
+[34mDEBUG[0m               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2501206 N(R) 0
+[34mDEBUG[0m               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2503492 N(R) 0
+[34mDEBUG[0m               [entities/cmce] sds_bs.rs:310:         -> D-SDS-DATA DSdsData { calling_party_type_identifier: Ssi, calling_party_address_ssi: Some(2501206), calling_party_extension: None, user_defined_data: Type4(88, [220, 0, 1, 1, 73, 68, 76, 69, 32, 84, 76]), external_subscriber_number: None, dm_ms_address: None }
+[34mDEBUG[0m               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2503492 N(R) 1
+[34mDEBUG[0m               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2501206 N(R) 1
+[34mDEBUG[0m               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2501206 N(R) 0
+[34mDEBUG[0m               [entities/cmce] sds_bs.rs:310:         -> D-SDS-DATA DSdsData { calling_party_type_identifier: Ssi, calling_party_address_ssi: Some(2501206), calling_party_extension: None, user_defined_data: Type4(40, [220, 0, 2, 1, 32]), external_subscriber_number: None, dm_ms_address: None }
+[34mDEBUG[0m               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2503492 N(R) 0

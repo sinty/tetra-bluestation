@@ -1,0 +1,8 @@
+{
+  "sha256": "17370ac6fd386601a4dcb5945133aa5ec794e30e0284014f0cc3c0bfb7ee4482",
+  "verified_source_files": 404,
+  "tests_passed": 86,
+  "tests_ignored": 5,
+  "build_exit": 0,
+  "production_binary_unchanged": true
+}

@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-28T14:40:16.283214+00:00",
+  "scope": "Static file analysis only; no CPS UI, USB/COM, radio or base-station operation",
+  "windows_launcher": "Passed on original extracted segment and full GNU assembly; exit 0",
+  "python_syntax": "Parsed with ast.parse; passed",
+  "shell_launcher": "bash -n passed; not executed on a macOS host",
+  "json_validation": "All 74 JSON files present before this verification record parsed successfully",
+  "relative_links": "FIRMWARE-AUDIT.md, RESEARCH-NEXT.md, CPS-AUDIT.md and README.md checked; no missing local targets",
+  "script_sha256": "f2051212ef91d3e2fbb888075191fb1318b9ce1d897e23ec967042ecefd93d09",
+  "hardware_changes": false,
+  "rust_tests": "Not run: no Rust source changes in this static-analysis continuation"
+}

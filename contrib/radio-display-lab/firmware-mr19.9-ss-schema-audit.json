@@ -1,0 +1,159 @@
+{
+  "scope": "Hash-bound static descriptor audit; not DSP execution or an RF test",
+  "segment_sha256": "ecdef80ec060fcd1ddd5cd83042de726de90d6017332d6463010d17fcb416469",
+  "ais_sections": 50,
+  "cmce": {
+    "D-SETUP": {
+      "pdu_type": 7,
+      "schema": "0xc38faaa0",
+      "output_object": "0xc2fc39ac"
+    },
+    "D-TX GRANTED": {
+      "pdu_type": 11,
+      "schema": "0xc38faaf0",
+      "output_object": "0xc2fc61c8"
+    },
+    "D-FACILITY": {
+      "pdu_type": 16,
+      "schema": "0xc38fab50",
+      "output_object": "0xc2fc9768"
+    }
+  },
+  "call_related_facility_records": {
+    "D-SETUP": {
+      "address": "0xc3921780",
+      "words": [
+        "0xffff0103",
+        "0xb00",
+        "0x0",
+        "0x30000",
+        "0x34",
+        "0xc38fa9d0",
+        "0x38",
+        "0x2"
+      ]
+    },
+    "D-TX GRANTED": {
+      "address": "0xc3928fd8",
+      "words": [
+        "0xffff0103",
+        "0xb00",
+        "0x0",
+        "0x30000",
+        "0x28",
+        "0xc38fa9d0",
+        "0x2c",
+        "0x2"
+      ]
+    }
+  },
+  "common_ss_sequence": "0xc390c6d0",
+  "tpi_ss_type_3": {
+    "address": "0xc390c730",
+    "words": [
+      "0x101",
+      "0x3",
+      "0x0",
+      "0xff0000",
+      "0x0",
+      "0xc38fa800",
+      "0x2c",
+      "0x2"
+    ]
+  },
+  "tpi_inform_17": {
+    "address": "0xc3902f48",
+    "words": [
+      "0x1",
+      "0x11",
+      "0x0",
+      "0xff0000",
+      "0x0",
+      "0xc38fecdc",
+      "0x4",
+      "0x5"
+    ]
+  },
+  "dgna_ss_type_22": {
+    "address": "0xc390c990",
+    "words": [
+      "0x101",
+      "0x16",
+      "0x0",
+      "0xff0000",
+      "0x0",
+      "0xc38fa9b0",
+      "0x108",
+      "0x2"
+    ]
+  },
+  "dgna_assign_7": {
+    "address": "0xc3911d10",
+    "words": [
+      "0x101",
+      "0x7",
+      "0x0",
+      "0xff0000",
+      "0x0",
+      "0xc38fa980",
+      "0xc",
+      "0x2"
+    ]
+  },
+  "dgna_deassign_9": {
+    "address": "0xc3911d50",
+    "words": [
+      "0x101",
+      "0x9",
+      "0x0",
+      "0xff0000",
+      "0x0",
+      "0xc38fa9a0",
+      "0xabc",
+      "0x2"
+    ]
+  },
+  "operation_5_interpretation": "Early return with output flag=1; no body decoding in this branch",
+  "conclusion": "Inspected normal CMCE/SS schema routes TPI INFORM to fallback; DGNA has body schemas",
+  "limits": [
+    "Installed MR15.2 image was not inspected",
+    "No claim about every firmware version or proprietary extension",
+    "Assembly semantics require manual review of issue packets and branch delays"
+  ],
+  "assembly_sha256": "a9e0b0c8e494397363f1b90fb57034fb3119c55664c69c8681f959e3a4054064",
+  "operation_5_disassembly": [
+    "c31a4ae4:\t04102a5b \tcmpeq .L2 1,b4,b8",
+    "c31a4ae8:\t031822a2 \t|| xor .S2 1,b6,b6",
+    "c31a4aec:\t0020cf7a \tand .L2 b6,b8,b0",
+    "c31a4af0:\t233d82e6 \t[b0] ldw .D2T2 *+b15(48),b6",
+    "c31a4af4:\t222c8214 \t[b0] ldbu .D1T1 *+a11(4),a4",
+    "c31a4af8:\t00004000 \tnop 3",
+    "c31a4afc:\t2294ca96 \t[b0] ldbu .D2T2 *+b5[b6],b5",
+    "c31a4b00:\t00006000 \tnop 4",
+    "c31a4b04:\t2010ba7b \t[b0] cmpeq .L2X b5,a4,b0",
+    "c31a4b08:\t300000aa \t|| [!b0] mvk .S2 1,b0",
+    "c31a4b0c:\t2284a35b \t[b0] mvk .L2 1,b5",
+    "c31a4b10:\t222f8215 \t|| [b0] ldbu .D1T1 *+a11(28),a4",
+    "c31a4b14:\t35cc8121 \t|| [!b0] bnop .S1 0xc31a6230,4",
+    "c31a4b18:\t2284a358 \t|| [b0] mvk .L1 1,a5",
+    "c31a4b1c:\t0010aa58 \tcmpeq .L1 5,a4,a0",
+    "c31a4b20:\tc2bdc2f7 \t[a0] stw .D2T2 b5,*+b15(56)",
+    "c31a4b24:\tc006dc91 \t|| [a0] b .S1 0xc31a8204",
+    "c31a4b28:\tc2b40235 \t|| [a0] stb .D1T1 a5,*+a13(0)",
+    "c31a4b2c:\t4227      \t|| cmpeq .L2 2,b4,b0",
+    "c31a4b2e:\t2867      \t[a0] mvk .L2 1,b0",
+    "c31a4b30:\tc23dc2e4 \t|| [a0] ldw .D2T1 *+b15(56),a4",
+    "c31a4b34:\t30002291 \t[!b0] b .S1 0xc31a4c34",
+    "c31a4b38:\tc1be12e6 \t|| [a0] ldw .D2T2 *++b15(64),b3",
+    "c31a4b3c:\te1000080 \t<fetch packet header 0xe1000080>",
+    "c31a4b40:\tc63c33e4 \t[a0] lddw .D2T1 *++b15(8),a13:a12",
+    "c31a4b44:\tc73c33e4 \t[a0] lddw .D2T1 *++b15(8),a15:a14",
+    "c31a4b48:\tc53c33e6 \t[a0] lddw .D2T2 *++b15(8),b11:b10",
+    "c31a4b4c:\t362ca215 \t[!b0] ldbu .D1T1 *+a11(5),a12",
+    "c31a8204:\td677      \tlddw .D2T2 *++b15(8),b13:b12",
+    "c31a8206:\t01ef      \tbnop .S2 b3,0",
+    "c31a8208:\t6577      \t|| ldw .D2T1 *++b15(8),a10",
+    "c31a820a:\t65f7      \tldw .D2T1 *++b15(8),a11",
+    "c31a820c:\t00006000 \tnop 4"
+  ]
+}

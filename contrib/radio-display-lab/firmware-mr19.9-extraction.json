@@ -1,0 +1,11 @@
+{
+  "source_sha256": "a47840e7a3763a8e9475888f9594a0575da967a95cb33824e22b7e87025f9f3d",
+  "firmware_archive_readable": true,
+  "main_member": "R350009494.s19",
+  "main_bytes": 43497220,
+  "main_sha256": "5d645ee92468aed448565b525972ef2ec80de9f1b2caa2de20a307394ceac973",
+  "main_crc_checked": true,
+  "short_info": "CODEPLUG = 10.33\nBL2 -> boot2-1.13.700.s19\nBL3 -> boot3-1.13.708.s19\nUK -> upstart_kernel-1.13.707.s19\nFUK -> factory_upstart_kernel-1.13.707.bin\n",
+  "method": "Static inspection of installed package reader metadata; no CPS application methods or radio operations executed",
+  "image_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\R350009494.s19"
+}

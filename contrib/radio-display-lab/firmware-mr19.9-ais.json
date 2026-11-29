@@ -1,0 +1,587 @@
+{
+  "source": "segment-04-11000000.bin",
+  "format": "Texas Instruments AIS",
+  "magic": "0x41504954",
+  "magic_offset": 32,
+  "commands": [
+    {
+      "offset": 36,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x11816000",
+      "bytes": 48,
+      "payload_offset": 48,
+      "payload_sha256": "066c3b3d49f00631d5564c52f5ac6a9bef154eb5e0af84e1b2384c6e2fd19404",
+      "entropy": 3.2924
+    },
+    {
+      "offset": 96,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc2c026a0",
+      "bytes": 69568,
+      "payload_offset": 108,
+      "payload_sha256": "0f46f5cd8e1e00dde6d59e6002c38d0ac3e8f38a2606be0c61093113d46adc3c",
+      "entropy": 7.9973
+    },
+    {
+      "offset": 69676,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a0a1c0",
+      "bytes": 124,
+      "payload_offset": 69688,
+      "payload_sha256": "90f03f4fd70a32d4ac243ead97c469e4ff5a3a3cd4af933d626360e455f7baf5",
+      "entropy": 5.0027
+    },
+    {
+      "offset": 69812,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc307fc00",
+      "bytes": 4654112,
+      "payload_offset": 69824,
+      "payload_sha256": "d746a765b42013aeb02e087890e87e7e16af7d131d35a36074c5be0cf12d452c",
+      "entropy": 7.0103
+    },
+    {
+      "offset": 4723936,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39c0000",
+      "bytes": 114932,
+      "payload_offset": 4723948,
+      "payload_sha256": "921d32270975073f05fee159171bf6a7ef5607434a1e851899f15faaf271c946",
+      "entropy": 4.8458
+    },
+    {
+      "offset": 4838880,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39dc0f4",
+      "bytes": 40416,
+      "payload_offset": 4838892,
+      "payload_sha256": "928b2ffa212cda1100682f9f52e6463d139b10c6ccfb7580845cb029136c55d4",
+      "entropy": 6.3251
+    },
+    {
+      "offset": 4879308,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a06e00",
+      "bytes": 440,
+      "payload_offset": 4879320,
+      "payload_sha256": "c33a940cc0557358fee828f08f931824c7191d42a1d97899417c7595d466d9cb",
+      "entropy": 5.3926
+    },
+    {
+      "offset": 4879760,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc38d0080",
+      "bytes": 1904,
+      "payload_offset": 4879772,
+      "payload_sha256": "47e80942c9a44ac12504724cce7e624416e8c45bdff6f9a7d7d31fda594f5028",
+      "entropy": 4.1429
+    },
+    {
+      "offset": 4881676,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc38d0800",
+      "bytes": 577908,
+      "payload_offset": 4881688,
+      "payload_sha256": "7805ff6bdec2687578fce81e67156942f26790e965c106667f7d4f5e33fd1b18",
+      "entropy": 5.5202
+    },
+    {
+      "offset": 5459596,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc399f700",
+      "bytes": 2060,
+      "payload_offset": 5459608,
+      "payload_sha256": "27f4111912c5998812c3929762278fee375ce34e43275a07901f37d51463148e",
+      "entropy": -0.0
+    },
+    {
+      "offset": 5461668,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39e6880",
+      "bytes": 2060,
+      "payload_offset": 5461680,
+      "payload_sha256": "27f4111912c5998812c3929762278fee375ce34e43275a07901f37d51463148e",
+      "entropy": -0.0
+    },
+    {
+      "offset": 5463740,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a0a000",
+      "bytes": 192,
+      "payload_offset": 5463752,
+      "payload_sha256": "d84b77298215af8e67dcb3b86fd8c1874a03803b335a8df741c3c53fe27148e5",
+      "entropy": 4.3772
+    },
+    {
+      "offset": 5463944,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3c10080",
+      "bytes": 132,
+      "payload_offset": 5463956,
+      "payload_sha256": "2e38594303e04c5af3faaa36b79600330adeec349c6e3974162c63489115b7f2",
+      "entropy": 2.0
+    },
+    {
+      "offset": 5464088,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a06c00",
+      "bytes": 512,
+      "payload_offset": 5464100,
+      "payload_sha256": "c213822d3d68f5f6b67e03aa7b5826e63e94510a27749586cb891c9405aeeb35",
+      "entropy": 3.3684
+    },
+    {
+      "offset": 5464612,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39f8000",
+      "bytes": 23616,
+      "payload_offset": 5464624,
+      "payload_sha256": "b48715b8bff494650af280ffa70c619ee52e784b7c3819866a947372c266190f",
+      "entropy": 6.5216
+    },
+    {
+      "offset": 5488240,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a06840",
+      "bytes": 608,
+      "payload_offset": 5488252,
+      "payload_sha256": "20ece9bb0bb69001ccbd741074d7dfa7886cf98503d03cd8edc42770d3dba950",
+      "entropy": 5.8859
+    },
+    {
+      "offset": 5488860,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc399ff0c",
+      "bytes": 208,
+      "payload_offset": 5488872,
+      "payload_sha256": "8a2f05c2e6ed2a1f57b31c3ecfa9b975e88c14a156a7b35608d1a804dc636d7a",
+      "entropy": 2.9404
+    },
+    {
+      "offset": 5489080,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39e5ee0",
+      "bytes": 2464,
+      "payload_offset": 5489092,
+      "payload_sha256": "71424941a1cf9c67daa98953e0294f8a8e2eb87b2bdf22ebbbb40fe0519f9b9b",
+      "entropy": 6.055
+    },
+    {
+      "offset": 5491556,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39e5ed4",
+      "bytes": 12,
+      "payload_offset": 5491568,
+      "payload_sha256": "f28b034ac1ffc3c8fe6cba8c9d48319cb2d142ad6f79384eb1908a7593019641",
+      "entropy": 0.65
+    },
+    {
+      "offset": 5491580,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39e74a0",
+      "bytes": 864,
+      "payload_offset": 5491592,
+      "payload_sha256": "36b37d883983ceb3f4731dd69a8934aba149db173847f0dd8eac49f98a9df7d7",
+      "entropy": 4.9425
+    },
+    {
+      "offset": 5492456,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc395d974",
+      "bytes": 4,
+      "payload_offset": 5492468,
+      "payload_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "entropy": -0.0
+    },
+    {
+      "offset": 5492472,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc399d978",
+      "bytes": 4096,
+      "payload_offset": 5492484,
+      "payload_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+      "entropy": -0.0
+    },
+    {
+      "offset": 5496580,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39fde80",
+      "bytes": 360,
+      "payload_offset": 5496592,
+      "payload_sha256": "d3df611a0ed2e328b050d285287637c60643ba96ec09e4aaefaad7f2cd114b77",
+      "entropy": -0.0
+    },
+    {
+      "offset": 5496952,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a0a140",
+      "bytes": 128,
+      "payload_offset": 5496964,
+      "payload_sha256": "d9b8bebd79e5095385b014d3b65c164d0ac60f4749755312b97852f55b38eda9",
+      "entropy": 0.3373
+    },
+    {
+      "offset": 5497092,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a04000",
+      "bytes": 160,
+      "payload_offset": 5497104,
+      "payload_sha256": "055cb0858693118944d985bf3c33f8b14b32ca1a07741f72db329943734c1a8a",
+      "entropy": 5.4097
+    },
+    {
+      "offset": 5497264,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a040a0",
+      "bytes": 928,
+      "payload_offset": 5497276,
+      "payload_sha256": "92a27b19d4a558ffe5661ae7318c14b9a25df8a9dea914b06bf922d5a8659420",
+      "entropy": 6.1937
+    },
+    {
+      "offset": 5498204,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a04440",
+      "bytes": 416,
+      "payload_offset": 5498216,
+      "payload_sha256": "15201df0422563218b3ca33987ff8f11d5cb50fb547bc7f95cc54cf92bf9afb3",
+      "entropy": 5.7368
+    },
+    {
+      "offset": 5498632,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a045e0",
+      "bytes": 32,
+      "payload_offset": 5498644,
+      "payload_sha256": "2607701b9236b8bc8516192f2cef1a43e1ac3f4a8e159f5692666abfc50e9529",
+      "entropy": 3.0201
+    },
+    {
+      "offset": 5498676,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a04600",
+      "bytes": 608,
+      "payload_offset": 5498688,
+      "payload_sha256": "966cdd218efe641b8927b4e61bff9b4d5feccd371d043e06855074802b0a029a",
+      "entropy": 6.4257
+    },
+    {
+      "offset": 5499296,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a04860",
+      "bytes": 128,
+      "payload_offset": 5499308,
+      "payload_sha256": "2f3aff24adf2c02c73f8874e6f2c168c314429ad478534587972e93963d94986",
+      "entropy": 2.7256
+    },
+    {
+      "offset": 5499436,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a048e0",
+      "bytes": 160,
+      "payload_offset": 5499448,
+      "payload_sha256": "76127a0dc49df89af1403e56d305fd3b8ddcd4e94237ceba024273d719b27ec9",
+      "entropy": 5.7624
+    },
+    {
+      "offset": 5499608,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a04980",
+      "bytes": 1120,
+      "payload_offset": 5499620,
+      "payload_sha256": "4ee0f2ca70bb10ad87a4fe42ab6d6e041442c77b79d9a32c36c9bddff2edc25d",
+      "entropy": 6.5795
+    },
+    {
+      "offset": 5500740,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a04de0",
+      "bytes": 5248,
+      "payload_offset": 5500752,
+      "payload_sha256": "e4b086582281c0a3d296e442414f7016c4b2aec170137a6add173f2b04d2c867",
+      "entropy": 5.4135
+    },
+    {
+      "offset": 5506000,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a06260",
+      "bytes": 576,
+      "payload_offset": 5506012,
+      "payload_sha256": "b22623e359dc7090f433109dfbfa945e822901cbb3d0efb74265785601acd019",
+      "entropy": 6.3163
+    },
+    {
+      "offset": 5506588,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a064a0",
+      "bytes": 160,
+      "payload_offset": 5506600,
+      "payload_sha256": "009e9b278a8570dbf8ec4720fde76ef0a694391eb41df9572eeb455ab89235f6",
+      "entropy": 5.6755
+    },
+    {
+      "offset": 5506760,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a06540",
+      "bytes": 608,
+      "payload_offset": 5506772,
+      "payload_sha256": "c345a3b2cbb0841a9a687f9edef077118c5bcdbda63e1b99aca06a55d1b5ece7",
+      "entropy": 6.2094
+    },
+    {
+      "offset": 5507380,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a067a0",
+      "bytes": 96,
+      "payload_offset": 5507392,
+      "payload_sha256": "07ebd8b55e514580cfde913d777f92e4003ce48812ce09978a7c36642c780751",
+      "entropy": 4.3482
+    },
+    {
+      "offset": 5507488,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc3a06800",
+      "bytes": 64,
+      "payload_offset": 5507500,
+      "payload_sha256": "c7c5c7ce44b7b039d6dc1054e6a1fc88ce83e6dcde0911df5e44acbd3b6e3155",
+      "entropy": 4.0418
+    },
+    {
+      "offset": 5507564,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181f780",
+      "bytes": 1440,
+      "payload_offset": 5507576,
+      "payload_sha256": "1dcb35bad8bd9dac021a1c22f721aa5b69321b224a963f859f3a97ce61ebfde7",
+      "entropy": 6.4819
+    },
+    {
+      "offset": 5509016,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181e720",
+      "bytes": 672,
+      "payload_offset": 5509028,
+      "payload_sha256": "9c64479842f295615d2b99bddde80d10b1b959085b72f4101bb24ecdc286b95a",
+      "entropy": 6.1735
+    },
+    {
+      "offset": 5509700,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181d4a0",
+      "bytes": 448,
+      "payload_offset": 5509712,
+      "payload_sha256": "4b62f55c0340007b1ac0858d0b7b419b8f48c9a1dec66312a0a990c3f8a062c9",
+      "entropy": 5.7834
+    },
+    {
+      "offset": 5510160,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181d660",
+      "bytes": 1056,
+      "payload_offset": 5510172,
+      "payload_sha256": "6d7cd4bf80a6271f159d7fad69e9e7b7f59c58a6d6b708556e431eee934c00e8",
+      "entropy": 6.2362
+    },
+    {
+      "offset": 5511228,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181da80",
+      "bytes": 1728,
+      "payload_offset": 5511240,
+      "payload_sha256": "9b95451e5e22eb529992c311587a869e044f1eab0390ef0c36cc7198b18170cb",
+      "entropy": 6.1687
+    },
+    {
+      "offset": 5512968,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181e140",
+      "bytes": 1504,
+      "payload_offset": 5512980,
+      "payload_sha256": "7917376acb1095fc35964479488407ee3570d9daa5c77fe34496253f1d5a57c1",
+      "entropy": 6.4861
+    },
+    {
+      "offset": 5514484,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0xc39fdc40",
+      "bytes": 576,
+      "payload_offset": 5514496,
+      "payload_sha256": "f0f1d6bcfbb4d715b6463aa37c8be12f90d802d697870b44e9b5d2cd61666248",
+      "entropy": 6.0709
+    },
+    {
+      "offset": 5515072,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181f1c0",
+      "bytes": 160,
+      "payload_offset": 5515084,
+      "payload_sha256": "a1d2f7eff144f47a426b3a99d65c9b9857c847e52fc3e0bf55165bdf27857128",
+      "entropy": 5.7648
+    },
+    {
+      "offset": 5515244,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181f260",
+      "bytes": 64,
+      "payload_offset": 5515256,
+      "payload_sha256": "7f4c67fcbbb303ef216669229def7b57f7be70060c1913e06a774f33ded07f79",
+      "entropy": 4.7239
+    },
+    {
+      "offset": 5515320,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181f2a0",
+      "bytes": 96,
+      "payload_offset": 5515332,
+      "payload_sha256": "310c34c0a675e9ca0137e682a7d002a683a090984bb81e2765455b3995a68e44",
+      "entropy": 4.9642
+    },
+    {
+      "offset": 5515428,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181f300",
+      "bytes": 256,
+      "payload_offset": 5515440,
+      "payload_sha256": "c8e98bd823fc5ee4b9075862a4d241ba1f88aa125c9e18eb8cd2f74b77e05c56",
+      "entropy": 5.678
+    },
+    {
+      "offset": 5515696,
+      "opcode": "0x58535901",
+      "kind": "SECTION_LOAD",
+      "address": "0x1181f400",
+      "bytes": 896,
+      "payload_offset": 5515708,
+      "payload_sha256": "8042c1f0f4894aa406db3323e1e9f84ebad15cdb0aff1a371206f3e24379cf30",
+      "entropy": 6.236
+    },
+    {
+      "offset": 5516604,
+      "opcode": "0x58535906",
+      "kind": "JUMP_CLOSE",
+      "address": "0xc3493640"
+    }
+  ],
+  "stop_reason": "JUMP_CLOSE",
+  "parse_end_offset": 5516612,
+  "segment_bytes": 5516896,
+  "limits": "AIS command framing and load addresses recovered. Individual DSP functions and SS-TPI behavior have not been traced; string absence is not a negative implementation result. No code or AIS command executed.",
+  "reference": "https://www.ti.com/lit/an/spraag0e/spraag0e.pdf",
+  "word_order_search": {
+    "transforms": [
+      "native",
+      "swap16",
+      "swap32",
+      "swapwords"
+    ],
+    "hits": [
+      {
+        "load_address": "0xc38d0080",
+        "transform": "native",
+        "offset": 1760,
+        "text": "CMCE_SDS_TASK"
+      },
+      {
+        "load_address": "0xc38d0080",
+        "transform": "native",
+        "offset": 1774,
+        "text": "CMCE_PC_TASK"
+      },
+      {
+        "load_address": "0xc38d0080",
+        "transform": "native",
+        "offset": 1787,
+        "text": "CMCE_CC_TASK"
+      },
+      {
+        "load_address": "0xc38d0800",
+        "transform": "native",
+        "offset": 179315,
+        "text": "Send ergo indication to Ergo: service_id=%d, ergo_ind_values=EI_PERMIT_TRANSMISSION, tncmce_msg_type=%d "
+      },
+      {
+        "load_address": "0xc38d0800",
+        "transform": "native",
+        "offset": 179477,
+        "text": "Send ergo indication to Ergo: service_id=%d, ergo_ind_values=EI_PERMIT_RECEPTION, tncmce_msg_type=%d "
+      },
+      {
+        "load_address": "0xc38d0800",
+        "transform": "native",
+        "offset": 179636,
+        "text": "Send ergo indication to Ergo: service_id=%d, ergo_ind_values=%d, tncmce_msg_type=%d "
+      },
+      {
+        "load_address": "0xc38d0800",
+        "transform": "native",
+        "offset": 463462,
+        "text": "Request event from SIG: service_id=%d, tncmce_msg_type=%d, service_status=%d"
+      },
+      {
+        "load_address": "0xc38d0800",
+        "transform": "native",
+        "offset": 485139,
+        "text": "Status event from SIG: service_id=%d, tncmce_msg_type=%d"
+      }
+    ],
+    "limits": "String search only, not a proof of implemented or absent protocol support."
+  },
+  "broad_native_string_search": {
+    "terms": "tpi|mnemonic|talker|talking|calling|caller|facility|clip|ptt.?id",
+    "hits": [
+      {
+        "address": "0xc39297b7",
+        "text": "TX MIC AGC status CONT: dig[%d]; n_clipped[%d]; l_clipped[%d]; state[%d]; vad_vm_sum[%d]"
+      }
+    ]
+  }
+}

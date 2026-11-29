@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-28",
+  "unit_tests_passed": 7,
+  "windows_launcher_list_ports": "passed; enumeration only, no serial port opened",
+  "sh_syntax": "passed using installed Git sh -n",
+  "macos_hardware_test": "not performed",
+  "physical_at_probe": "attempted on normal COM58 and COM57; first AT write timed out; no ATI or phonebook capability reply obtained",
+  "normal_mode_confirmed_by_operator": true,
+  "normal_usb_vid_pid": "0CAD:9013",
+  "windows_serialport_crosscheck": "same AT transport timeout using System.IO.Ports, CTS=false and DSR=false",
+  "cps_port_contention": "COM57 access denied while CPS open; port opened after CPS closed",
+  "radio_write": false
+}

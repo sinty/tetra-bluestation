@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-28",
+  "authorization": "User ended experiments and requested restoring both radios and BS to working state, including normal BrandMeister operation",
+  "deassign_acks": {
+    "2501206": true,
+    "2503492": true
+  },
+  "journal_excerpt": [
+    "2026-11-28T22:54:59.694166+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:99:              DGNA LAB TX dest=2501206 gssi=909001 remove=true mode=4 name=\"LAB A\" bits=^1000000010000010101101011001001000010000110111011110110010010100",
+    "2026-11-28T22:54:59.979004+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:114:             DGNA LAB ACK issi=2501206 kind=10 gssi=909001 result=1 attached=None complete=Some(true)",
+    "2026-11-28T22:54:59.979004+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:802:             DGNA LAB membership issi=2501206 gssi=909001 action=Deaffiliate",
+    "2026-11-28T22:55:00.148644+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:399:             CMCE: subscriber affiliate issi=2501206 groups=[2501206]",
+    "2026-11-28T22:55:03.405192+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:99:              DGNA LAB TX dest=2503492 gssi=909001 remove=true mode=4 name=\"LAB A\" bits=^1000000010000010101101011001001000010000110111011110110010010100",
+    "2026-11-28T22:55:03.775403+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:114:             DGNA LAB ACK issi=2503492 kind=10 gssi=909001 result=1 attached=None complete=Some(true)",
+    "2026-11-28T22:55:03.775403+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:802:             DGNA LAB membership issi=2503492 gssi=909001 action=Deaffiliate",
+    "2026-11-28T22:55:03.944439+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:399:             CMCE: subscriber affiliate issi=2503492 groups=[2501206]"
+  ],
+  "active_experimental_waiters": 0
+}

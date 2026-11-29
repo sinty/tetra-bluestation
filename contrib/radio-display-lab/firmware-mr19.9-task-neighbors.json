@@ -1,0 +1,830 @@
+{
+  "descriptor_candidates": [
+    {
+      "address": "0xc39c7510",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x199",
+        "0xc38d06d3"
+      ],
+      "name": "DMS_TASK"
+    },
+    {
+      "address": "0xc39c7524",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x1a1",
+        "0xc38d06dc"
+      ],
+      "name": "KEY_FS_TASK"
+    },
+    {
+      "address": "0xc39c7538",
+      "words": [
+        "0x8000",
+        "0x0",
+        "0x0",
+        "0x1b4",
+        "0xc38d02bb"
+      ],
+      "name": "CPCAP_INT_TASK_AP"
+    },
+    {
+      "address": "0xc39c754c",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x194",
+        "0xc38d06e8"
+      ],
+      "name": "SYS_MONITOR_TASK"
+    },
+    {
+      "address": "0xc39c7560",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x1b5",
+        "0xc38d06f9"
+      ],
+      "name": "SELECT_TASK"
+    },
+    {
+      "address": "0xc39c7574",
+      "words": [
+        "0x8000",
+        "0x0",
+        "0x0",
+        "0x1b7",
+        "0xc38d02ed"
+      ],
+      "name": "USB_MGR_TASK"
+    },
+    {
+      "address": "0xc39c7588",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x1b8",
+        "0xc38d0705"
+      ],
+      "name": "ARS_CLIENT_TASK"
+    },
+    {
+      "address": "0xc39c759c",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x1be",
+        "0xc38d0715"
+      ],
+      "name": "SENSOR_MGR_TASK"
+    },
+    {
+      "address": "0xc39c75b0",
+      "words": [
+        "0x8000",
+        "0x0",
+        "0x0",
+        "0x1bd",
+        "0xc38d02cd"
+      ],
+      "name": "WLAN_NSI_TASK"
+    },
+    {
+      "address": "0xc39c75c4",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x195",
+        "0xc38d02db"
+      ],
+      "name": "WLAN_MANAGER_TASK"
+    },
+    {
+      "address": "0xc39c75d8",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x15b",
+        "0xc38d02fa"
+      ],
+      "name": "SIM_DRV_TASK"
+    },
+    {
+      "address": "0xc39c75ec",
+      "words": [
+        "0xc00",
+        "0xc332e094",
+        "0x6",
+        "0x34",
+        "0xc38d0307"
+      ],
+      "name": "PDSP_UART_RX_TASK"
+    },
+    {
+      "address": "0xc39c7600",
+      "words": [
+        "0xc00",
+        "0xc3317998",
+        "0xc",
+        "0x90",
+        "0xc38d0319"
+      ],
+      "name": "PDSP_UART_TX_TASK"
+    },
+    {
+      "address": "0xc39c7614",
+      "words": [
+        "0xc00",
+        "0xc3317380",
+        "0xc",
+        "0x91",
+        "0xc38d0534"
+      ],
+      "name": "MACE_CON_TASK"
+    },
+    {
+      "address": "0xc39c7628",
+      "words": [
+        "0x1000",
+        "0xc32aa078",
+        "0x5",
+        "0x75",
+        "0xc38d0565"
+      ],
+      "name": "MACE_CON_TX_TASK"
+    },
+    {
+      "address": "0xc39c763c",
+      "words": [
+        "0xc00",
+        "0xc34c9264",
+        "0x5",
+        "0x76",
+        "0xc38d032b"
+      ],
+      "name": "TASK_VRPC_BP"
+    },
+    {
+      "address": "0xc39c7650",
+      "words": [
+        "0xc00",
+        "0xc346aa60",
+        "0x2",
+        "0x78",
+        "0xc38d0338"
+      ],
+      "name": "DSP_MSIP_TASK"
+    },
+    {
+      "address": "0xc39c7664",
+      "words": [
+        "0xc00",
+        "0xc323d638",
+        "0x3",
+        "0x6e",
+        "0xc38d04b6"
+      ],
+      "name": "TASK_L1_TIMER"
+    },
+    {
+      "address": "0xc39c7678",
+      "words": [
+        "0xc00",
+        "0xc34e04a4",
+        "0xd",
+        "0x1",
+        "0xc38d04f5"
+      ],
+      "name": "RTC_TASK"
+    },
+    {
+      "address": "0xc39c768c",
+      "words": [
+        "0x800",
+        "0xc343ab24",
+        "0x2",
+        "0x13",
+        "0xc38d0368"
+      ],
+      "name": "IMT_TASK_DSP"
+    },
+    {
+      "address": "0xc39c76a0",
+      "words": [
+        "0x800",
+        "0xc33ef6d8",
+        "0x3",
+        "0x66",
+        "0xc38d0346"
+      ],
+      "name": "SB_RECEIVE_TASK_DSP"
+    },
+    {
+      "address": "0xc39c76b4",
+      "words": [
+        "0xc00",
+        "0xc34e78c0",
+        "0x3",
+        "0x1d",
+        "0xc38d035a"
+      ],
+      "name": "SB_REPLY_TASK"
+    },
+    {
+      "address": "0xc39c76c8",
+      "words": [
+        "0x800",
+        "0xc34eb900",
+        "0x3",
+        "0x1e",
+        "0xc38d051d"
+      ],
+      "name": "LL_CODEPLUG_PROXY_TASK"
+    },
+    {
+      "address": "0xc39c76dc",
+      "words": [
+        "0x1400",
+        "0xc349f288",
+        "0x3",
+        "0x1b",
+        "0xc38d04fe"
+      ],
+      "name": "HW_MANAGE_TASK_BP"
+    },
+    {
+      "address": "0xc39c76f0",
+      "words": [
+        "0x1400",
+        "0xc32d21e4",
+        "0x3",
+        "0x12",
+        "0xc38d0375"
+      ],
+      "name": "RF_CONTROL_TASK"
+    },
+    {
+      "address": "0xc39c7704",
+      "words": [
+        "0xc00",
+        "0xc33abbd8",
+        "0x3",
+        "0xd",
+        "0xc38d0385"
+      ],
+      "name": "MAC_RX_BKGD_TASK"
+    },
+    {
+      "address": "0xc39c7718",
+      "words": [
+        "0xc00",
+        "0xc3475f6c",
+        "0x3",
+        "0x4f",
+        "0xc38d0725"
+      ],
+      "name": "UPLANE_AGENT_TASK"
+    },
+    {
+      "address": "0xc39c772c",
+      "words": [
+        "0x800",
+        "0xc34efe80",
+        "0x3",
+        "0x52",
+        "0xc38d0396"
+      ],
+      "name": "MACRX_MAIN_TASK"
+    },
+    {
+      "address": "0xc39c7740",
+      "words": [
+        "0x1400",
+        "0xc32db2ac",
+        "0x3",
+        "0x58",
+        "0xc38d03a6"
+      ],
+      "name": "L1S_TMO_MP_TASK"
+    },
+    {
+      "address": "0xc39c7754",
+      "words": [
+        "0x800",
+        "0xc34ef160",
+        "0x3",
+        "0x59",
+        "0xc38d03b6"
+      ],
+      "name": "L1S_DMO_MP_TASK"
+    },
+    {
+      "address": "0xc39c777c",
+      "words": [
+        "0x800",
+        "0xc34ed4c0",
+        "0x3",
+        "0x43",
+        "0xc38d03ed"
+      ],
+      "name": "MLE_TASK"
+    },
+    {
+      "address": "0xc39c7790",
+      "words": [
+        "0xc00",
+        "0xc3124858",
+        "0x3",
+        "0x18",
+        "0xc38d03f6"
+      ],
+      "name": "DME_TASK"
+    },
+    {
+      "address": "0xc39c77a4",
+      "words": [
+        "0x800",
+        "0xc34dfde0",
+        "0x3",
+        "0x53",
+        "0xc38d04e1"
+      ],
+      "name": "TASK_LPS_DISPATCHER"
+    },
+    {
+      "address": "0xc39c77b8",
+      "words": [
+        "0xc00",
+        "0xc315d000",
+        "0xb",
+        "0x2",
+        "0xc38d03ff"
+      ],
+      "name": "TASK_LPS_T1_RX_MODEM"
+    },
+    {
+      "address": "0xc39c77cc",
+      "words": [
+        "0x1800",
+        "0xc33a5c68",
+        "0xb",
+        "0x3",
+        "0xc38d0414"
+      ],
+      "name": "TASK_LPS_T1_TX_MODEM"
+    },
+    {
+      "address": "0xc39c77e0",
+      "words": [
+        "0xc00",
+        "0xc32d7af4",
+        "0xb",
+        "0x4",
+        "0xc38d0429"
+      ],
+      "name": "TASK_LPS_T2_MODEM"
+    },
+    {
+      "address": "0xc39c77f4",
+      "words": [
+        "0x800",
+        "0xc32f4ba4",
+        "0xb",
+        "0x5",
+        "0xc38d03c6"
+      ],
+      "name": "TASK_ENM_HP"
+    },
+    {
+      "address": "0xc39c7808",
+      "words": [
+        "0xc00",
+        "0xc34ec700",
+        "0xc",
+        "0x68",
+        "0xc38d0737"
+      ],
+      "name": "TASK_ENM_MP"
+    },
+    {
+      "address": "0xc39c781c",
+      "words": [
+        "0xc00",
+        "0xc34ec700",
+        "0x9",
+        "0x69",
+        "0xc38d03d2"
+      ],
+      "name": "TASK_ENM_LP"
+    },
+    {
+      "address": "0xc39c7830",
+      "words": [
+        "0xc00",
+        "0xc34ec700",
+        "0x8",
+        "0x6a",
+        "0xc38d043b"
+      ],
+      "name": "TASK_MPS_DISPATCHER"
+    },
+    {
+      "address": "0xc39c7844",
+      "words": [
+        "0xc00",
+        "0xc31b2f80",
+        "0x3",
+        "0x9",
+        "0xc38d044f"
+      ],
+      "name": "AUDIO_SYNC_TASK"
+    },
+    {
+      "address": "0xc39c7858",
+      "words": [
+        "0xc00",
+        "0xc341bc8c",
+        "0xc",
+        "0x5c",
+        "0xc38d045f"
+      ],
+      "name": "AUDIO_TIMING_TASK"
+    },
+    {
+      "address": "0xc39c786c",
+      "words": [
+        "0x800",
+        "0xc3321a88",
+        "0xa",
+        "0x5d",
+        "0xc38d0471"
+      ],
+      "name": "AUDIO_PROCESS_TASK"
+    },
+    {
+      "address": "0xc39c7880",
+      "words": [
+        "0x1800",
+        "0xc332b8c4",
+        "0x9",
+        "0x5e",
+        "0xc38d0484"
+      ],
+      "name": "AUDIO_ENCOD_TASK"
+    },
+    {
+      "address": "0xc39c7894",
+      "words": [
+        "0x1400",
+        "0xc34b52e0",
+        "0x8",
+        "0x5f",
+        "0xc38d0495"
+      ],
+      "name": "AUDIO_DECOD_TASK"
+    },
+    {
+      "address": "0xc39c78a8",
+      "words": [
+        "0xc00",
+        "0xc347e6a0",
+        "0x7",
+        "0x60",
+        "0xc38d04a6"
+      ],
+      "name": "AUDIO_TEST_TASK"
+    },
+    {
+      "address": "0xc39c78bc",
+      "words": [
+        "0x1400",
+        "0xc337ff58",
+        "0x2",
+        "0x61",
+        "0xc38d0743"
+      ],
+      "name": "LLC_TASK"
+    },
+    {
+      "address": "0xc39c78d0",
+      "words": [
+        "0xc00",
+        "0xc34bf4cc",
+        "0x3",
+        "0x16",
+        "0xc38d074c"
+      ],
+      "name": "TASK_RCS"
+    },
+    {
+      "address": "0xc39c78e4",
+      "words": [
+        "0x2000",
+        "0xc342c984",
+        "0x3",
+        "0x2a",
+        "0xc38d059d"
+      ],
+      "name": "ETE_CTRL_TASK"
+    },
+    {
+      "address": "0xc39c78f8",
+      "words": [
+        "0x1800",
+        "0xc34dff20",
+        "0x3",
+        "0x70",
+        "0xc38d0576"
+      ],
+      "name": "ETE_CTRL_TASK_UCM"
+    },
+    {
+      "address": "0xc39c790c",
+      "words": [
+        "0x1800",
+        "0xc34200b8",
+        "0x3",
+        "0x87",
+        "0xc38d0755"
+      ],
+      "name": "TASK_SNDCP"
+    },
+    {
+      "address": "0xc39c7920",
+      "words": [
+        "0xc00",
+        "0xc34dae54",
+        "0x3",
+        "0x3c",
+        "0xc38d0760"
+      ],
+      "name": "CMCE_SDS_TASK"
+    },
+    {
+      "address": "0xc39c7934",
+      "words": [
+        "0x800",
+        "0xc34d4a40",
+        "0x3",
+        "0x24",
+        "0xc38d076e"
+      ],
+      "name": "CMCE_PC_TASK"
+    },
+    {
+      "address": "0xc39c7948",
+      "words": [
+        "0x800",
+        "0xc34dbb48",
+        "0x3",
+        "0x21",
+        "0xc38d077b"
+      ],
+      "name": "CMCE_CC_TASK"
+    },
+    {
+      "address": "0xc39c795c",
+      "words": [
+        "0xc00",
+        "0xc34d11b0",
+        "0x3",
+        "0x23",
+        "0xc38d0542"
+      ],
+      "name": "API_SECURE_TASK"
+    },
+    {
+      "address": "0xc39c7970",
+      "words": [
+        "0xc00",
+        "0xc3147f88",
+        "0x3",
+        "0x45",
+        "0xc38d0788"
+      ],
+      "name": "DMCC_TASK"
+    },
+    {
+      "address": "0xc39c7984",
+      "words": [
+        "0x1400",
+        "0xc348510c",
+        "0x3",
+        "0x40",
+        "0xc38d0792"
+      ],
+      "name": "GW_CONV_TASK"
+    },
+    {
+      "address": "0xc39c7998",
+      "words": [
+        "0x2000",
+        "0xc34b9c30",
+        "0x3",
+        "0x82",
+        "0xc38d079f"
+      ],
+      "name": "TASK_MM"
+    },
+    {
+      "address": "0xc39c79ac",
+      "words": [
+        "0x1000",
+        "0xc329e054",
+        "0x3",
+        "0x22",
+        "0xc38d07a7"
+      ],
+      "name": "TASK_DT_MLE"
+    },
+    {
+      "address": "0xc39c79c0",
+      "words": [
+        "0xc00",
+        "0xc34b1574",
+        "0x3",
+        "0x19",
+        "0xc38d0510"
+      ],
+      "name": "TASK_DMO_DLL"
+    },
+    {
+      "address": "0xc39c79fc",
+      "words": [
+        "0xc00",
+        "0xc318e10c",
+        "0x3",
+        "0x17",
+        "0xc38d04d0"
+      ],
+      "name": "WATCHDOG_TASK_BP"
+    },
+    {
+      "address": "0xc39c7a10",
+      "words": [
+        "0xc00",
+        "0xc348ce80",
+        "0x1",
+        "0x39",
+        "0xc38d04c4"
+      ],
+      "name": "PM_TASK_DSP"
+    },
+    {
+      "address": "0xc39c7a24",
+      "words": [
+        "0xc00",
+        "0xc34b2f60",
+        "0xe",
+        "0x7f",
+        "0xc38d0588"
+      ],
+      "name": "SSP_LOGGING_DSP_TASK"
+    },
+    {
+      "address": "0xc39c7a38",
+      "words": [
+        "0x2000",
+        "0xc34ae720",
+        "0x3",
+        "0xac",
+        "0xc38d0552"
+      ],
+      "name": "SMART_BATTERY_TASK"
+    },
+    {
+      "address": "0xc39c7a4c",
+      "words": [
+        "0x1400",
+        "0xc34492d8",
+        "0x2",
+        "0x79",
+        "0xc38d05bd"
+      ],
+      "name": "CARKIT_TASK"
+    },
+    {
+      "address": "0xc39c7a60",
+      "words": [
+        "0x1400",
+        "0xc3335aa4",
+        "0x3",
+        "0xa3",
+        "0xc38d05ab"
+      ],
+      "name": "CPCAP_INT_TASK_BP"
+    },
+    {
+      "address": "0xc39c7a80",
+      "words": [
+        "0x93",
+        "0x0",
+        "0x398",
+        "0xc303f308",
+        "0xc38d0080"
+      ],
+      "name": "TASK_IPC_RECEIVE"
+    },
+    {
+      "address": "0xc39c7a94",
+      "words": [
+        "0x1000",
+        "0xc33dd28c",
+        "0x1",
+        "0xfe",
+        "0xc38d0091"
+      ],
+      "name": "ARM_MSIP_TASK"
+    },
+    {
+      "address": "0xc39c7aa8",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x16f",
+        "0xc38d05da"
+      ],
+      "name": "ATCMD_TASK"
+    },
+    {
+      "address": "0xc39c7abc",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x128",
+        "0xc38d010c"
+      ],
+      "name": "HW_MANAGE_TASK_AP"
+    },
+    {
+      "address": "0xc39c7ae4",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x132",
+        "0xc38d0127"
+      ],
+      "name": "LL_CODEPLUG_AND_ELOG_TASK"
+    },
+    {
+      "address": "0xc39c7af8",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x11a",
+        "0xc38d00ae"
+      ],
+      "name": "TASK_VRPC_AP"
+    },
+    {
+      "address": "0xc39c7b0c",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x177",
+        "0xc38d024e"
+      ],
+      "name": "SRDRV_TASK"
+    },
+    {
+      "address": "0xc39c7b20",
+      "words": [
+        "0x10000",
+        "0x0",
+        "0x0",
+        "0x13f",
+        "0xc38d0628"
+      ],
+      "name": "TASK_ERGO"
+    },
+    {
+      "address": "0xc39c7b34",
+      "words": [
+        "0x20000",
+        "0x0",
+        "0x0",
+        "0x12b",
+        "0xc38d027d"
+      ],
+      "name": "WATCHDOG_TASK_AP"
+    }
+  ],
+  "scope": "String-pointer validation in vicinity of CMCE descriptors; roles not inferred from name alone"
+}

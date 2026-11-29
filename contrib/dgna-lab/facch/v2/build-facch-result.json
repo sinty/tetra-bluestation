@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "binary_sha256": "fb4016a22e6f66feac0c0bea34d368eb0ab66d285541a14631527e12b46fb83e",
+  "build_exit": 0,
+  "suites": [
+    {
+      "passed": 72,
+      "failed": 0,
+      "ignored": 5
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "passed": 95,
+  "ignored": 5,
+  "fix": "DGNA ACK updates SharedRegistry and CC listener membership"
+}

@@ -1,0 +1,1555 @@
+{
+  "source": "_link_folder/gui/freon_portable/freon_portable_gui.xml",
+  "source_sha256": "435dac10bc524096bfc79dba5add509fa05807ad9dd78cee1b221b4462c227a4",
+  "field_count": 3183,
+  "selected_fields": [
+    {
+      "path": "TMO Voice Services / Voice Services Options / PTT ID",
+      "name": "PTT ID",
+      "key": "2020070",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/ptt_id",
+      "help_id": "2020070",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "TMO Voice Services / Voice Services Options / Embedded Number Enabled",
+      "name": "Embedded Number Enabled",
+      "key": "2020100",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/callback",
+      "help_id": "2020100",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "TMO Voice Services / Voice Services Options / Telephony Call Setting",
+      "name": "Telephony Call Setting",
+      "key": "2020350",
+      "model_version": "MONTE_PLUS:0800-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/clir",
+      "help_id": "2020300",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Flip Display State",
+      "name": "Flip Display State",
+      "key": "10190010",
+      "model_version": ":0-502",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/prog_flags/flip_display_on",
+      "help_id": "10190010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Flip Display State",
+      "name": "Flip Display State",
+      "key": "10190011",
+      "model_version": "NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:503-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/prog_flags/flip_display_on[0]",
+      "help_id": "10190010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Font Size",
+      "name": "Font Size",
+      "key": "10190020",
+      "model_version": ":1-65",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/display_font_size",
+      "help_id": "10190020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Font Level",
+      "name": "Font Level",
+      "key": "10190030",
+      "model_version": "NEXTEX,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:66-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/handset[0]/display/font_level",
+      "help_id": "10190030",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Wallpaper On/Off",
+      "name": "Wallpaper On/Off",
+      "key": "10190040",
+      "model_version": "NEXTEX,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:0-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/prog_flags/wall_paper",
+      "help_id": "10190040",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Backlight Timer, sec",
+      "name": "Backlight Timer, sec",
+      "key": "10190050",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tmr_backlight",
+      "help_id": "10190050",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Backlight Toggling",
+      "name": "Backlight Toggling",
+      "key": "10190060",
+      "model_version": ":0-502",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/backlight_mode",
+      "help_id": "10190060",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Backlight Toggling",
+      "name": "Backlight Toggling",
+      "key": "10190061",
+      "model_version": "NEXTEX,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:503-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/backlight_mode[0]",
+      "help_id": "10190060",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Backlight Intensity Level",
+      "name": "Backlight Intensity Level",
+      "key": "10190070",
+      "model_version": ":0-502",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/backlight_level",
+      "help_id": "10190070",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Backlight Intensity Level",
+      "name": "Backlight Intensity Level",
+      "key": "10190071",
+      "model_version": "NEXTEX,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:503-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/backlight_level[0]",
+      "help_id": "10190070",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Automatic Brightness Mode",
+      "name": "Automatic Brightness Mode",
+      "key": "10190080",
+      "model_version": "ARAGORN,5800,5801,5802,5715,5803:66-502",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/automatic_brightness_mode",
+      "help_id": "10190080",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Automatic Brightness Mode",
+      "name": "Automatic Brightness Mode",
+      "key": "10190081",
+      "model_version": "ARAGORN,5800,5801,5802,5803:503-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/automatic_brightness_mode[0]",
+      "help_id": "10190080",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Startup Info Screen",
+      "name": "Startup Info Screen",
+      "key": "10190090",
+      "model_version": "PAGER,NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:9-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/welcome_screen",
+      "help_id": "10190090",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Startup Info Screen Text",
+      "name": "Startup Info Screen Text",
+      "key": "10190100",
+      "model_version": "PAGER,NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:2-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/welcome_screen_text",
+      "help_id": "10190100",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Startup Info Screen Duration",
+      "name": "Startup Info Screen Duration",
+      "key": "10190110",
+      "model_version": "PAGER,NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:2-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/welcome_screen_duration",
+      "help_id": "10190110",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / LCD Off Timer",
+      "name": "LCD Off Timer",
+      "key": "10190120",
+      "model_version": ":0-502",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/tmr_lcd_off",
+      "help_id": "10190120",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / LCD Off Timer",
+      "name": "LCD Off Timer",
+      "key": "10190121",
+      "model_version": "NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:502-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/tmr_lcd_off[0]",
+      "help_id": "10190120",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Extended Status Icon Area",
+      "name": "Extended Status Icon Area",
+      "key": "10190130",
+      "model_version": "PAGER,ARAGORN,5800,5801,5802,5803:69-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/handset[0]/display/extended_status_icon_area",
+      "help_id": "10190130",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Large Idle Font",
+      "name": "Large Idle Font",
+      "key": "10190140",
+      "model_version": "NEXTEX,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:69-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/handset[0]/display/large_idle_font",
+      "help_id": "10190140",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Display Options / Top LCD Off",
+      "name": "Top LCD Off",
+      "key": "10190141",
+      "model_version": "NEXTEX:628-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/tmr_top_lcd_off",
+      "help_id": "10190150",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Screen Saver Text",
+      "name": "Screen Saver Text",
+      "key": "10200010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/screen_saver_text",
+      "help_id": "10200010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Timer Screen Saver Activation, msec",
+      "name": "Timer Screen Saver Activation, msec",
+      "key": "10200020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tmr_screen_saver_activation",
+      "help_id": "10200020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Screen Saver Enabled",
+      "name": "Screen Saver Enabled",
+      "key": "10200030",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/screen_saver_enabled",
+      "help_id": "10200030",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Screen Saver Text User Editable",
+      "name": "Screen Saver Text User Editable",
+      "key": "10200040",
+      "model_version": "ARAGORN,5800,5802,5611,5612,5603,5606,5607,5610,5641,5642,5633,5640,5900,5904,MONTE,MONTE_PLUS,5901:1-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/screen_saver_text_user_editable",
+      "help_id": "10200040",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Screen Saver Text User Editable",
+      "name": "Screen Saver Text User Editable",
+      "key": "10200041",
+      "model_version": "5601,5608,5604,5605,5609,5631,5638,5634,5639,5902,5903:1-519",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/screen_saver_text_user_editable",
+      "help_id": "10200040",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Screen Saver Text User Editable",
+      "name": "Screen Saver Text User Editable",
+      "key": "10200042",
+      "model_version": "5601,5608,5604,5605,5609,5631,5638,5634,5639,5902,5906,5903,5801,5803:520-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/tiering_flags/screen_saver_text_user_editable",
+      "help_id": "10200040",
+      "access_control": {
+        "Carrier": "DISPLAY",
+        "Depot": "DISPLAY",
+        "Lab": "DISPLAY"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver / Auto Screen Saver",
+      "name": "Auto Screen Saver",
+      "key": "10200050",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/prog_flags/screen_saver",
+      "help_id": "10200050",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Home Mode Display / Home Mode Display Text",
+      "name": "Home Mode Display Text",
+      "key": "1050010",
+      "model_version": "NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH:0-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/home_mode_display_text",
+      "help_id": "1050010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Home Mode Display / Home Mode Display Protocol Identifier",
+      "name": "Home Mode Display Protocol Identifier",
+      "key": "1050020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/home_mode_display_PI",
+      "help_id": "1050020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Home Mode Display / Home Mode Display Volume Level",
+      "name": "Home Mode Display Volume Level",
+      "key": "1050025",
+      "model_version": "NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_3,BOROMIR_REFRESH,PAGER:1000-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/home_mode_display_vol",
+      "help_id": "1050025",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Home Mode Display / Welcome Screen",
+      "name": "Welcome Screen",
+      "key": "1050030",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/greeting_message",
+      "help_id": "1050030",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Configurable Idle Screen / Item",
+      "name": "Item",
+      "key": "36600010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/idle_dialog_status_data/items[%d]/id",
+      "help_id": "36600010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Configurable Idle Screen / Priority",
+      "name": "Priority",
+      "key": "36600020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/idle_dialog_status_data/items[%d]/priority",
+      "help_id": "36600020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Configurable Idle Screen / Item Font Size",
+      "name": "Item Font Size",
+      "key": "36600030",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/idle_dialog_status_data/items[%d]/font_type",
+      "help_id": "36600030",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Configurable Idle Screen / Group",
+      "name": "Group",
+      "key": "36600040",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/idle_dialog_status_data/items[%d]/group",
+      "help_id": "36600040",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver Display Item / Item",
+      "name": "Item",
+      "key": "36610010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/screen_saver_items[%d]/id",
+      "help_id": "36610010",
+      "access_control": {
+        "Carrier": "DISPLAY",
+        "Depot": "DISPLAY",
+        "Lab": "DISPLAY"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver Display Item / Priority",
+      "name": "Priority",
+      "key": "36610020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/screen_saver_items[%d]/priority",
+      "help_id": "36610020",
+      "access_control": {
+        "Carrier": "DISPLAY",
+        "Depot": "DISPLAY",
+        "Lab": "DISPLAY"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver Display Item / Item Font Size",
+      "name": "Item Font Size",
+      "key": "36610030",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/screen_saver_items[%d]/font_type",
+      "help_id": "36610030",
+      "access_control": {
+        "Carrier": "DISPLAY",
+        "Depot": "DISPLAY",
+        "Lab": "DISPLAY"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver Display Item / Group",
+      "name": "Group",
+      "key": "36610040",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/screen_saver_items[%d]/group",
+      "help_id": "36610040",
+      "access_control": {
+        "Carrier": "DISPLAY",
+        "Depot": "DISPLAY",
+        "Lab": "DISPLAY"
+      }
+    },
+    {
+      "path": "Display Parameters / Screen Saver Display Item / Foreground^Color",
+      "name": "Foreground^Color",
+      "key": "36610050",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_synergy_block/synergy_data/screen_saver_items[%d]/fore_ground_color",
+      "help_id": "36610050",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Data Services / SDS Remote Control / Remote Control Services / Enable Display Management",
+      "name": "Enable Display Management",
+      "key": "112580100",
+      "model_version": ":64-600",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/sds_remote_control/remote_control_services/display_management",
+      "help_id": "112580100",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Data Services / Remote Control / SDS Remote Control Services / Enable Display Management",
+      "name": "Enable Display Management",
+      "key": "113580100",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/rw/remote_control/sds_remote_control_services/display_management",
+      "help_id": "113580090",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "Data Services / AT Commands / Preferred Incoming Caller ID",
+      "name": "Preferred Incoming Caller ID",
+      "key": "112800060",
+      "model_version": "5515,MONTE,MONTE_PLUS,NEXTEX:1206-9999",
+      "full_name": "/cp_all_t/cp_atcmd_block/atcmd_data/at_preferred_called_party_type",
+      "help_id": "112800060",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Application / RMS / RMS Settings / Calling Party Address",
+      "name": "Calling Party Address",
+      "key": "112730030",
+      "model_version": ":0-499",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/rms/calling_issi",
+      "help_id": "112730030",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Application / RMS / RMS Settings / Calling Party Base Address",
+      "name": "Calling Party Base Address",
+      "key": "112730040",
+      "model_version": ":500-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/rms/base_calling_issi",
+      "help_id": "112730040",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Application / RMS / RMS Settings / Calling Party Upper Address",
+      "name": "Calling Party Upper Address",
+      "key": "112730050",
+      "model_version": ":500-9999",
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/rms/upper_calling_issi",
+      "help_id": "112730050",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 1",
+      "name": "Calling Party 1",
+      "key": "66711010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[0]",
+      "help_id": "667110010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 2",
+      "name": "Calling Party 2",
+      "key": "66711020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[1]",
+      "help_id": "667110020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 3",
+      "name": "Calling Party 3",
+      "key": "66711030",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[2]",
+      "help_id": "667110030",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 4",
+      "name": "Calling Party 4",
+      "key": "66711040",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[3]",
+      "help_id": "667110040",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 5",
+      "name": "Calling Party 5",
+      "key": "66711050",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[4]",
+      "help_id": "667110050",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 6",
+      "name": "Calling Party 6",
+      "key": "66711060",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[5]",
+      "help_id": "667110060",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 7",
+      "name": "Calling Party 7",
+      "key": "66711070",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[6]",
+      "help_id": "667110070",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 8",
+      "name": "Calling Party 8",
+      "key": "66711080",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[7]",
+      "help_id": "667110080",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 9",
+      "name": "Calling Party 9",
+      "key": "66711090",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[8]",
+      "help_id": "667110090",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 10",
+      "name": "Calling Party 10",
+      "key": "66711100",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[9]",
+      "help_id": "667110100",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 11",
+      "name": "Calling Party 11",
+      "key": "66711110",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[10]",
+      "help_id": "667110110",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 12",
+      "name": "Calling Party 12",
+      "key": "66711120",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[11]",
+      "help_id": "667110120",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 13",
+      "name": "Calling Party 13",
+      "key": "66711130",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[12]",
+      "help_id": "667110130",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 14",
+      "name": "Calling Party 14",
+      "key": "66711140",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[13]",
+      "help_id": "667110140",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 15",
+      "name": "Calling Party 15",
+      "key": "66711150",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[14]",
+      "help_id": "667110150",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party 16",
+      "name": "Calling Party 16",
+      "key": "66711160",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[15]",
+      "help_id": "667110160",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Calling Party Parameters / Calling Party [%d+1]",
+      "name": "Calling Party [%d+1]",
+      "key": "67711010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/authorized_calling_party[%d]",
+      "help_id": "67711010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Callout Alert Indication / Indication for Alert from Other Calling Parties",
+      "name": "Indication for Alert from Other Calling Parties",
+      "key": "66713010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/indication/callout_from_other_calling_parties",
+      "help_id": "667130010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Message Indication / Indication for Message from My Calling Party",
+      "name": "Indication for Message from My Calling Party",
+      "key": "66714010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/indication/text_msg_ind/ind[0]",
+      "help_id": "667140010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Message Indication / Indication for Message from Other Calling Parties",
+      "name": "Indication for Message from Other Calling Parties",
+      "key": "66714020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/indication/text_msg_ind/ind[1]",
+      "help_id": "667140020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Status Indication / Indication for Status from My Calling Party",
+      "name": "Indication for Status from My Calling Party",
+      "key": "66715010",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/indication/status_ind/ind[0]",
+      "help_id": "667150010",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    },
+    {
+      "path": "User Profile / User Profile 1 / Status Indication / Indication for Status from Other Calling Parties",
+      "name": "Indication for Status from Other Calling Parties",
+      "key": "66715020",
+      "model_version": null,
+      "full_name": "/cp_all_t/cp_ergo_block/ergo_data/ro/user_profile[%x]/indication/status_ind/ind[1]",
+      "help_id": "667150020",
+      "access_control": {
+        "Carrier": "EDIT_RESET",
+        "Depot": "EDIT_RESET",
+        "Lab": "EDIT_RESET"
+      }
+    }
+  ],
+  "selling_feature_entries": [
+    {
+      "attributes": {
+        "ID": "GPS",
+        "RangeList": "1-9999",
+        "ModelList": "PAGER,ARAGORN,5800,5801,5802,5803,LEO,5603,5633,5604,5634,5605,5606,5607,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5609,5639,5610,5640,5611,5641,5612,5642,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/GPS"
+    },
+    {
+      "attributes": {
+        "ID": "Multi-Slot Packet Data",
+        "RangeList": "1-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Multi_Slot_Packet_Data"
+    },
+    {
+      "attributes": {
+        "ID": "Permanent Disable",
+        "RangeList": "1-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Permanent_Disable"
+    },
+    {
+      "attributes": {
+        "ID": "Permanent Disable V2",
+        "Mutex": "Permanent Disable",
+        "RangeList": "1-9999",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Permanent_Disable_v2"
+    },
+    {
+      "attributes": {
+        "ID": "SCCH",
+        "RangeList": "1-9999",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/SCCH"
+    },
+    {
+      "attributes": {
+        "ID": "Color Display",
+        "RangeList": "1-11",
+        "ModelList": "BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Color_Display"
+    },
+    {
+      "attributes": {
+        "ID": "Toggle RF Power Class",
+        "RangeList": "1-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Toggle_RF_Power_Class"
+    },
+    {
+      "attributes": {
+        "ID": "Air Interface Migration",
+        "RangeList": "1-702",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/AIM"
+    },
+    {
+      "attributes": {
+        "ID": "Subscriber Class by Group",
+        "RangeList": "1-9999",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/SC_by_Group"
+    },
+    {
+      "attributes": {
+        "ID": "SDS Remote Control",
+        "RangeList": "1-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/SDS_Remote_Control"
+    },
+    {
+      "attributes": {
+        "ID": "Immediate Text Messaging",
+        "RangeList": "1-9999",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/immediate_msg"
+    },
+    {
+      "attributes": {
+        "ID": "Man Down",
+        "RangeList": "63-9999",
+        "ModelList": "PAGER,5504,5505,5515,5800,5801,5802,5803,5506,BOROMIR_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Man_Down_Radio"
+    },
+    {
+      "attributes": {
+        "ID": "Man Down",
+        "RangeList": "1000-9999",
+        "ModelList": "MONTE,MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Man_Down_Radio"
+    },
+    {
+      "attributes": {
+        "ID": "Call-Out",
+        "RangeList": "41-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Callout"
+    },
+    {
+      "attributes": {
+        "ID": "Call-Out",
+        "RangeList": "1000-9999",
+        "ModelList": "MONTE,MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Callout"
+    },
+    {
+      "attributes": {
+        "ID": "Radio Messaging System",
+        "RangeList": "63-0600",
+        "ModelList": "ARAGORN,5800,5802,LEO,5603,5633,5606,5607,5900,POD,5610,5640,5901,5611,5641,5612,5642"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/RMS"
+    },
+    {
+      "attributes": {
+        "ID": "Radio Messaging System",
+        "RangeList": "601-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/RMS"
+    },
+    {
+      "attributes": {
+        "ID": "WAP Push",
+        "DependsOn": "WAP",
+        "RangeList": "63-9999",
+        "ModelList": "5504,5505,5515,5800,5801,5802,5803,5506,LEO,POD,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/WAP_Push"
+    },
+    {
+      "attributes": {
+        "ID": "WAP Push",
+        "DependsOn": "WAP",
+        "RangeList": "63-1031",
+        "ModelList": "BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/WAP_Push"
+    },
+    {
+      "attributes": {
+        "ID": "WAP Push",
+        "DependsOn": "WAP",
+        "RangeList": "1050-9999",
+        "ModelList": "BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/WAP_Push"
+    },
+    {
+      "attributes": {
+        "ID": "DMO Repeater Mode",
+        "RangeList": "63-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/dmo_repeater_mode"
+    },
+    {
+      "attributes": {
+        "ID": "EtE SDS Encryption",
+        "RangeList": "63-9999",
+        "ModelList": "5504,5505,5515,5800,5801,5802,5803,LEO,BOROMIR_PLUS,POD,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/ete_sds"
+    },
+    {
+      "attributes": {
+        "ID": "EtE SDS Encryption",
+        "RangeList": "900-9999",
+        "ModelList": "MONTE_PLUS,MONTE"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/ete_sds"
+    },
+    {
+      "attributes": {
+        "ID": "RUA/RUI",
+        "RangeList": "63-9999",
+        "ModelList": "5504,5505,5515,5800,5802,5506,LEO,5603,5633,5606,5607,5900,POD,5610,5640,5901,5611,5641,5612,5642,5904"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/RUA_RUI"
+    },
+    {
+      "attributes": {
+        "ID": "WAP",
+        "RangeList": "63-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/WAP"
+    },
+    {
+      "attributes": {
+        "ID": "WAP",
+        "RangeList": "63-1031",
+        "ModelList": "BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/WAP"
+    },
+    {
+      "attributes": {
+        "ID": "WAP",
+        "RangeList": "1050-9999",
+        "ModelList": "BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/WAP"
+    },
+    {
+      "attributes": {
+        "ID": "Ignore LST Sites",
+        "RangeList": "65-9999",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Ignore_lst_sites"
+    },
+    {
+      "attributes": {
+        "ID": "Stick to Home Cells",
+        "RangeList": "65-9999",
+        "ModelList": "5504,PAGER,5505,5515,5800,5801,5802,5803,5506,LEO,BOROMIR,BOROMIR_REFRESH,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/stick_to_home_cells"
+    },
+    {
+      "attributes": {
+        "ID": "BT Audio & Object Push",
+        "RangeList": "63-9999",
+        "ModelList": "ARAGORN,5800,5801,5802,5803,5701,5603,5633,5604,5634,5605,5606,5607,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5609,5639,5610,5640,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/bluetooth"
+    },
+    {
+      "attributes": {
+        "ID": "Camera",
+        "RangeList": "64-9999",
+        "ModelList": "5504"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/camera"
+    },
+    {
+      "attributes": {
+        "ID": "Picture Digital Fingerprint",
+        "RangeList": "66-9999",
+        "ModelList": "5504"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/DMS"
+    },
+    {
+      "attributes": {
+        "ID": "Shadow Groups (Address Bundle)",
+        "RangeList": "201-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/address_bundle"
+    },
+    {
+      "attributes": {
+        "ID": "Shadow Groups (Address Bundle)",
+        "RangeList": "900-9999",
+        "ModelList": "MONTE,MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/address_bundle"
+    },
+    {
+      "attributes": {
+        "ID": "BSI E2EE Enhanced Audio",
+        "RangeList": "502-900",
+        "ModelList": "POD,NEXTEX,LEO,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/BSI_intelligent_steal"
+    },
+    {
+      "attributes": {
+        "ID": "BSI E2EE Enhanced Audio",
+        "RangeList": "901-9999",
+        "ModelList": "MONTE,MONTE_PLUS,NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/BSI_intelligent_steal"
+    },
+    {
+      "attributes": {
+        "ID": "Enhanced Security",
+        "RangeList": "1-501"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Enhanced_Security"
+    },
+    {
+      "attributes": {
+        "ID": "Enhanced Security",
+        "RangeList": "502-750",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/Full_Enhanced_Security"
+    },
+    {
+      "attributes": {
+        "ID": "Enhanced Security",
+        "RangeList": "751-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/Full_Enhanced_Security"
+    },
+    {
+      "attributes": {
+        "ID": "DMO SCK",
+        "RangeList": "502-750",
+        "ModelList": "POD,NEXTEX,LEO,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/DMO_SCK"
+    },
+    {
+      "attributes": {
+        "ID": "DMO SCK",
+        "RangeList": "751-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/DMO_SCK"
+    },
+    {
+      "attributes": {
+        "ID": "DMO SCK OTAR",
+        "RangeList": "502-750",
+        "ModelList": "POD,NEXTEX,LEO,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/DMO_SCK_OTAR"
+    },
+    {
+      "attributes": {
+        "ID": "DMO SCK OTAR",
+        "RangeList": "751-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/DMO_SCK_OTAR"
+    },
+    {
+      "attributes": {
+        "ID": "GCK and GCK OTAR",
+        "RangeList": "502-750",
+        "ModelList": "POD,NEXTEX,LEO,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/GCK_and_GCK_OTAR"
+    },
+    {
+      "attributes": {
+        "ID": "GCK and GCK OTAR",
+        "RangeList": "751-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enhanced_security/GCK_and_GCK_OTAR"
+    },
+    {
+      "attributes": {
+        "ID": "BT Connectivity",
+        "RangeList": "0503-9999",
+        "ModelList": "ARAGORN,5800,5801,5802,5803,5701,5603,5633,5604,5634,5605,5606,5607,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5609,5639,5610,5640,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/bluetooth_connectivity"
+    },
+    {
+      "attributes": {
+        "ID": "BT Control",
+        "RangeList": "0503-9999",
+        "ModelList": "ARAGORN,5800,5801,5802,5803,5701,5603,5633,5604,5634,5605,5606,5607,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5609,5639,5610,5640,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/bluetooth_control"
+    },
+    {
+      "attributes": {
+        "ID": "Dynamic Air Interface Migration",
+        "RangeList": "0515-702"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/DAIM"
+    },
+    {
+      "attributes": {
+        "ID": "Emergency Alert",
+        "RangeList": "0562-9999",
+        "ModelList": "5505,5515"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/emergency_alert"
+    },
+    {
+      "attributes": {
+        "ID": "Emergency Alert",
+        "RangeList": "0620-9999",
+        "ModelList": "5504,5506,NEXTEX,BOROMIR,BOROMIR_PLUS,POD,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/emergency_alert"
+    },
+    {
+      "attributes": {
+        "ID": "Network Monitor",
+        "RangeList": "0568-9999",
+        "ModelList": "5505,5515"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/network_monitor"
+    },
+    {
+      "attributes": {
+        "ID": "Gateway and Repeater Enhancement",
+        "RangeList": "700-9999",
+        "ModelList": "POD,NEXTEX,LEO,PAGER,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/gw_rep_enh_sales"
+    },
+    {
+      "attributes": {
+        "ID": "BT Smart Ready",
+        "RangeList": "0621-9999",
+        "ModelList": "NEXTEX,ARAGORN,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5603,5604,5606,5609,5610,5634,5633,5639,5640,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/bt_smart_ready"
+    },
+    {
+      "attributes": {
+        "ID": "BT Smart Proximity Pairing",
+        "RangeList": "0621-9999",
+        "ModelList": "NEXTEX,ARAGORN,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5603,5604,5606,5609,5610,5634,5633,5639,5640,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/bt_smart_proximity_pairing"
+    },
+    {
+      "attributes": {
+        "ID": "Network Monitor",
+        "RangeList": "0622-9999",
+        "ModelList": "5504,5506,NEXTEX,BOROMIR,BOROMIR_PLUS,POD,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/network_monitor"
+    },
+    {
+      "attributes": {
+        "ID": "GLONASS",
+        "RangeList": "0621-9999",
+        "ModelList": "NEXTEX,5603,5633,5604,5634,5609,5639,5605,5606,5611,5641,5610,5640,5612,5642,5607,BOROMIR_PLUS,POD,MONTE,MONTE_PLUS,5515,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/GLONASS"
+    },
+    {
+      "attributes": {
+        "ID": "BeiDou",
+        "RangeList": "0621-9999",
+        "ModelList": "NEXTEX,5603,5633,5604,5634,5609,5639,5605,5606,5611,5641,5610,5640,5612,5642,5607,BOROMIR_PLUS,POD,5515,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/BeiDou"
+    },
+    {
+      "attributes": {
+        "ID": "ATEX Side Accessory Voice and Data",
+        "RangeList": "637-9999",
+        "ModelList": "NEXTEX"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/atex_accy_voice_data"
+    },
+    {
+      "attributes": {
+        "ID": "Individual Call Supplementary Services",
+        "RangeList": "700-9999",
+        "ModelList": "NEXTEX,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/indiv_call_suppl_service"
+    },
+    {
+      "attributes": {
+        "ID": "Migration",
+        "RangeList": "703-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/migration"
+    },
+    {
+      "attributes": {
+        "ID": "Toggle RF Power Class 3",
+        "RangeList": "709-1449",
+        "ModelList": "5515"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Toggle_RF_Power_Class_3"
+    },
+    {
+      "attributes": {
+        "ID": "Toggle RF Power Class 3",
+        "RangeList": "1450-9999",
+        "ModelList": "BOROMIR_3,5515"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Toggle_RF_Power_Class_3"
+    },
+    {
+      "attributes": {
+        "ID": "Enhanced Radio Messaging System",
+        "DependsOn": "Radio Messaging System",
+        "RangeList": "712-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Enhanced_RMS"
+    },
+    {
+      "attributes": {
+        "ID": "Migration Dynamic",
+        "RangeList": "717-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/migration_dynamic"
+    },
+    {
+      "attributes": {
+        "ID": "Migration Encryption",
+        "RangeList": "717-9999",
+        "ModelList": "POD,NEXTEX,LEO,ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/migration_encryption"
+    },
+    {
+      "attributes": {
+        "ID": "BT Indoor Location",
+        "RangeList": "863-9999",
+        "ModelList": "NEXTEX,ARAGORN,BOROMIR_PLUS,POD,MONTE,5603,5604,5606,5609,5610,5634,5633,5639,5640,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/indoor_location"
+    },
+    {
+      "attributes": {
+        "ID": "BT Indoor Location",
+        "RangeList": "900-9999",
+        "ModelList": "MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/indoor_location"
+    },
+    {
+      "attributes": {
+        "ID": "Emergency Destination in LST",
+        "RangeList": "901-9999"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/emergency_in_fallback"
+    },
+    {
+      "attributes": {
+        "ID": "Temporary Group Call Preemption",
+        "RangeList": "950-9999",
+        "ModelList": "ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,NEXTEX,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/temporary_group_call_preemption"
+    },
+    {
+      "attributes": {
+        "ID": "ST Series Covert Solution",
+        "RangeList": "950-9999",
+        "ModelList": "MONTE,MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/covert_supp"
+    },
+    {
+      "attributes": {
+        "ID": "Enhanced Immediate Text Messaging",
+        "DependsOn": "Immediate Text Messaging",
+        "RangeList": "1000-9999",
+        "ModelList": "ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,NEXTEX,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/enh_immediate_msg"
+    },
+    {
+      "attributes": {
+        "ID": "Callout Authorized ISSI",
+        "DependsOn": "Call-Out",
+        "RangeList": "1002-9999",
+        "ModelList": "ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,NEXTEX,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/callout_authorized_issi"
+    },
+    {
+      "attributes": {
+        "ID": "SDS OTAP",
+        "RangeList": "1017-1099",
+        "ModelList": "ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,NEXTEX,MONTE,MONTE_PLUS"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/sds_otap"
+    },
+    {
+      "attributes": {
+        "ID": "Over the Air Programming - LMR",
+        "RangeList": "1100-9999",
+        "ModelList": "ARAGORN,BOROMIR,BOROMIR_PLUS,BOROMIR_REFRESH,NEXTEX,MONTE,MONTE_PLUS,BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/sds_otap"
+    },
+    {
+      "attributes": {
+        "ID": "OTA Pager Configuration",
+        "RangeList": "1250-9999",
+        "ModelList": "PAGER"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/ota_pager_configuration"
+    },
+    {
+      "attributes": {
+        "ID": "mSDS",
+        "RangeList": "1200-9999",
+        "ModelList": "PAGER,MONTE,MONTE_PLUS,NEXTEX,5515"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/Multipart_SDS"
+    },
+    {
+      "attributes": {
+        "ID": "Automatic DMO",
+        "RangeList": "1450-9999",
+        "ModelList": "BOROMIR_3"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/backup_dmo"
+    },
+    {
+      "attributes": {
+        "ID": "Automatic DMO",
+        "RangeList": "1500-9999",
+        "ModelList": "NEXTEX"
+      },
+      "full_name": "/cp_all_t/cp_sale_feature_t/sale_feature_data/backup_dmo"
+    }
+  ],
+  "broad_tpi_scan": [],
+  "scope_limit": "Shared freon_portable GUI/sales metadata; exact model/CP licensing and current radio values not inferred"
+}

@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-28",
+  "captured_at_msk": "2026-11-28T23:01:56+03:00",
+  "authorization": "User ended experiments and requested returning both radios and BS to working state; ordinary BrandMeister connection restored.",
+  "research_status": "ended at user request; do not resume experiments from late answers to earlier prompts",
+  "radio_cleanup": {
+    "date": "2026-11-28",
+    "authorization": "User ended experiments and requested restoring both radios and BS to working state, including normal BrandMeister operation",
+    "deassign_acks": {
+      "2501206": true,
+      "2503492": true
+    },
+    "journal_excerpt": [
+      "2026-11-28T22:54:59.694166+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:99:              DGNA LAB TX dest=2501206 gssi=909001 remove=true mode=4 name=\"LAB A\" bits=^1000000010000010101101011001001000010000110111011110110010010100",
+      "2026-11-28T22:54:59.979004+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:114:             DGNA LAB ACK issi=2501206 kind=10 gssi=909001 result=1 attached=None complete=Some(true)",
+      "2026-11-28T22:54:59.979004+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:802:             DGNA LAB membership issi=2501206 gssi=909001 action=Deaffiliate",
+      "2026-11-28T22:55:00.148644+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:399:             CMCE: subscriber affiliate issi=2501206 groups=[2501206]",
+      "2026-11-28T22:55:03.405192+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:99:              DGNA LAB TX dest=2503492 gssi=909001 remove=true mode=4 name=\"LAB A\" bits=^1000000010000010101101011001001000010000110111011110110010010100",
+      "2026-11-28T22:55:03.775403+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] ss_bs.rs:114:             DGNA LAB ACK issi=2503492 kind=10 gssi=909001 result=1 attached=None complete=Some(true)",
+      "2026-11-28T22:55:03.775403+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:802:             DGNA LAB membership issi=2503492 gssi=909001 action=Deaffiliate",
+      "2026-11-28T22:55:03.944439+03:00 tetrabs bluestation-bs[1298568]: INFO                [entities/cmce] cc_bs.rs:399:             CMCE: subscriber affiliate issi=2503492 groups=[2501206]"
+    ],
+    "active_experimental_waiters": 0
+  },
+  "service": [
+    "MainPID=1374055",
+    "NRestarts=0",
+    "ExecMainStartTimestamp=Sat 2026-11-28 22:59:59 MSK",
+    "ActiveState=active"
+  ],
+  "cmdline": "/home/claude/src/tetra-bluestation/target/release/bluestation-bs hamcell.toml ",
+  "running_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+  "dashboard_cmdline": "/home/claude/tetra-dash-venv/bin/python /home/claude/tetra-dash/tetra_dash.py ",
+  "base_lab_override_present": false,
+  "dashboard_lab_override_present": false,
+  "lab_firewall_present": false,
+  "sockets": [
+    "ESTAB 0      0      192.168.2.10:43618    192.168.2.1:30431 users:((\"bluestation-bs\",pid=1374055,fd=9))                                ",
+    "ESTAB 0      0         127.0.0.1:51650      127.0.0.1:9001  users:((\"bluestation-bs\",pid=1374055,fd=13))                               ",
+    "ESTAB 0      0         <BS_LAN_IP>:50026 94.242.246.197:443   users:((\"bluestation-bs\",pid=1374055,fd=12))                               ",
+    "ESTAB 0      0         127.0.0.1:39102      127.0.0.1:9002  users:((\"bluestation-bs\",pid=1374055,fd=14))                               "
+  ],
+  "dashboard": {
+    "station": "active",
+    "backhaul": "подключён",
+    "telemetry_link": true,
+    "control_link": true,
+    "subscribers": [
+      {
+        "issi": 2501206,
+        "call": "R2BMP",
+        "groups": [
+          2501206
+        ],
+        "since": 1795896008.1304214,
+        "last_seen": 1795896008.1452663
+      },
+      {
+        "issi": 2503492,
+        "call": "RY3ACK",
+        "groups": [
+          2501206
+        ],
+        "since": 1795896009.3775947,
+        "last_seen": 1795896009.4290812
+      }
+    ]
+  },
+  "limits": [
+    "No CPS write, firmware update or COM/USB action performed.",
+    "No voice test or laboratory packet requested after BrandMeister reconnection.",
+    "Long-voice DGNA follow-up was not performed because the user ended research."
+  ],
+  "_publication": {
+    "private_management_host_addresses_redacted": true,
+    "original_sha256": "b6076985fe11ce0f4dc5151be06f5aae0f29fae975b87bbbf666d701f03bac12",
+    "note": "Unredacted local evidence is retained outside Git; radio/protocol observations are unchanged."
+  }
+}

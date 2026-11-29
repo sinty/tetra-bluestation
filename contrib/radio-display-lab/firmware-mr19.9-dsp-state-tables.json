@@ -1,0 +1,270 @@
+{
+  "runtime_table_address": "0xc307f3c8",
+  "inferred_initializer": {
+    "source_address": "0xc39da978",
+    "length_bytes": 24,
+    "destination": "0xc307f3c8",
+    "pointer_values": [
+      "0xc3940f50",
+      "0xc3952b70",
+      "0xc3952b40",
+      "0xc394c598",
+      "0xc39464f0",
+      "0x0"
+    ]
+  },
+  "states": [
+    {
+      "state": 0,
+      "table": "0xc3940f50",
+      "rows": [
+        {
+          "descriptor": "0xc3940f50",
+          "callback": "0xc34c5504",
+          "internal_event": 1,
+          "transition_value": 4
+        },
+        {
+          "descriptor": "0xc3940f5c",
+          "callback": "0xc34c5500",
+          "internal_event": 2,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940f68",
+          "callback": "0xc34c5500",
+          "internal_event": 3,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940f74",
+          "callback": "0xc34c5500",
+          "internal_event": 4,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940f80",
+          "callback": "0xc34c5564",
+          "internal_event": 5,
+          "transition_value": 3
+        },
+        {
+          "descriptor": "0xc3940f8c",
+          "callback": "0xc34c5500",
+          "internal_event": 6,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940f98",
+          "callback": "0xc34c5500",
+          "internal_event": 7,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940fa4",
+          "callback": "0xc34c53a8",
+          "internal_event": 8,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940fb0",
+          "callback": "0xc34c53a0",
+          "internal_event": 9,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940fbc",
+          "callback": "0xc34c53b8",
+          "internal_event": 10,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940fc8",
+          "callback": "0xc34c53c4",
+          "internal_event": 11,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3940fd4",
+          "callback": "0xc34c54f4",
+          "internal_event": 12,
+          "transition_value": 0
+        }
+      ]
+    },
+    {
+      "state": 1,
+      "table": "0xc3952b70",
+      "rows": [
+        {
+          "descriptor": "0xc3952b70",
+          "callback": "0xc34c5500",
+          "internal_event": 3,
+          "transition_value": 2
+        },
+        {
+          "descriptor": "0xc3952b7c",
+          "callback": "0xc34c5468",
+          "internal_event": 7,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3952b88",
+          "callback": "0xc34c54f4",
+          "internal_event": 12,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3952b94",
+          "callback": "0x0",
+          "internal_event": 0,
+          "transition_value": 0
+        }
+      ]
+    },
+    {
+      "state": 2,
+      "table": "0xc3952b40",
+      "rows": [
+        {
+          "descriptor": "0xc3952b40",
+          "callback": "0xc34c5500",
+          "internal_event": 4,
+          "transition_value": 1
+        },
+        {
+          "descriptor": "0xc3952b4c",
+          "callback": "0xc34c550c",
+          "internal_event": 11,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3952b58",
+          "callback": "0xc34c54f4",
+          "internal_event": 12,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3952b64",
+          "callback": "0x0",
+          "internal_event": 0,
+          "transition_value": 0
+        }
+      ]
+    },
+    {
+      "state": 3,
+      "table": "0xc394c598",
+      "rows": [
+        {
+          "descriptor": "0xc394c598",
+          "callback": "0xc34c5500",
+          "internal_event": 5,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc394c5a4",
+          "callback": "0xc34c5408",
+          "internal_event": 6,
+          "transition_value": 1
+        },
+        {
+          "descriptor": "0xc394c5b0",
+          "callback": "0xc34c54cc",
+          "internal_event": 9,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc394c5bc",
+          "callback": "0xc34c54e4",
+          "internal_event": 11,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc394c5c8",
+          "callback": "0xc34c54f4",
+          "internal_event": 12,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc394c5d4",
+          "callback": "0x0",
+          "internal_event": 0,
+          "transition_value": 0
+        }
+      ]
+    },
+    {
+      "state": 4,
+      "table": "0xc39464f0",
+      "rows": [
+        {
+          "descriptor": "0xc39464f0",
+          "callback": "0xc34c5500",
+          "internal_event": 1,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc39464fc",
+          "callback": "0xc34c54ec",
+          "internal_event": 2,
+          "transition_value": 1
+        },
+        {
+          "descriptor": "0xc3946508",
+          "callback": "0xc34c5500",
+          "internal_event": 3,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3946514",
+          "callback": "0xc34c5500",
+          "internal_event": 4,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3946520",
+          "callback": "0xc34c5500",
+          "internal_event": 5,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc394652c",
+          "callback": "0xc34c5500",
+          "internal_event": 6,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3946538",
+          "callback": "0xc34c54cc",
+          "internal_event": 9,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3946544",
+          "callback": "0xc34c54e4",
+          "internal_event": 11,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc3946550",
+          "callback": "0xc34c54f4",
+          "internal_event": 12,
+          "transition_value": 0
+        },
+        {
+          "descriptor": "0xc394655c",
+          "callback": "0x0",
+          "internal_event": 0,
+          "transition_value": 0
+        }
+      ]
+    }
+  ],
+  "default_table_event_count": 12,
+  "state_accessor": "0xc349246c",
+  "state_initializer": "0xc349245c",
+  "initial_state": 4,
+  "conditional_state_setter": "0xc3492440",
+  "limits": "Initializer layout inferred from source record and exact 24-byte destination table; full startup initialization loop not yet traced. Events are internal CMCE_CC dispatcher events, not SS service numbers or CMCE air PDU types. Callback semantics remain unproven."
+}

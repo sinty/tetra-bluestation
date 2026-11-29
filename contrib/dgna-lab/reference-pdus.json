@@ -1,0 +1,124 @@
+{
+  "tx_source": "sender journal",
+  "rx_source": "BS decoded uplink journal; not independent RTL decoding",
+  "pdus": [
+    {
+      "cmce_bits": 128,
+      "ss_bits": 107,
+      "kind": 7,
+      "gssi": 909001,
+      "mode": 4,
+      "class": null,
+      "name": "LAB A",
+      "ack_requested": true,
+      "raw_bits": "10000000100001101011010110001110000100001101110111101100100101001010000001001010000100110001000001010000100010000001000001000100",
+      "requested_dest": 2501206
+    },
+    {
+      "cmce_bits": 128,
+      "ss_bits": 107,
+      "kind": 7,
+      "gssi": 909001,
+      "mode": 4,
+      "class": null,
+      "name": "LAB A",
+      "ack_requested": true,
+      "raw_bits": "10000000100001101011010110001110000100001101110111101100100101001010000001001010000100110001000001010000100010000001000001000100",
+      "requested_dest": 2503492
+    },
+    {
+      "cmce_bits": 131,
+      "ss_bits": 110,
+      "kind": 7,
+      "gssi": 909001,
+      "mode": 1,
+      "class": 4,
+      "name": "LAB B",
+      "ack_requested": true,
+      "raw_bits": "10000000100001101110010110001110000100001101110111101100100100011110010000001001010000100110001000001010000100010000001000010000100",
+      "requested_dest": 2503492
+    },
+    {
+      "cmce_bits": 131,
+      "ss_bits": 110,
+      "kind": 7,
+      "gssi": 909001,
+      "mode": 1,
+      "class": 4,
+      "name": "LAB C",
+      "ack_requested": true,
+      "raw_bits": "10000000100001101110010110001110000100001101110111101100100100011110010000001001010000100110001000001010000100010000001000011000100",
+      "requested_dest": 2503492
+    },
+    {
+      "cmce_bits": 64,
+      "ss_bits": 43,
+      "kind": 9,
+      "gssi": 909001,
+      "ack_requested": true,
+      "raw_bits": "1000000010000010101101011001001000010000110111011110110010010100",
+      "requested_dest": 2503492
+    },
+    {
+      "cmce_bits": 64,
+      "ss_bits": 43,
+      "kind": 9,
+      "gssi": 909001,
+      "ack_requested": true,
+      "raw_bits": "1000000010000010101101011001001000010000110111011110110010010100",
+      "requested_dest": 2501206
+    }
+  ],
+  "ignored_bl_ack_payloads": [
+    {
+      "kind": 8,
+      "gssi": 909001,
+      "result": 0,
+      "llc_nr": 1,
+      "ss_bits": 45,
+      "attached": false,
+      "raw_bits": "0011101010000000001000001011010101100100000001000011011101111011001001000000",
+      "observed_source_issi": 2503492
+    },
+    {
+      "kind": 8,
+      "gssi": 909001,
+      "result": 1,
+      "llc_nr": 1,
+      "ss_bits": 45,
+      "attached": false,
+      "raw_bits": "0011101010000000001000001011010101100100000001000011011101111011001001001000",
+      "observed_source_issi": 2503492
+    },
+    {
+      "kind": 8,
+      "gssi": 909001,
+      "result": 1,
+      "llc_nr": 1,
+      "ss_bits": 45,
+      "attached": true,
+      "raw_bits": "0011101010000000001000001011010101100100000001000011011101111011001001001100",
+      "observed_source_issi": 2503492
+    },
+    {
+      "kind": 10,
+      "gssi": 909001,
+      "result": 1,
+      "llc_nr": 1,
+      "ss_bits": 45,
+      "complete": true,
+      "raw_bits": "0011101010000000001000001011010101100101000001000011011101111011001001001100",
+      "observed_source_issi": 2503492
+    },
+    {
+      "kind": 10,
+      "gssi": 909001,
+      "result": 1,
+      "llc_nr": 1,
+      "ss_bits": 45,
+      "complete": true,
+      "raw_bits": "0011101010000000001000001011010101100101000001000011011101111011001001001100",
+      "observed_source_issi": 2503492
+    }
+  ]
+}

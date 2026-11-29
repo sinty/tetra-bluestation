@@ -36,6 +36,7 @@ from collections import deque
 from websockets.asyncio.server import serve
 from websockets.datastructures import Headers
 from websockets.http11 import Response
+from system_metrics import SystemMetrics
 
 CONF_PATH = os.environ.get("TETRA_LAB_CONF", "/etc/tetra-lab.conf")
 
@@ -99,6 +100,24 @@ CONTROL_PORT = cfg_int("DASH_CONTROL_PORT", 9002)
 DASH_USER = cfg("DASH_USER")
 DASH_PASSWORD = cfg("DASH_PASSWORD")
 SDS_SOURCE_ISSI = cfg_int("SDS_SOURCE_ISSI", 0)
+
+# Дежурная строка на экране рации: кто сейчас вещает
+HOME_DISPLAY = cfg("HOME_DISPLAY", "0").lower() not in ("", "0", "no", "off")
+HOME_DISPLAY_TEXT = cfg("HOME_DISPLAY_TEXT", "{call} {issi}")
+HOME_DISPLAY_IDLE = cfg("HOME_DISPLAY_IDLE", "")
+HOME_DISPLAY_HOLD = cfg_int("HOME_DISPLAY_HOLD", 20)
+# Куда слать строку: 16777215 (0x00FFFFFF) — широковещательно всем рациям
+# в соте, как это делает FlowStation. 0 — каждой зарегистрированной лично.
+HOME_DISPLAY_DEST = cfg_int("HOME_DISPLAY_DEST", 0x00FFFFFF)
+# Раскладка байтов: sdstl — с заголовком SDS-TL (как FlowStation),
+# raw — только протокол и текст (как в библиотеке tetra_pei).
+HOME_DISPLAY_LAYOUT = cfg("HOME_DISPLAY_LAYOUT", "sdstl")
+HOME_DISPLAY_PID = cfg_int("HOME_DISPLAY_PID", 0xDC)
+
+# Имя говорящего в самом вызове (SS-TPI): панель сообщает станции позывные,
+# станция вкладывает позывной в D-SETUP, и рация подписывает им вызов
+TALKER_NAMES = cfg("TALKER_NAMES", "0").lower() not in ("", "0", "no", "off")
+TALKER_NAME_TEXT = cfg("TALKER_NAME_TEXT", "{call}")
 TX_WATCHDOG_MISSES = cfg_int("TX_WATCHDOG_MISSES", 500)
 TX_WATCHDOG_COOLDOWN = cfg_int("TX_WATCHDOG_COOLDOWN", 600)
 STARTUP_GRACE = cfg_int("TX_WATCHDOG_GRACE", 180)
@@ -120,6 +139,12 @@ SESSION_TOKEN = secrets.token_urlsafe(24)
 AUTH_REQUIRED = bool(DASH_PASSWORD)
 
 HTML_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dash.html")
+ASSETS = {
+    "/": (HTML_PATH, "text/html; charset=utf-8"),
+    "/index.html": (HTML_PATH, "text/html; charset=utf-8"),
+    "/dash.css": (os.path.join(os.path.dirname(HTML_PATH), "dash.css"), "text/css; charset=utf-8"),
+    "/dash.js": (os.path.join(os.path.dirname(HTML_PATH), "dash.js"), "text/javascript; charset=utf-8"),
+}
 
 
 def now():
@@ -136,6 +161,7 @@ class State:
 
     def __init__(self):
         self.started = now()
+        self.system = {}
         self.telemetry_link = False
         self.control_link = False
         self.backhaul = "неизвестно"
@@ -214,7 +240,10 @@ def snapshot():
         "dl_freq": DL_FREQ,
         "ul_freq": UL_FREQ,
         "sds_source": SDS_SOURCE_ISSI,
+        "home_display": {"automatic": HOME_DISPLAY, "pid": HOME_DISPLAY_PID,
+                         "layout": HOME_DISPLAY_LAYOUT, "dest": HOME_DISPLAY_DEST},
         "uptime": now() - STATE.started,
+        "system": STATE.system,
         "subscribers": [
             {"issi": issi, "call": callsign_of(issi), **info}
             for issi, info in sorted(STATE.subscribers.items())
@@ -238,13 +267,21 @@ async def broadcast():
         return
     payload = json.dumps(snapshot(), ensure_ascii=False)
     dead = []
-    for ws in STATE.browsers:
+    for ws in list(STATE.browsers):
         try:
             await ws.send(payload)
         except Exception:
             dead.append(ws)
     for ws in dead:
         STATE.browsers.discard(ws)
+
+
+async def system_poller():
+    sampler = SystemMetrics()
+    while True:
+        STATE.system = await asyncio.to_thread(sampler.collect)
+        await broadcast()
+        await asyncio.sleep(5)
 
 
 # ---------------------------------------------------------------------------
@@ -482,6 +519,7 @@ async def telemetry_handler(ws):
 async def control_handler(ws):
     STATE.control_link = True
     STATE.control_ws = ws
+    NAMES_SENT.clear()      # станция перезапускалась и имена забыла
     STATE.event("link", "станция подключилась к каналу управления", "сервис")
     await broadcast()
     try:
@@ -493,6 +531,8 @@ async def control_handler(ws):
                 fut = STATE.pending.pop(body.get("handle"), None)
                 if fut and not fut.done():
                     fut.set_result(body)
+                if name == "SetTalkerNameResponse" and body.get("success"):
+                    continue    # их сотни подряд, в ленте событий им не место
                 STATE.event("control", f"ответ станции {name}: {body}", "управление")
             except Exception as e:
                 STATE.event("error", f"разбор ответа управления: {e}", "сервис")
@@ -507,6 +547,18 @@ async def control_handler(ws):
 
 
 _sds_mr = 0   # номер сообщения SDS-TL, 0…255 по кругу
+
+
+def build_text_sdu(text):
+    """Preserve text exactly. DCS 1 is ASCII; DCS 0x1A is UCS-2 BE."""
+    if not isinstance(text, str):
+        raise ValueError("текст должен быть строкой")
+    if any(ord(c) > 0xFFFF or 0xD800 <= ord(c) <= 0xDFFF for c in text):
+        raise ValueError("UCS-2 не поддерживает эмодзи и символы вне основной таблицы Unicode")
+    try:
+        return bytes([0x01]) + text.encode("ascii")
+    except UnicodeEncodeError:
+        return bytes([0x1A]) + text.encode("utf-16-be")
 
 
 def build_sds_text(text):
@@ -527,17 +579,26 @@ def build_sds_text(text):
     global _sds_mr
     _sds_mr = (_sds_mr + 1) % 256
     head = bytes([0x82, 0x00, _sds_mr])
-    try:
-        return head + bytes([0x01]) + text.encode("ascii")
-    except UnicodeEncodeError:
-        return head + bytes([0x1A]) + text.encode("utf-16-be")
+    return head + build_text_sdu(text)
 
 
-async def send_sds(dest_ssi, text, dest_is_group=False):
+async def send_sds_payload(dest_ssi, payload, dest_is_group=False, note=None, source_ssi=None):
+    """Отдать станции готовое тело SDS.
+
+    Тело панель собирает сама, поэтому одним путём уходят и текстовые
+    сообщения, и дежурная строка на экран рации — у них разный протокол.
+    """
     if STATE.control_ws is None:
         return {"ok": False, "error": "канал управления не подключён"}
 
-    payload = build_sds_text(text)
+    source_ssi = SDS_SOURCE_ISSI if source_ssi is None else source_ssi
+    try:
+        source_ssi = int(source_ssi)
+    except (TypeError, ValueError):
+        return {"ok": False, "error": "неверный ISSI отправителя"}
+    if source_ssi != SDS_SOURCE_ISSI and source_ssi not in STATE.subscribers:
+        return {"ok": False, "error": "отправитель должен быть настроенным ISSI панели или зарегистрированной рацией"}
+
     if len(payload) * 8 > 2047:
         return {"ok": False, "error": f"слишком длинно: {len(payload)} байт, "
                                       f"предел станции 2047 бит"}
@@ -547,7 +608,7 @@ async def send_sds(dest_ssi, text, dest_is_group=False):
 
     cmd = {"SendSds": {
         "handle": handle,
-        "source_ssi": SDS_SOURCE_ISSI,
+        "source_ssi": source_ssi,
         "dest_ssi": dest_ssi,
         "dest_is_group": dest_is_group,
         "len_bits": len(payload) * 8,
@@ -556,20 +617,239 @@ async def send_sds(dest_ssi, text, dest_is_group=False):
 
     fut = asyncio.get_running_loop().create_future()
     STATE.pending[handle] = fut
-    await STATE.control_ws.send(json.dumps(cmd).encode())
-    STATE.event("sds", f"SDS {SDS_SOURCE_ISSI} -> {dest_ssi}: {text!r}", "управление")
+    try:
+        await STATE.control_ws.send(json.dumps(cmd).encode())
+    except Exception:
+        STATE.pending.pop(handle, None)
+        fut.cancel()
+        return {"ok": False, "error": "канал управления отключился до отправки команды"}
+    if note:
+        STATE.event("sds", note, "управление")
 
     try:
         body = await asyncio.wait_for(fut, timeout=10)
     except asyncio.TimeoutError:
         STATE.pending.pop(handle, None)
         return {"ok": False, "error": "станция не ответила за 10 с"}
+    except asyncio.CancelledError:
+        STATE.pending.pop(handle, None)
+        raise
 
     if not body.get("success"):
         return {"ok": False,
-                "error": "станция отказала — почти всегда значит, что получатель "
-                         "не зарегистрирован в соте"}
-    return {"ok": True}
+                "error": "БС не приняла пакет; проверьте регистрацию получателя"}
+    # This response precedes radio/LLC delivery. Never label it as a receipt.
+    return {"ok": True, "accepted": True, "delivery": "unconfirmed",
+            "handle": handle, "source": source_ssi, "dest": dest_ssi,
+            "is_group": dest_is_group, "len_bits": len(payload) * 8}
+
+
+async def send_sds(dest_ssi, text, dest_is_group=False, source_ssi=None):
+    if not isinstance(text, str) or not text.strip():
+        return {"ok": False, "error": "пустой текст"}
+    try:
+        payload = build_sds_text(text)
+    except ValueError as error:
+        return {"ok": False, "error": str(error)}
+    return await send_sds_payload(
+        dest_ssi, payload, dest_is_group,
+        source_ssi=source_ssi,
+        note=f"SDS {SDS_SOURCE_ISSI if source_ssi is None else source_ssi} -> {dest_ssi}: {text!r}")
+
+
+# ---------------------------------------------------------------------------
+# Имя говорящего в вызове: SS-TPI
+# ---------------------------------------------------------------------------
+#
+# Штатная услуга стандарта (EN 300 392-12-3): вместе с номером говорящего сеть
+# передаёт его имя, до 15 знаков. Имя едет внутри D-SETUP, поэтому появляется
+# в окне вызова сразу и не требует адресной книги в рации. Станция позывных не
+# знает — их сообщает панель командой SetTalkerName из своего кэша. После
+# перезапуска станции таблица у неё пуста, поэтому при каждом подключении
+# канала управления панель пересылает всё заново.
+
+# Стандарт разрешает 15 знаков, но D-SETUP обязан поместиться в один слот:
+# с девятью знаками станция откладывает его бесконечно, и вызов не доходит
+TALKER_NAME_MAX = 8
+NAMES_SENT = {}             # issi -> имя, уже переданное станции
+
+
+def talker_name_of(issi):
+    rec = CALLSIGNS.get(issi) or {}
+    if not rec.get("call"):
+        return ""
+    try:
+        text = TALKER_NAME_TEXT.format(call=rec["call"], issi=issi,
+                                       name=rec.get("name") or "")
+    except (KeyError, IndexError, ValueError):
+        text = rec["call"]
+    text = text.encode("latin-1", "ignore").decode("latin-1").strip()
+    return text[:TALKER_NAME_MAX]
+
+
+async def set_talker_name(issi, name, wait=True):
+    if STATE.control_ws is None:
+        return {"ok": False, "error": "канал управления не подключён"}
+    handle = STATE.next_handle
+    STATE.next_handle += 1
+    cmd = {"SetTalkerName": {"handle": handle, "ssi": int(issi), "name": name}}
+    fut = None
+    if wait:
+        fut = asyncio.get_running_loop().create_future()
+        STATE.pending[handle] = fut
+    await STATE.control_ws.send(json.dumps(cmd).encode())
+    NAMES_SENT[int(issi)] = name
+    if fut is None:
+        return {"ok": True}
+    try:
+        body = await asyncio.wait_for(fut, timeout=10)
+    except asyncio.TimeoutError:
+        STATE.pending.pop(handle, None)
+        return {"ok": False, "error": "станция не ответила за 10 с — "
+                                      "похоже, она собрана без поддержки имён"}
+    return {"ok": bool(body.get("success"))}
+
+
+async def talker_names_sync():
+    """Держит таблицу имён в станции равной кэшу позывных."""
+    if not TALKER_NAMES:
+        return
+    while True:
+        await asyncio.sleep(3)
+        if STATE.control_ws is None:
+            continue
+        todo = [(i, talker_name_of(i)) for i in list(CALLSIGNS)]
+        todo = [(i, n) for i, n in todo if n and NAMES_SENT.get(i) != n]
+        if not todo:
+            continue
+        try:
+            for n_sent, (issi, name) in enumerate(todo, 1):
+                await set_talker_name(issi, name, wait=False)
+                if n_sent % 20 == 0:
+                    await asyncio.sleep(0.2)    # не забивать канал управления
+            STATE.event("callsign", f"станции передано имён: {len(todo)}", "управление")
+        except Exception as e:
+            STATE.event("error", f"передача имён станции: {e}", "сервис")
+
+
+# ---------------------------------------------------------------------------
+# Дежурная строка на экране рации: кто вещает
+# ---------------------------------------------------------------------------
+#
+# Тот же SDS-TL, но протокол 220 (0xDC) вместо 130: рация показывает текст
+# на дежурном экране, а не как входящее сообщение. Механизм взят из
+# FlowStation (YO6RZV, Apache-2.0) — там строку рассылают широковещательно
+# на GSSI 0x00FFFFFF. Наша станция такой SDS не пропустит: она требует, чтобы
+# получатель был зарегистрирован, даже когда адрес групповой. Поэтому шлём
+# каждой зарегистрированной рации лично — их в соте единицы.
+#
+# Позывной берётся из того же кэша, что и таблица в панели: у станции его нет,
+# она знает только номера.
+
+HOME_TEXT_MAX = 24          # больше на экран рации всё равно не влезает
+HOME_PENDING = []           # что показать; наполняет разбор журнала
+
+
+def build_home_display(text, pid=None, layout=None):
+    """Строка на экран рации. Три раскладки, потому что механизмы разные:
+
+      sdstl  протокол, тип SDS-TRANSFER, номер, кодировка, текст.
+             Так шлёт FlowStation; годится для 0x82 и 0x89.
+      raw    только байт протокола и сразу текст. Так делает библиотека
+             tetra_pei для Motorola 0xDC (дежурный экран) — проверено, работает.
+      simple протокол, кодировка, текст — форма «простых» сообщений стандарта
+             без транспортного уровня: 0x02 (текст) и 0x09 (немедленный показ).
+
+    Идентификаторы немедленного показа из таблицы 29.21 EN 300 392-2:
+    0x09 без SDS-TL и 0x89 с SDS-TL. Рация показывает такой текст сразу,
+    не складывая в папку входящих.
+    """
+    global _sds_mr
+    pid = HOME_DISPLAY_PID if pid is None else pid
+    layout = HOME_DISPLAY_LAYOUT if layout is None else layout
+    text = text[:HOME_TEXT_MAX]
+    if layout == "raw":
+        # Legacy byte-oriented mode must not silently turn Cyrillic into '?'.
+        try:
+            body = text.encode("latin-1")
+        except UnicodeEncodeError as error:
+            raise ValueError("raw не передаёт кириллицу; выберите SDS-TL") from error
+        return bytes([pid]) + body
+    if layout == "simple":
+        return bytes([pid]) + build_text_sdu(text)
+    if layout != "sdstl":
+        raise ValueError("неизвестный формат сообщения")
+    _sds_mr = (_sds_mr + 1) % 256
+    return bytes([pid, 0x00, _sds_mr]) + build_text_sdu(text)
+
+
+_home_shown = ""            # что последний раз ушло на экраны
+_home_until = 0.0           # до какого момента держать строку вещающего
+
+
+async def home_display(text, hold=0.0, pid=None, layout=None, dest_ssi=None, source_ssi=None):
+    """Разослать строку на экраны. Возвращает результат для панели."""
+    global _home_shown, _home_until
+    if not text:
+        return {"ok": False, "error": "пустой текст"}
+    if text == _home_shown and pid is None and layout is None and dest_ssi is None:
+        return {"ok": True, "skipped": "то же самое уже передавалось БС", "delivery": "unconfirmed"}
+    if dest_ssi is not None:
+        try:
+            dest_ssi = int(dest_ssi)
+        except (TypeError, ValueError):
+            return {"ok": False, "error": "неверный ISSI получателя"}
+        if dest_ssi not in STATE.subscribers:
+            return {"ok": False, "error": "выбранная рация не зарегистрирована"}
+        dests = [dest_ssi]
+        is_group = False
+    elif HOME_DISPLAY_DEST:
+        dests = [HOME_DISPLAY_DEST]          # широковещательно всем в соте
+        is_group = True
+    else:
+        dests = [i for i in STATE.subscribers if i != SDS_SOURCE_ISSI]
+        is_group = False
+    if not dests:
+        return {"ok": False, "error": "в соте нет зарегистрированных раций"}
+    try:
+        payload = build_home_display(text, pid, layout)
+    except ValueError as error:
+        return {"ok": False, "error": str(error)}
+    for dest in dests:
+        res = await send_sds_payload(dest, payload,
+                                     dest_is_group=is_group, source_ssi=source_ssi)
+        if not res["ok"]:
+            STATE.event("error", f"строка на экран {dest} не ушла: {res['error']}",
+                        "экран")
+            return res
+    _home_shown = text
+    _home_until = now() + hold if hold else 0.0
+    STATE.event("sds", f"на экраны раций: {text!r} "
+                       f"(протокол {pid if pid is not None else HOME_DISPLAY_PID}, "
+                       f"{layout or HOME_DISPLAY_LAYOUT})", "экран")
+    return {"ok": True, "accepted": True, "delivery": "unconfirmed",
+            "destinations": dests, "is_group": is_group,
+            "pid": HOME_DISPLAY_PID if pid is None else pid,
+            "layout": layout or HOME_DISPLAY_LAYOUT}
+
+
+def home_display_for_call(call):
+    """Текст про вещающего: позывной, если он известен, иначе только номер."""
+    return HOME_DISPLAY_TEXT.format(issi=call["src"], group=call["dst"],
+                                    call=callsign_of(call["src"]) or "").strip()
+
+
+async def home_display_watcher():
+    """Возвращает дежурный текст, когда разговор отпустил экран."""
+    global _home_until
+    if not HOME_DISPLAY:
+        return
+    while True:
+        await asyncio.sleep(2)
+        if _home_until and now() >= _home_until:
+            _home_until = 0.0
+            if HOME_DISPLAY_IDLE:
+                await home_display(HOME_DISPLAY_IDLE)
 
 
 # ---------------------------------------------------------------------------
@@ -923,6 +1203,9 @@ def parse_journal_line(line):
                 "src": int(m.group(2)), "dst": int(m.group(3)),
                 "end": None, "frames": None, "q": "live"}
         STATE.calls.appendleft(call)
+        if HOME_DISPLAY:
+            # Отправку делает journal_reader: здесь мы не в асинхронном контексте
+            HOME_PENDING.append(home_display_for_call(call))
         return STATE.event(
             "call", f"вызов из сети: {call['src']} -> группа {call['dst']}", "журнал")
 
@@ -1001,10 +1284,12 @@ def _groups(text):
 
 async def station_started_at():
     """Момент запуска станции. Всё, что в журнале раньше, относится
-    к прошлой её жизни и к текущему составу абонентов отношения не имеет."""
+    к прошлой её жизни и к текущему составу абонентов отношения не имеет.
+    ExecMainStartTimestamp включает регистрации во время ExecStartPost:
+    ActiveEnterTimestamp наступает только после завершения этого шага."""
     try:
         proc = await asyncio.create_subprocess_exec(
-            "systemctl", "show", STATION_UNIT, "-p", "ActiveEnterTimestamp", "--value",
+            "systemctl", "show", STATION_UNIT, "-p", "ExecMainStartTimestamp", "--value",
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
         out, _ = await proc.communicate()
         return out.decode().strip()
@@ -1134,6 +1419,12 @@ async def journal_reader():
             async for raw in proc.stdout:
                 if parse_journal_line(raw.decode("utf-8", "replace")):
                     await broadcast()
+                if HOME_PENDING:
+                    # Показываем только последнее: пока шлём одну строку,
+                    # говорящий мог успеть смениться
+                    text = HOME_PENDING[-1]
+                    HOME_PENDING.clear()
+                    await home_display(text, hold=HOME_DISPLAY_HOLD)
         except Exception as e:
             STATE.event("error", f"чтение журнала: {e}", "сервис")
         await asyncio.sleep(5)
@@ -1184,8 +1475,99 @@ def unauthorized():
     return Response(401, "Unauthorized", headers, body)
 
 
+def decode_radio_channels(records):
+    """Replay physical call allocation, including the post-PTT hangtime.
+
+    Journal ordering can differ from event ordering; use monotonic timestamps.
+    A Brew speaker ending is not a D-RELEASE and must not mark the radio idle.
+    """
+    active, last_release = {}, 0.0
+    for item in sorted(records, key=lambda r: int(r.get("__MONOTONIC_TIMESTAMP", 0))):
+        message = item.get("MESSAGE", "")
+        if isinstance(message, list):
+            message = bytes(message).decode("utf-8", "replace")
+        message = ANSI.sub("", message)
+        setup = re.search(r"sending D-SETUP for NEW call call_id=(\d+) gssi=(\d+)", message)
+        release = re.search(r"-> DRelease \{ call_identifier: (\d+)", message)
+        if setup:
+            active[int(setup[1])] = int(setup[2])
+        if release:
+            active.pop(int(release[1]), None)
+            last_release = int(item["__MONOTONIC_TIMESTAMP"]) / 1_000_000
+    return active, last_release
+
+
+async def read_radio_channels(since):
+    proc = await asyncio.create_subprocess_exec(
+        "journalctl", "-b", "-u", STATION_UNIT, "--since", since,
+        "--no-pager", "-o", "json", "--grep", "sending D-SETUP for NEW|-> DRelease",
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+    out, _ = await proc.communicate()
+    # journalctl exits 1 when no entries matched; an empty current session is idle.
+    if proc.returncode not in (0, 1):
+        raise RuntimeError("не удалось прочитать состояние голосового канала")
+    records = [json.loads(line) for line in out.decode("utf-8").splitlines() if line.strip()]
+    return decode_radio_channels(records)
+
+
+async def wait_for_radio_idle(dest_ssi, timeout=120):
+    since = await station_started_at()
+    if not since:
+        return {"ok": False, "error": "не удалось определить текущий запуск БС"}
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        active, last_release = await read_radio_channels(since)
+        targets = STATE.subscribers.values() if dest_ssi is None else [STATE.subscribers.get(dest_ssi, {})]
+        groups = {group for radio in targets for group in radio.get("groups", [])}
+        busy = any(group in groups for group in active.values())
+        if not busy and time.monotonic() - last_release >= 0.2:
+            return {"ok": True}
+        await asyncio.sleep(0.25)
+    return {"ok": False, "error": "голосовой канал занят более двух минут; сообщение не отправлено"}
+
+
+async def handle_text_request(ws, req):
+    """Queue user messages while the radio is on a traffic channel.
+
+    The production BS sends these SDS on MCCH, not FACCH. Keep processing other
+    browser commands while this task waits. Closing the browser cancels the wait.
+    """
+    kind = "sds_result" if req["cmd"] == "send_sds" else "home_display_result"
+    try:
+        dest = int(req["dest"]) if req.get("dest") is not None else None
+        if req["cmd"] == "send_sds" and dest is None:
+            raise ValueError("выберите получателя")
+        await ws.send(json.dumps({"type": "message_waiting", "for_type": kind,
+                                  "text": "Ожидаю свободный радиоканал (до 2 минут). Пакет ещё не передан БС."}, ensure_ascii=False))
+        readiness = await wait_for_radio_idle(dest)
+        if not readiness["ok"]:
+            result = readiness
+        elif req["cmd"] == "send_sds":
+            result = await send_sds(dest, req["text"], bool(req.get("is_group", False)), source_ssi=req.get("source"))
+        else:
+            result = await home_display(str(req.get("text", ""))[:HOME_TEXT_MAX], hold=HOME_DISPLAY_HOLD,
+                                        pid=req.get("pid"), layout=req.get("layout"), dest_ssi=dest,
+                                        source_ssi=req.get("source"))
+        await ws.send(json.dumps({"type": kind, **result}, ensure_ascii=False))
+    except asyncio.CancelledError:
+        raise
+    except Exception as error:
+        try:
+            await ws.send(json.dumps({"type": kind, "ok": False, "error": str(error)}, ensure_ascii=False))
+        except Exception:
+            pass
+
+
 async def browser_handler(ws):
     STATE.browsers.add(ws)
+    message_tasks = {}
+
+    def finished(kind, task):
+        if message_tasks.get(kind) is task:
+            message_tasks.pop(kind, None)
+        if not task.cancelled():
+            task.exception()  # retrieve exceptions if the connection disappeared
+
     try:
         await ws.send(json.dumps(snapshot(), ensure_ascii=False))
         async for message in ws:
@@ -1195,11 +1577,12 @@ async def browser_handler(ws):
                 continue
 
             cmd = req.get("cmd")
-            if cmd == "send_sds":
-                result = await send_sds(int(req["dest"]), req["text"],
-                                        bool(req.get("is_group", False)))
-                await ws.send(json.dumps({"type": "sds_result", **result},
-                                         ensure_ascii=False))
+            if cmd in ("send_sds", "home_display"):
+                previous = message_tasks.get(cmd)
+                if previous is None or previous.done():
+                    task = asyncio.create_task(handle_text_request(ws, req))
+                    message_tasks[cmd] = task
+                    task.add_done_callback(lambda task, kind=cmd: finished(kind, task))
             elif cmd == "reset_callsigns":
                 result = await reset_callsigns()
                 await ws.send(json.dumps({"type": "callsign_result", **result},
@@ -1208,12 +1591,23 @@ async def browser_handler(ws):
                 result = await station_control(req.get("action"))
                 await ws.send(json.dumps({"type": "station_result", **result},
                                          ensure_ascii=False))
+            elif cmd == "talker_name":
+                result = await set_talker_name(
+                    int(req.get("issi", 0)),
+                    str(req.get("name", ""))[:TALKER_NAME_MAX])
+                await ws.send(json.dumps({"type": "talker_name_result", **result},
+                                         ensure_ascii=False))
             elif cmd == "power" and req.get("action") == "off":
                 result = await power_off()
                 await ws.send(json.dumps({"type": "power_result", **result},
                                          ensure_ascii=False))
             await broadcast()
     finally:
+        tasks = list(message_tasks.values())
+        for task in tasks:
+            task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
         STATE.browsers.discard(ws)
 
 
@@ -1226,20 +1620,31 @@ def http_page(connection, request):
     if request.path == "/ws":
         return None  # пропускаем в обработчик WebSocket
 
+    path = request.path.partition("?")[0]
+    asset = ASSETS.get(path)
+    if asset is None:
+        body = b"Not found"
+        return Response(404, "Not Found", Headers([
+            ("Content-Type", "text/plain; charset=utf-8"),
+            ("Content-Length", str(len(body))),
+        ]), body)
+    asset_path, content_type = asset
     try:
-        with open(HTML_PATH, encoding="utf-8") as f:
-            body = f.read().encode("utf-8")
+        with open(asset_path, "rb") as f:
+            body = f.read()
     except OSError as e:
-        body = f"dash.html не читается: {e}".encode("utf-8")
+        body = f"Ресурс панели не читается: {e}".encode("utf-8")
         headers = Headers()
         headers["Content-Type"] = "text/plain; charset=utf-8"
         headers["Content-Length"] = str(len(body))
         return Response(500, "Internal Server Error", headers, body)
 
     headers = Headers()
-    headers["Content-Type"] = "text/html; charset=utf-8"
+    headers["Content-Type"] = content_type
     headers["Content-Length"] = str(len(body))
-    if AUTH_REQUIRED:
+    headers["Cache-Control"] = "no-store"
+    headers["X-Content-Type-Options"] = "nosniff"
+    if AUTH_REQUIRED and path in ("/", "/index.html"):
         # JS не умеет добавлять заголовки к WebSocket, а печенье к своему же
         # origin браузер отправляет сам — этим и авторизуем /ws
         headers["Set-Cookie"] = (
@@ -1275,7 +1680,8 @@ async def main():
         await resync_subscribers()
         await asyncio.gather(journal_reader(), station_watcher(),
                              callsign_resolver(), temp_poller(), host_temp_poller(),
-                             tx_watchdog())
+                             home_display_watcher(), talker_names_sync(),
+                             tx_watchdog(), system_poller())
 
 
 if __name__ == "__main__":

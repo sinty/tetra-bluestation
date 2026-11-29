@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-28",
+  "authorization": "User explicitly requested restoring the base station to normal operation, including BrandMeister.",
+  "restoration": {
+    "service": "bluestation-bs.service",
+    "active_state": "active",
+    "main_pid": 568833,
+    "service_start_msk": "2026-11-28 15:06:24",
+    "restarts_at_check": 0,
+    "cmdline": "/home/claude/src/tetra-bluestation/target/release/bluestation-bs hamcell.toml",
+    "running_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+    "original_binary_and_config_hashes_matched_checkpoint_before_restore": true,
+    "base_lab_override_present": false,
+    "dashboard_lab_override_removed": true,
+    "lab_nft_table_present": false,
+    "established_brew_socket": "94.242.246.197:443",
+    "established_pluto_socket": "192.168.2.1:30431"
+  },
+  "dashboard_verification": {
+    "brew": "connected",
+    "telemetry": true,
+    "control": true,
+    "registered_radios": [
+      {"issi": 2501206, "callsign": "R2BMP", "groups": [2501206, 25701, 2501]},
+      {"issi": 2503492, "callsign": "RY3ACK", "groups": [2501206, 2501]}
+    ]
+  },
+  "limits": [
+    "No operator voice test was requested during restoration.",
+    "No CPS UI, codeplug write, firmware update or COM/USB command was performed during restoration.",
+    "Future radio experiments require restoring offline configuration and the network filter first.",
+    "rf/post-tpi-state.json remains a historical offline snapshot taken before this production restoration."
+  ]
+}

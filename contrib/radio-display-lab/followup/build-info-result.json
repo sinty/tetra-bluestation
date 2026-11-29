@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "0f5185fd256ebc36533b1f16539e06662ec09c44876c80cc806792487f1dcf00",
+  "verified_source_files": 405,
+  "tests_passed": 93,
+  "ignored_existing_tests": 5,
+  "new_tests": 7,
+  "build_exit": 0
+}

@@ -1,0 +1,73 @@
+{
+  "add43": [
+    {
+      "address": "0x6eef0",
+      "instruction": "add r0, r3, #0x2b"
+    },
+    {
+      "address": "0x6f314",
+      "instruction": "add r0, r3, #0x2b"
+    },
+    {
+      "address": "0x3b0a4c",
+      "instruction": "add r2, r4, #0x2b"
+    },
+    {
+      "address": "0x3b9008",
+      "instruction": "add r1, r1, #0x2b"
+    },
+    {
+      "address": "0x4d1fa0",
+      "instruction": "add r7, r8, #0x2b"
+    },
+    {
+      "address": "0x4d20cc",
+      "instruction": "add r5, r4, #0x2b"
+    },
+    {
+      "address": "0x4e05c4",
+      "instruction": "add ip, r4, #0x2b"
+    },
+    {
+      "address": "0x4e1510",
+      "instruction": "add r0, r4, #0x2b"
+    },
+    {
+      "address": "0x4e18ac",
+      "instruction": "add r0, r5, #0x2b"
+    },
+    {
+      "address": "0x50bf70",
+      "instruction": "add r0, r0, #0x2b"
+    },
+    {
+      "address": "0x521420",
+      "instruction": "add r1, r6, #0x2b"
+    },
+    {
+      "address": "0x5254a0",
+      "instruction": "add r1, r1, #0x2b"
+    },
+    {
+      "address": "0x5394e8",
+      "instruction": "add r0, r6, #0x2b"
+    },
+    {
+      "address": "0x57bf88",
+      "instruction": "add r2, r2, #0x2b"
+    },
+    {
+      "address": "0x57c75c",
+      "instruction": "add ip, ip, #0x2b"
+    },
+    {
+      "address": "0x57d704",
+      "instruction": "add r5, r5, #0x2b"
+    },
+    {
+      "address": "0x59dfb8",
+      "instruction": "add r1, r5, #0x2b"
+    }
+  ],
+  "scope": "Offset heuristic only; not all hits are notifications"
+}

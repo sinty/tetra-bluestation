@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "pid": 220,
+  "layout": "sdstl",
+  "source_issi": 2501206,
+  "dest_issi": 2503492,
+  "text": "IDLE TL",
+  "payload_hex": "dc00010149444c4520544c",
+  "user_bits": 88,
+  "user_observation": "appeared on home screen",
+  "during_voice": "hidden by call screen",
+  "settings": "user confirmed PID 220 written and function enabled",
+  "cleanup": "one space sent using same SDS-TL format; accepted by control and LLC ACK recorded",
+  "production_binary_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+  "brandmeister": "Brew absent; external egress blocked"
+}

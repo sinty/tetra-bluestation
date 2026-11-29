@@ -1,0 +1,59 @@
+{
+  "at": "AT+MCDNTN=?",
+  "source": 2501206,
+  "dest": 2503492,
+  "payload_hex": "e000010141542b4d43444e544e3d3f0d",
+  "len_bits": 128,
+  "sent_at_utc": "2026-11-28T18:16:45.112666+00:00",
+  "subscribers": [
+    2501206,
+    2503492
+  ],
+  "firewall_before": "table inet codex_callsign_lab {\n\tchain output {\n\t\ttype filter hook output priority -20; policy accept;\n\t\toifname \"lo\" accept\n\t\tip daddr { 10.1.1.0/24, 192.168.2.0/24 } accept\n\t\tip daddr 255.255.255.255 udp sport 68 udp dport 67 accept\n\t\tcounter packets 178 bytes 29768 drop comment \"No external egress during TETRA callsign experiment\"\n\t}\n}\n",
+  "radio_configuration": "unknown; operator does not recall changes",
+  "control_result": {
+    "type": "home_display_result",
+    "ok": true
+  },
+  "observation_seconds": 20.089271783828735,
+  "relevant_journal": [
+    "2026-11-28T21:16:45.129249+03:00 tetrabs bluestation-bs[1184879]: INFO                [entities/cmce] sds_bs.rs:131:            SDS: received from Control 1: 2501206 -> 2503492, type=ISSI, 128 bits",
+    "2026-11-28T21:16:45.129249+03:00 tetrabs bluestation-bs[1184879]: DEBUG               [entities/cmce] sds_bs.rs:310:         -> D-SDS-DATA DSdsData { calling_party_type_identifier: Ssi, calling_party_address_ssi: Some(2501206), calling_party_extension: None, user_defined_data: Type4(128, [224, 0, 1, 1, 65, 84, 43, 77, 67, 68, 78, 84, 78, 61, 63, 13]), external_subscriber_number: None, dm_ms_address: None }",
+    "2026-11-28T21:16:45.257143+03:00 tetrabs bluestation-bs[1184879]: DEBUG               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2503492 N(R) 0",
+    "2026-11-28T21:16:45.484086+03:00 tetrabs bluestation-bs[1184879]: DEBUG               [entities/cmce] sds_bs.rs:42:          <- USdsData { area_selection: 0, called_party_type_identifier: Ssi, called_party_short_number_address: None, called_party_ssi: Some(2501206), called_party_extension: None, user_defined_data: Type4(32, [224, 16, 80, 1]), external_subscriber_number: None, dm_ms_address: None }",
+    "2026-11-28T21:16:45.484086+03:00 tetrabs bluestation-bs[1184879]: INFO                [entities/cmce] sds_bs.rs:60:             SDS: U-SDS-DATA from ISSI 2503492 to ISSI 2501206, type=3",
+    "2026-11-28T21:16:45.484086+03:00 tetrabs bluestation-bs[1184879]: INFO                [entities/cmce] sds_bs.rs:72:             SDS: local delivery: 2503492 -> 2501206",
+    "2026-11-28T21:16:45.484086+03:00 tetrabs bluestation-bs[1184879]: DEBUG               [entities/cmce] sds_bs.rs:310:         -> D-SDS-DATA DSdsData { calling_party_type_identifier: Ssi, calling_party_address_ssi: Some(2503492), calling_party_extension: None, user_defined_data: Type4(32, [224, 16, 80, 1]), external_subscriber_number: None, dm_ms_address: None }",
+    "2026-11-28T21:16:45.597525+03:00 tetrabs bluestation-bs[1184879]: DEBUG               [entities/llc] llc_bs_ms.rs:169:          received ACK for SSI 2501206 N(R) 1"
+  ],
+  "journal_path": "/home/claude/tetra-callsign-lab/20261128-01a220e2/rcsds-query-20261128T181645112504Z.log",
+  "interpretation": "Control success/LLC ACK is not an AT reply or proof of UI support.",
+  "received_sdus": [
+    {
+      "len_bits": 32,
+      "payload_hex": "e0105001",
+      "source": 2503492,
+      "dest": 2501206,
+      "sds_tl_type": "SDS-REPORT",
+      "pid": 224,
+      "delivery_status": 80,
+      "message_reference": 1,
+      "matches_query": true,
+      "delivery_status_meaning": "Protocol not supported"
+    }
+  ],
+  "standard_crosscheck": {
+    "url": "https://www.etsi.org/deliver/etsi_en/300300_300399/30039202/02.03.02_60/en_30039202v020302p.pdf",
+    "sections": [
+      "29.4.2.2/table430",
+      "29.4.3.2/table434",
+      "29.4.3.8/table438"
+    ],
+    "pdf_pages": [
+      725,
+      727,
+      729
+    ]
+  },
+  "conclusion": "RY3ACK rejected PID224 with SDS-REPORT status0x50 in its current unknown configuration. No AT capability or UI result was received. Feature, PID and firmware cause not distinguished."
+}

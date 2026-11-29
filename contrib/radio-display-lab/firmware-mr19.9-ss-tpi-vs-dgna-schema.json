@@ -1,0 +1,721 @@
+{
+  "primitive_ss_type": {
+    "address": "0xc38fecb8",
+    "words": [
+      "0x0",
+      "0x00060001",
+      "0x0"
+    ]
+  },
+  "type3_schema": "0xc3902d28",
+  "type22_schema": "0xc3911c10",
+  "records": {
+    "0xc3902d28": [
+      {
+        "address": "0xc3902d28",
+        "words": [
+          "0xffff0001",
+          "0x0",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecc4",
+          "0x0",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3902d48",
+        "words": [
+          "0x101",
+          "0x1",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fa7a0",
+          "0x1",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3902d68",
+        "words": [
+          "0x1",
+          "0x2",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902d88",
+        "words": [
+          "0x1",
+          "0x3",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902da8",
+        "words": [
+          "0x1",
+          "0x4",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902dc8",
+        "words": [
+          "0x1",
+          "0x5",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902de8",
+        "words": [
+          "0x1",
+          "0x6",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902e08",
+        "words": [
+          "0x1",
+          "0x7",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902e28",
+        "words": [
+          "0x1",
+          "0x8",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902e48",
+        "words": [
+          "0x1",
+          "0x9",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902e68",
+        "words": [
+          "0x1",
+          "0xa",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902e88",
+        "words": [
+          "0x1",
+          "0xb",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902ea8",
+        "words": [
+          "0x1",
+          "0xc",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902ec8",
+        "words": [
+          "0x1",
+          "0xd",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902ee8",
+        "words": [
+          "0x1",
+          "0xe",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902f08",
+        "words": [
+          "0x1",
+          "0xf",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902f28",
+        "words": [
+          "0x1",
+          "0x10",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902f48",
+        "words": [
+          "0x1",
+          "0x11",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902f68",
+        "words": [
+          "0x1",
+          "0x12",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902f88",
+        "words": [
+          "0x1",
+          "0x13",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902fa8",
+        "words": [
+          "0x1",
+          "0x14",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902fc8",
+        "words": [
+          "0x1",
+          "0x15",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3902fe8",
+        "words": [
+          "0x1",
+          "0x16",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3903008",
+        "words": [
+          "0x1",
+          "0x17",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3903028",
+        "words": [
+          "0x1",
+          "0x18",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3903048",
+        "words": [
+          "0x1",
+          "0x19",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3903068",
+        "words": [
+          "0x1",
+          "0x1a",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3903088",
+        "words": [
+          "0x1",
+          "0x1b",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc39030a8",
+        "words": [
+          "0x1",
+          "0x1c",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc39030c8",
+        "words": [
+          "0x1",
+          "0x1d",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc39030e8",
+        "words": [
+          "0x1",
+          "0x1e",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3903108",
+        "words": [
+          "0x1",
+          "0x1f",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      }
+    ],
+    "0xc3911c10": [
+      {
+        "address": "0xc3911c10",
+        "words": [
+          "0xffff0001",
+          "0x0",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fedf0",
+          "0x0",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3911c30",
+        "words": [
+          "0x101",
+          "0x0",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fa790",
+          "0x1",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3911c50",
+        "words": [
+          "0x101",
+          "0x1",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fa7a0",
+          "0x2",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3911c70",
+        "words": [
+          "0x1",
+          "0x2",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911c90",
+        "words": [
+          "0x1",
+          "0x3",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911cb0",
+        "words": [
+          "0x1",
+          "0x4",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911cd0",
+        "words": [
+          "0x101",
+          "0x5",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fa910",
+          "0x8",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3911cf0",
+        "words": [
+          "0x1",
+          "0x6",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911d10",
+        "words": [
+          "0x101",
+          "0x7",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fa980",
+          "0xc",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3911d30",
+        "words": [
+          "0x1",
+          "0x8",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911d50",
+        "words": [
+          "0x101",
+          "0x9",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fa9a0",
+          "0xabc",
+          "0x2"
+        ]
+      },
+      {
+        "address": "0xc3911d70",
+        "words": [
+          "0x1",
+          "0xa",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911d90",
+        "words": [
+          "0x1",
+          "0xb",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911db0",
+        "words": [
+          "0x1",
+          "0xc",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911dd0",
+        "words": [
+          "0x1",
+          "0xd",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911df0",
+        "words": [
+          "0x1",
+          "0xe",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911e10",
+        "words": [
+          "0x1",
+          "0xf",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911e30",
+        "words": [
+          "0x1",
+          "0x10",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911e50",
+        "words": [
+          "0x1",
+          "0x11",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911e70",
+        "words": [
+          "0x1",
+          "0x12",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911e90",
+        "words": [
+          "0x1",
+          "0x13",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      },
+      {
+        "address": "0xc3911eb0",
+        "words": [
+          "0x1",
+          "0x14",
+          "0x0",
+          "0xff0000",
+          "0x0",
+          "0xc38fecdc",
+          "0x4",
+          "0x5"
+        ]
+      }
+    ]
+  },
+  "status": "Verified SS type3/TPI INFORM17 fallback operation5 and DGNA type22 ASSIGN7/DEASSIGN9 body schemas; see firmware-mr19.9-ss-schema-audit.json"
+}

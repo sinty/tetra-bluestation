@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-28",
+  "authorization": "User explicitly requested checking CPS: НЕ виджу таког опункта. Проверь сам.",
+  "scope": "Read-only CPS UI inspection; no radio read, write, flashing, USB/COM access or BS changes",
+  "open_document": "hamtetra-RY3ACK-2503492-rev2.cpe",
+  "document_title_has_unsaved_marker": false,
+  "path": "Codeplug -> Feature Flags -> SDS Remote Control",
+  "displayed_row_number": 45,
+  "SDS_Remote_Control": {
+    "value": false,
+    "applicability": true,
+    "validation": true,
+    "editability": false
+  },
+  "Status_Remote_Control": {
+    "value": false,
+    "editability": false
+  },
+  "help_source": "C:/Program Files (x86)/MotorolaSolutions/Tetra CPS Plus/webhelp/en-Us/RPK/61968e9f.html",
+  "help_summary": "Enables control over air through SDS; described as a selling feature, including Status Remote Control.",
+  "ui_action": "Selected field-name cell only; left row 45 selected with help visible",
+  "radio_configuration_freshly_read": false,
+  "conclusion": "The open saved document has the feature disabled and non-editable. Consistent with PID224 refusal; does not establish current live radio contents or prove firmware lacks implementation.",
+  "official_documentation_crosscheck": {
+    "model": "MTP3250",
+    "feature_guide": "https://docs-be.motorolasolutions.com/bundle/5938/raw/resource/enus/68015000899-FL_enus_MTP3250_Feature_User_Guide.pdf",
+    "section": "4.7.7.2",
+    "classification": "Software Selling Feature",
+    "licensing_process_source": "https://support.motorolasolutions.com/s/article/KB0023253?language=en_IE",
+    "current_price_and_availability": "not established"
+  }
+}

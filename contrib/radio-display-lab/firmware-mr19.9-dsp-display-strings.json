@@ -1,0 +1,86 @@
+[
+  {
+    "address": "0xc38d00bb",
+    "text": "REMOTE_CONTROL_TASK"
+  },
+  {
+    "address": "0xc38d9b4e",
+    "text": "(P_SBEP_HANDLER)handler_set_DSP_DISPLAY_ENABLE"
+  },
+  {
+    "address": "0xc38d9b7d",
+    "text": "(P_SBEP_HANDLER)handler_set_DSP_DISPLAY_DISABLE"
+  },
+  {
+    "address": "0xc38e7173",
+    "text": "Display Control 2"
+  },
+  {
+    "address": "0xc38e73b7",
+    "text": "Display Mode Control"
+  },
+  {
+    "address": "0xc38e7442",
+    "text": "Display Control 1"
+  },
+  {
+    "address": "0xc38e754b",
+    "text": "Display inversion"
+  },
+  {
+    "address": "0xc38e76fc",
+    "text": "Display control internal"
+  },
+  {
+    "address": "0xc38e7782",
+    "text": "Display Mode control"
+  },
+  {
+    "address": "0xc38e7930",
+    "text": "Display Control 3"
+  },
+  {
+    "address": "0xc38e795a",
+    "text": "Set Display Off"
+  },
+  {
+    "address": "0xc38e798e",
+    "text": "Entire Display ON"
+  },
+  {
+    "address": "0xc38e79a0",
+    "text": "Set Normal display"
+  },
+  {
+    "address": "0xc38e7a35",
+    "text": "Set Display Start Line"
+  },
+  {
+    "address": "0xc38e7a97",
+    "text": "Set Display Offset"
+  },
+  {
+    "address": "0xc38e7aec",
+    "text": "Set Display Frequency"
+  },
+  {
+    "address": "0xc38e7b48",
+    "text": "Set Display On"
+  },
+  {
+    "address": "0xc38e7d32",
+    "text": "Display control 1"
+  },
+  {
+    "address": "0xc38e7d4f",
+    "text": "Display control 2"
+  },
+  {
+    "address": "0xc38e7d71",
+    "text": "Display control 3"
+  },
+  {
+    "address": "0xc38e7dbc",
+    "text": "Display Control"
+  }
+]

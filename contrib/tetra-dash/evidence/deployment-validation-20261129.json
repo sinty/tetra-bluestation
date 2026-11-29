@@ -1,0 +1,28 @@
+{
+  "release": "20261129T080325Z",
+  "status": "deployed",
+  "server_tests": {
+    "passed": 31,
+    "output": "...............................\n----------------------------------------------------------------------\nRan 31 tests in 0.166s\n\nOK\n"
+  },
+  "browser_checks_passed": true,
+  "deployed_files_sha256": {
+    "dash.css": "572baf15f1780517be97e7fc024cfa7b8906b410b135733128071a5843e60086",
+    "dash.js": "829dd1eb29378f122f8092f1f828fb8a008749995de81f75e317395dca97e3fd",
+    "system_metrics.py": "f62e16e0f5212ca59c9773402709f7d652f48b5e0016e399dc43a8599dcb7bc5",
+    "tetra_dash.py": "ba8eb21ec0c6c8e60586d5e2397f3741c7a89e4d4151dc34ed95d3aaa8578b19",
+    "dash.html": "02b4780b7a844f8436cf88da2f301282c297d0e8cc14a6027fa6ed29f331af61"
+  },
+  "station_pid_before": "777",
+  "station_pid_after": "777",
+  "station_binary_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+  "station_configuration_unchanged": true,
+  "dashboard_configuration_unchanged": true,
+  "http_checks": {
+    "/": 200,
+    "/dash.css": 200,
+    "/dash.js": 200,
+    "unauthenticated": 401
+  },
+  "credentials_and_private_management_addresses_included": false
+}

@@ -1,0 +1,269 @@
+{
+  "schema_address": "0xc38fad00",
+  "schema_header": [
+    "0x00c30005",
+    "0x00000011",
+    "0xc3930e00"
+  ],
+  "pairs": [
+    {
+      "index": 0,
+      "address": "0xc3930e00",
+      "words": [
+        "0xc38fa9f0",
+        "0xc2fbdc24"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 1,
+      "address": "0xc3930e08",
+      "words": [
+        "0xc38faa00",
+        "0xc2fbe97c"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 2,
+      "address": "0xc3930e10",
+      "words": [
+        "0xc38faa10",
+        "0xc2fbf6d8"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 3,
+      "address": "0xc3930e18",
+      "words": [
+        "0xc38faa20",
+        "0xc2fc043c"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 4,
+      "address": "0xc3930e20",
+      "words": [
+        "0xc38faa30",
+        "0xc2fc1190"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 5,
+      "address": "0xc3930e28",
+      "words": [
+        "0xc38faa60",
+        "0xc2fc1ee0"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 6,
+      "address": "0xc3930e30",
+      "words": [
+        "0xc38faa70",
+        "0xc2fc2c5c"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 7,
+      "address": "0xc3930e38",
+      "words": [
+        "0xc38faaa0",
+        "0xc2fc39ac"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 8,
+      "address": "0xc3930e40",
+      "words": [
+        "0x0",
+        "0x0"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 9,
+      "address": "0xc3930e48",
+      "words": [
+        "0xc38faab0",
+        "0xc2fc4724"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 10,
+      "address": "0xc3930e50",
+      "words": [
+        "0xc38faac0",
+        "0xc2fc5474"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 11,
+      "address": "0xc3930e58",
+      "words": [
+        "0xc38faaf0",
+        "0xc2fc61c8"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 12,
+      "address": "0xc3930e60",
+      "words": [
+        "0xc38fab00",
+        "0xc2fc6f3c"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 13,
+      "address": "0xc3930e68",
+      "words": [
+        "0xc38fab10",
+        "0xc2fc7c8c"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 14,
+      "address": "0xc3930e70",
+      "words": [
+        "0xc38fab20",
+        "0xc2fc8a00"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 15,
+      "address": "0xc3930e78",
+      "words": [
+        "0x0",
+        "0x0"
+      ],
+      "second_target_head": null
+    },
+    {
+      "index": 16,
+      "address": "0xc3930e80",
+      "words": [
+        "0xc38fab50",
+        "0xc2fc9768"
+      ],
+      "second_target_head": null
+    }
+  ],
+  "callback_excerpt": [
+    "c3270100:\t01b42204 \tldhu .D1T1 *+a13(2),a3",
+    "c3270104:\te341      \tadd .L2 b7,b6,b4",
+    "c3270106:\t4c6e      \tnop 3",
+    "c3270108:\t018c6ca0 \tshl .S1 a3,3,a3",
+    "c327010c:\tf3e3      \textu .S2 b7,16,16,b7",
+    "c327010e:\t0726      \t|| mvk .L1 0,a6",
+    "c3270110:\t043cbaf1 \t|| add .D1X b15,5,a8",
+    "c3270114:\t3272      \t|| mvk .S1 113,a4",
+    "c3270116:\t9da9      \tcmpgt .L2X b4,a3,b0",
+    "c3270118:\t30000a10 \t[!b0] b .S1 0xc3270150",
+    "c327011c:\te54000c0 \t<fetch packet header 0xe54000c0>",
+    "c3270120:\t22416990 \t[b0] b .S1 0xc3390c6c",
+    "c3270124:\t3e68ec10 \t[!b0] b .S1 0xc31a4880",
+    "c3270128:\t033c1fda \tor .L2X 0,a15,b6",
+    "c327012c:\t01bd1058 \tadd .L1X 8,b15,a3",
+    "c3270130:\t0200342a \tmvk .S2 104,b4",
+    "c3270134:\t01860162 \taddkpc .S2 0xc3270138,b3,0",
+    "c3270138:\t07800852 \taddk .S2 16,b15",
+    "c327013c:\t053c52e4 \tldw .D2T1 *++b15(8),a10",
+    "c3270140:\tc677      \tlddw .D2T1 *++b15(8),a13:a12",
+    "c3270142:\t8706      \tmv .L1 a14,a4",
+    "c3270144:\tc777      \t|| lddw .D2T1 *++b15(8),a15:a14",
+    "c3270146:\t6587      \t|| mv .L2 b11,b3",
+    "c3270148:\td577      \tlddw .D2T2 *++b15(8),b11:b10",
+    "c327014a:\t01ef      \t|| bnop .S2 b3,0",
+    "c327014c:\t65f7      \tldw .D2T1 *++b15(8),a11",
+    "c327014e:\t6c6e      \tnop 4",
+    "c3270150:\t81c6      \tmv .L1 a3,a4",
+    "c3270152:\td3c6      \tmv .L1X b7,a6",
+    "c3270154:\t01880163 \t|| addkpc .S2 0xc3270160,b3,0",
+    "c3270158:\t02280fda \t|| or .L2 0,b10,b4",
+    "c327015c:\te3e00216 \t<fetch packet header 0xe3e00216>",
+    "c3270160:\t07800852 \taddk .S2 16,b15",
+    "c3270164:\t6577      \tldw .D2T1 *++b15(8),a10",
+    "c3270166:\tc677      \tlddw .D2T1 *++b15(8),a13:a12",
+    "c3270168:\tc777      \tlddw .D2T1 *++b15(8),a15:a14",
+    "c327016a:\t6587      \t|| mv .L2 b11,b3",
+    "c327016c:\td577      \tlddw .D2T2 *++b15(8),b11:b10",
+    "c327016e:\t01ef      \t|| bnop .S2 b3,0",
+    "c3270170:\t65f7      \tldw .D2T1 *++b15(8),a11",
+    "c3270172:\t6c6e      \tnop 4",
+    "c3270174:\t25f7      \tstw .D2T1 a11,*b15--(8)",
+    "c3270176:\t2577      \tstw .D2T1 a10,*b15--(8)",
+    "c3270178:\t9677      \tstdw .D2T2 b13:b12,*b15--(8)",
+    "c327017a:\t9577      \tstdw .D2T2 b11:b10,*b15--(8)",
+    "c327017c:\tefc00050 \t<fetch packet header 0xefc00050>",
+    "c3270180:\t8777      \tstdw .D2T1 a15:a14,*b15--(8)",
+    "c3270182:\t8677      \tstdw .D2T1 a13:a12,*b15--(8)",
+    "c3270184:\t01bd14f7 \tstw .D2T2 b3,*b15--(32)",
+    "c3270188:\ta647      \t|| mv .L2 b4,b13",
+    "c327018a:\t1346      \tmv .L1X b6,a0",
+    "c327018c:\t03b44296 \t|| ldbu .D2T2 *+b13(2),b7",
+    "c3270190:\tc2980287 \t[a0] ldhu .D2T2 *+b6(0),b5",
+    "c3270194:\t0280a35a \t|| mvk .L2 0,b5",
+    "c3270198:\t06909058 \tadd .L1X 4,b4,a13",
+    "c327019c:\te0a00020 \t<fetch packet header 0xe0a00020>",
+    "c32701a0:\t8646      \tmv .L1 a4,a12",
+    "c32701a2:\t9640      \tadd .L1X 4,b4,a4",
+    "c32701a4:\tf746      \tmv .L1X b6,a15",
+    "c32701a6:\t06a7      \tmvk .L2 0,b5",
+    "c32701a8:\t059cbe42 \t|| addad .D2 b7,b5,b11",
+    "c32701ac:\t02bca2b6 \tstb .D2T2 b5,*+b15(5)",
+    "c32701b0:\t02340287 \tldhu .D2T2 *+b13(0),b4",
+    "c32701b4:\t0290805a \t|| add .L2 4,b4,b5",
+    "c32701b8:\t062c6da2 \tshr .S2 b11,3,b12",
+    "c32701bc:\te0600008 \t<fetch packet header 0xe0600008>",
+    "c32701c0:\tfc55      \tstw .D2T2 b5,*+b15(12)",
+    "c32701c2:\t6746      \tmv .L1 a6,a11",
+    "c32701c4:\td606      \tmv .L1X b12,a6",
+    "c32701c6:\tdcc5      \tstw .D2T2 b4,*+b15(24)",
+    "c32701c8:\t14efbc13 \t|| callp .S2 0xc34e7fa0,b3",
+    "c32701cc:\t0627      \t|| mvk .L2 0,b4",
+    "c32701ce:\tfc5d      \tldw .D2T2 *+b15(12),b5",
+    "c32701d0:\t052cef5a \t|| and .L2 7,b11,b10",
+    "c32701d4:\t0263182a \tmvk .S2 -14800,b4",
+    "c32701d8:\t0261caea \tmvkh .S2 3281321984,b4",
+    "c32701dc:\te1600088 \t<fetch packet header 0xe1600088>",
+    "c32701e0:\t00280ada \tcmplt .L2 0,b10,b0",
+    "c32701e4:\t22288a96 \t[b0] ldbu .D2T2 *+b10[b4],b4",
+    "c32701e8:\t2330aa96 \t[b0] ldbu .D2T2 *+b12[b5],b6",
+    "c32701ec:\t0500a358 \tmvk .L1 0,a10",
+    "c32701f0:\tc586      \tmv .L1 a11,a6",
+    "c32701f2:\t0626      \tmvk .L1 0,a4",
+    "c32701f4:\t023c82d4 \tsth .D2T1 a4,*+b15(8)",
+    "c32701f8:\t2210cf9a \t[b0] andn .L2 b6,b4,b4",
+    "c32701fc:\te2000000 \t<fetch packet header 0xe2000000>",
+    "c3270200:\t2230aab6 \t[b0] stb .D2T2 b4,*+b12[b5]",
+    "c3270204:\t01b04264 \tldw .D1T1 *+a12(8),a3",
+    "c3270208:\t02b08214 \tldbu .D1T1 *+a12(4),a5",
+    "c327020c:\t023ca2d4 \tsth .D2T1 a4,*+b15(10)",
+    "c3270210:\te612      \tmvk .S1 135,a4",
+    "c3270212:\ta273      \tmvk .S2 101,b4",
+    "c3270214:\t018d7e40 \taddad .D1 a3,a11,a3",
+    "c3270218:\t00156bf9 \tcmpltu .L1 a11,a5,a0",
+    "c327021c:\te2000000 \t<fetch packet header 0xe2000000>",
+    "c3270220:\t070c2264 \t|| ldw .D1T1 *+a3(4),a14",
+    "c3270224:\tc00d8123 \t[a0] bnop .S2 0xc3270254,4",
+    "c3270228:\t018c0265 \t|| ldw .D1T1 *+a3(0),a3",
+    "c327022c:\tc2004428 \t|| [a0] mvk .S1 136,a4",
+    "c3270230:\t01bca2f5 \tstw .D2T1 a3,*+b15(20)",
+    "c3270234:\tc00c0fd8 \t|| [a0] or .L1 0,a3,a0",
+    "c3270238:\t12414992 \tcallp .S2 0xc3390c6c,b3",
+    "c327023c:\t01bd12e6 \tldw .D2T2 *++b15(32),b3"
+  ],
+  "status": "Verified as CMCE schema/data dispatch (not direct callbacks); see firmware-mr19.9-ss-schema-audit.json"
+}

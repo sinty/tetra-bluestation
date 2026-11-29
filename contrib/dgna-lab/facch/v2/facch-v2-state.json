@@ -1,0 +1,10 @@
+{
+  "properties": "MainPID=1298568\nNRestarts=0\nActiveState=active\n",
+  "sockets": "ESTAB 0      0         <BS_LAN_IP>:8088    <OPERATOR_LAN_IP>:61633 users:((\"python\",pid=1257306,fd=12))                                       \nESTAB 0      0         <BS_LAN_IP>:22      <OPERATOR_LAN_IP>:62973 users:((\"sshd-session\",pid=1300050,fd=7),(\"sshd-session\",pid=1300012,fd=7))\nESTAB 0      0      192.168.2.10:51912 192.168.2.1:30431 users:((\"bluestation-bs\",pid=1298568,fd=9))                                \nESTAB 0      0         127.0.0.1:57264   127.0.0.1:9001  users:((\"bluestation-bs\",pid=1298568,fd=12))                               \nESTAB 0      0         127.0.0.1:9002    127.0.0.1:48106 users:((\"python\",pid=1257306,fd=14))                                       \nESTAB 0      0         127.0.0.1:9001    127.0.0.1:57264 users:((\"python\",pid=1257306,fd=13))                                       \nESTAB 0      0         127.0.0.1:8088    127.0.0.1:53078 users:((\"python\",pid=1257306,fd=15))                                       \nESTAB 0      0         127.0.0.1:48106   127.0.0.1:9002  users:((\"bluestation-bs\",pid=1298568,fd=13))                               \nESTAB 0      0         <BS_LAN_IP>:22      <OPERATOR_LAN_IP>:58596 users:((\"sshd-session\",pid=1301515,fd=7),(\"sshd-session\",pid=1301507,fd=7))\nESTAB 0      0         127.0.0.1:53078   127.0.0.1:8088  users:((\"python\",pid=1300053,fd=6))                                        \n",
+  "firewall": "table inet codex_callsign_lab {\n\tchain output {\n\t\ttype filter hook output priority -20; policy accept;\n\t\toifname \"lo\" accept\n\t\tip daddr { 10.1.1.0/24, 192.168.2.0/24 } accept\n\t\tip daddr 255.255.255.255 udp sport 68 udp dport 67 accept\n\t\tcounter packets 997 bytes 89656 drop comment \"No external egress during TETRA callsign experiment\"\n\t}\n}\n",
+  "_publication": {
+    "private_management_host_addresses_redacted": true,
+    "original_sha256": "f950aa36246a2f3b2347cf91adff96de41444c0bf2424c0bd76a3a4e64ca7859",
+    "note": "Unredacted local evidence is retained outside Git; radio/protocol observations are unchanged."
+  }
+}

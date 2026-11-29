@@ -1,0 +1,41 @@
+{
+  "checked_date": "2026-11-28",
+  "installed_cps_file_version": "07.30.09.30",
+  "sources": [
+    {
+      "author": "Motorola Solutions",
+      "title": "CPS R8.3 Customer Release Note, revision B",
+      "software_version": "R8.3.59",
+      "revision_date": "2025-03-26",
+      "section": "Annex C - Release compatibility with radio firmware",
+      "public_mirror_url": "https://www.scribd.com/document/932284787/CPS-8-3-Release-Note-B",
+      "radio_release": "MR19.9",
+      "listed_cps_releases": [
+        "8.0",
+        "8.1",
+        "8.2",
+        "8.3"
+      ]
+    },
+    {
+      "author": "Motorola Solutions",
+      "title": "CPS R8.2 Customer Release Note, revision A",
+      "revision_date": "2024-05-27",
+      "section": "Annex C",
+      "public_mirror_url": "https://www.scribd.com/document/923728337/CPS-R8-2-Customer-Release-Note-1a",
+      "radio_release": "MR19.9",
+      "listed_cps_releases": [
+        "8.0",
+        "8.1",
+        "8.2"
+      ]
+    }
+  ],
+  "conclusion": "Installed CPS 7.30 is not listed for MR19.9; the vendor matrices list CPS 8.0 and later branches shown above. This concerns future programming and does not explain past over-the-air tests on MR15.2.",
+  "limits": [
+    "Sources are publicly readable copies of manufacturer-authored release notes hosted on a third-party site, not a current signed release package.",
+    "Direct MR15.2 to MR19.9 upgrade route is still unconfirmed.",
+    "CPS 8.4 compatibility is not established by these particular matrices.",
+    "No CPS update or radio programming performed."
+  ]
+}

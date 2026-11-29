@@ -1,0 +1,31 @@
+{
+  "model": "MTP3250",
+  "expected_issi": 2501206,
+  "native_windows_crosscheck": {
+    "backend": "System.IO.Ports in PowerShell 7",
+    "port": "COM57",
+    "baud": 9600,
+    "handshake": "None",
+    "dtr": true,
+    "rts": true,
+    "cts": false,
+    "dsr": false,
+    "only_command": "AT",
+    "result": "Write failed with semaphore timeout; no AT response"
+  },
+  "driver": {
+    "provider": "Motorola Solutions",
+    "version": "2.8.1.20",
+    "ports": [
+      "COM57",
+      "COM58"
+    ],
+    "status": "OK",
+    "problem_code": 0,
+    "driver_changed": false
+  },
+  "last_arrival_moscow": "2026-11-28T13:01:14+03:00",
+  "next_step": "Operator reconnects USB while CPS remains closed",
+  "phonebook_support_established": false,
+  "radio_write_performed": false
+}

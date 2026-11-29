@@ -1,0 +1,30 @@
+{
+  "scope": "Selected parameter definitions from the fully scanned MR19.9 help; excerpts are original-language vendor text",
+  "definitions": [
+    {
+      "member": "_link_folder/help_customer/de-DE/RPK/6ef4f098.html",
+      "raw_sha256": "bea7b464e24d5ca12d22c7fc322a9f60760419755e0eacaf89fa295e2cb39ac4",
+      "excerpt": "PTT-ID PTT-ID In diesem Feld k\u00f6nnen Sie festlegen, wie aktive Anrufer identifiziert werden (Anrufer-ID). Die verf\u00fcgbaren Optionen sind: Ohne Gruppen u. Einzelruf \u2013 Auf dem Funkger\u00e4t wird die Anrufer-ID f\u00fcr Gruppen- und Einzelrufe angezeigt. Gruppe \u2014 Auf dem Funkger\u00e4t wird die Anrufer-ID f\u00fcr Gruppenrufe angezeigt. Einzelruf \u2014 Auf dem Funkger\u00e4t wird die Anrufer-ID f\u00fcr Einzelrufe angezeigt. \u00dcbergeordnetes Thema: Sprachdienst-Optionen"
+    },
+    {
+      "member": "_link_folder/help_customer/de-DE/RPK/e63a85b6.html",
+      "raw_sha256": "2201f0604578c693a08922e8a200a30220064e9c6535c214baa7550fbe890a92",
+      "excerpt": "Integrierte Nummer aktiviert Integrierte Nummer aktiviert In diesem Feld k\u00f6nnen Sie das Verhalten der Sprechtaste beim Anzeigen einer Textnachricht einstellen. Die verf\u00fcgbaren Optionen sind: Sprechtaste deaktivieren Integrierte Nummer aktiviert : Durch Dr\u00fccken der Sprechtaste wird der Absender der Textnachricht angerufen. Au\u00dferdem k\u00f6nnen in den Nachrichtentext integrierte Nummern ausgew\u00e4hlt und angerufen werden. Gruppenruf starten : Durch Dr\u00fccken der Sprechtaste wird ein Gruppenruf mit dem Absender der Nachricht gestartet. \u00dcbergeordnetes Thema: Sprachdienst-Optionen"
+    },
+    {
+      "member": "_link_folder/help_customer/en-Us/RPK/1aaa984c.html",
+      "raw_sha256": "8eb5b0b3af3d2588cdbcc0e8d6e71871309a58a92942dbcba669e6875f3759e7",
+      "excerpt": "eo Navigation Satellite System service. Individual Call Supplementary Services Feature This field enables Individual Call Supplementary Services such as Call Waiting and Call Forwarding. Toggle RF Power Class 3 If this field is enabled, RF Power Class 3 can be selected on the radio for higher transmission (Tx) power. Sensor Management If this field is enabled, the radio can collect and distribute sensor information to Sensor Request Response Protocol (SRRP) servers that is part of Unified Network Service (UNS) or Intelligent Midware (IMW). Enhanced Radio Messaging System If this field is enabled, the Radio Messaging System (RMS) supports up to 100 messages. Collaborative Messaging If this field is enabled, external devices such as the Xi10 smart watch application or Si 500 video device, can send or receive messages when synchronized to the messaging application of the radio. Em"
+    },
+    {
+      "member": "_link_folder/help_customer/de-DE/RPK/97c7c239.html",
+      "raw_sha256": "2ca749c7be53409c64169548247424c146ee13f4d82473cc34ea04d04a78c2cd",
+      "excerpt": "Startmodus Protokoll-ID Startmodus Protokoll-ID Dieses Feld legt das Protokoll fest, mit dem der Nachrichtentyp des Ausgangsmodus-Anzeigetexts identifiziert werden kann. \u00dcbergeordnetes Thema: Startmodus-Anzeige"
+    },
+    {
+      "member": "_link_folder/help_customer/de-DE/RPK/7e628b65.html",
+      "raw_sha256": "5682906caae257f97405eff7cabb140f05847c13a18e8aef9c086adee4bc5986",
+      "excerpt": "Anzeigeverwaltung aktivieren Anzeigeverwaltung aktivieren Falls aktiviert, akzeptiert das Funkger\u00e4t kurze Mitteilungen von einem Remoteverwaltungsfunkger\u00e4t. Beispiel: Mark w\u00e4hlt die Nummer 1234 , um Peter anzurufen. Da Peter bereits mit einer anderen Person telefoniert, wird Marks Anruf an die Nummer 9999 von Johannes weitergeleitet (diese Nummer wurde als Vertretung f\u00fcr Peter festgelegt). Bei Marks Funkger\u00e4t ist die Option Anzeigeverwaltung aktivieren festgelegt, deshalb wird w\u00e4hrend der Rufweiterleitung eine Mitteilung auf dem Funkbildschirm angezeigt, z. B.: Anruf weitergeleitet Johannes 9999 \u00dcbergeordnetes Thema: Fernbedienungsdienste"
+    }
+  ]
+}

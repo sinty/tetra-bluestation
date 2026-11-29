@@ -1,0 +1,385 @@
+--- a/crates/tetra-entities/src/cmce/cmce_bs.rs
++++ b/crates/tetra-entities/src/cmce/cmce_bs.rs
+@@ -69,7 +69,9 @@
+                 self.sds.route_rf_deliver(_queue, message);
+             }
+             CmcePduTypeUl::UFacility => {
+-                self.ss.route_re_deliver(_queue, message);
++                for (issi,ack) in self.ss.route_re_deliver(_queue, message) {
++                    self.cc.handle_dgna_lab_ack(_queue,issi,&ack);
++                }
+             }
+             CmcePduTypeUl::CmceFunctionNotSupported => {
+                 unimplemented_log!("{:?}", pdu_type);
+@@ -103,6 +105,14 @@
+                     ControlCommand::SetTalkerName { handle, ssi, name } => {
+                         let success = self.cc.set_talker_name(ssi, &name);
+                         cep.respond(ControlResponse::SetTalkerNameResponse { handle, success });
++                    }
++                    ControlCommand::DgnaLabFacch { handle, dest_issi, gssi, name, attachment_mode } => {
++                        let result = self.cc.send_dgna_facch_lab(queue,dest_issi,gssi,&name,attachment_mode);
++                        let (queued,detail) = match result {
++                            Ok(bits) => (true,format!("FACCH queued {} bits; DGNA application ACK still required",bits)),
++                            Err(error) => (false,error.to_string()),
++                        };
++                        cep.respond(ControlResponse::DgnaLabResponse {handle,queued,detail});
+                     }
+                     ControlCommand::DgnaLab { handle, dest_issi, gssi, name, remove, attachment_mode } => {
+                         let result = self.ss.send_lab(queue, dest_issi, gssi, &name, remove, attachment_mode);
+--- a/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
++++ b/crates/tetra-entities/src/cmce/subentities/cc_bs.rs
+@@ -778,6 +778,64 @@
+         }
+     }
+ 
++
++
++    /// DGNA attachment is implicit in the successful ASSIGN ACK, not a separate MM attach.
++    pub fn handle_dgna_lab_ack(&mut self, queue: &mut MessageQueue, issi: u32,
++                              ack: &super::ss_bs::LabAck) -> bool {
++        if self.config.config().brew.is_some() || ![2501206,2503492].contains(&issi)
++            || ack.gssi != 909001 || ack.result != 1
++            || !self.config.state_read().subscribers.is_registered(issi) { return false; }
++        let action=match (ack.kind,ack.attached,ack.complete) {
++            (8,Some(true),_) => BrewSubscriberAction::Affiliate,
++            (10,_,Some(true)) => BrewSubscriberAction::Deaffiliate,
++            _ => return false,
++        };
++        {
++            let mut state=self.config.state_write();
++            match action {
++                BrewSubscriberAction::Affiliate=>state.subscribers.affiliate(issi,909001),
++                BrewSubscriberAction::Deaffiliate=>state.subscribers.deaffiliate(issi,909001),
++                _=>unreachable!(),
++            }
++        }
++        tracing::info!("DGNA LAB membership issi={} gssi=909001 action={:?}",issi,action);
++        self.handle_subscriber_update(queue,MmSubscriberUpdate {issi,groups:vec![909001],action});
++        true
++    }
++
++    fn is_dgna_facch_receiver(call: &ActiveCall, dest: u32) -> bool {
++        call.dest_gssi == 909001 && call.tx_active && call.hangtime_start.is_none()
++            && [2501206,2503492].contains(&call.source_issi) && call.source_issi != dest
++            && (2..=4).contains(&call.ts) && matches!(call.origin, CallOrigin::Local { .. })
++    }
++
++    /// Isolated lab: one individually addressed DGNA assignment on the live call's STCH.
++    pub fn send_dgna_facch_lab(&self, queue: &mut MessageQueue, dest: u32,
++                              gssi: u32, name: &str, mode: u8) -> Result<usize, &'static str> {
++        if self.config.config().brew.is_some() { return Err("Brew must be disabled"); }
++        if gssi != 909001 || ![2501206,2503492].contains(&dest) {
++            return Err("Only laboratory radios and GSSI909001 are allowed");
++        }
++        if !self.config.state_read().subscribers.is_registered(dest) {
++            return Err("Receiver is not registered");
++        }
++        if !self.subscriber_groups.get(&dest).is_some_and(|groups| groups.contains(&gssi)) {
++            return Err("Receiver is not affiliated to laboratory group");
++        }
++        let mut calls = self.active_calls.iter().filter(|(_, call)| Self::is_dgna_facch_receiver(call,dest));
++        let Some((&id, call)) = calls.next() else { return Err("No active laboratory voice call for receiver"); };
++        if calls.next().is_some() { return Err("Ambiguous laboratory calls"); }
++        let sdu = super::ss_bs::build_dgna_lab(gssi,name,false,mode)?;
++        let len = sdu.get_len();
++        tracing::info!("DGNA FACCH LAB TX call_id={} source={} dest={} gssi={} ts={} mode={} name={:?} bits={}",
++            id,call.source_issi,dest,gssi,call.ts,mode,name,sdu.dump_bin());
++        // Use the same unacknowledged STCH transport as existing call signalling.
++        // DGNA's own ASSIGN ACK is the application-level confirmation.
++        queue.push_back(Self::build_sapmsg_stealing(sdu,TetraAddress::new(dest,SsiType::Issi),call.ts));
++        Ok(len)
++    }
++
+     pub fn tick_start(&mut self, queue: &mut MessageQueue, dltime: TdmaTime) {
+         self.dltime = dltime;
+         self.drive_tpi_info_lab(queue);
+@@ -1849,3 +1907,33 @@
+         queue.push_back(msg);
+     }
+ }
++
++#[cfg(test)]
++mod dgna_facch_guard_tests {
++    use super::*;
++    fn voice_call() -> ActiveCall {
++        ActiveCall { origin: CallOrigin::Local {caller_addr:TetraAddress::new(2501206,SsiType::Issi)},
++            dest_gssi:909001,source_issi:2501206,ts:3,usage:4,tx_active:true,
++            timer_refreshed:TdmaTime::default(),hangtime_start:None,brew_uuid:None }
++    }
++    #[test]
++    fn dgna_facch_only_targets_listener_of_active_local_lab_voice() {
++        let call=voice_call();
++        assert!(CcBsSubentity::is_dgna_facch_receiver(&call,2503492));
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&call,2501206));
++        let mut hang=call.clone();hang.hangtime_start=Some(TdmaTime::default());
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&hang,2503492));
++        let mut idle=call.clone();idle.tx_active=false;
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&idle,2503492));
++        let mut normal=call.clone();normal.dest_gssi=2501206;
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&normal,2503492));
++        let mut foreign=call.clone();foreign.source_issi=1234;
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&foreign,2503492));
++        let mut network=call.clone();network.origin=CallOrigin::Network {brew_uuid:uuid::Uuid::nil()};
++        assert!(!CcBsSubentity::is_dgna_facch_receiver(&network,2503492));
++        for ts in [0,1,5] {
++            let mut invalid=call.clone();invalid.ts=ts;
++            assert!(!CcBsSubentity::is_dgna_facch_receiver(&invalid,2503492));
++        }
++    }
++}
+--- a/crates/tetra-entities/src/cmce/subentities/ss_bs.rs
++++ b/crates/tetra-entities/src/cmce/subentities/ss_bs.rs
+@@ -105,14 +105,17 @@
+             })});
+         Ok(len)
+     }
+-    pub fn route_re_deliver(&mut self, _queue: &mut MessageQueue, mut message: SapMsg) {
+-        let SapMsgInner::LcmcMleUnitdataInd(prim)=&mut message.msg else { return; };
++    pub fn route_re_deliver(&mut self, _queue: &mut MessageQueue, mut message: SapMsg) -> Vec<(u32,LabAck)> {
++        let SapMsgInner::LcmcMleUnitdataInd(prim)=&mut message.msg else { return Vec::new(); };
+         let issi=prim.received_tetra_address.ssi;
+         tracing::info!("DGNA LAB U-FACILITY issi={} bits={}",issi,prim.sdu.dump_bin());
+         match parse_dgna_lab_acks(&mut prim.sdu) {
+-            Ok(acks)=>for ack in acks { tracing::info!("DGNA LAB ACK issi={} kind={} gssi={} result={} attached={:?} complete={:?}",
+-                issi,ack.kind,ack.gssi,ack.result,ack.attached,ack.complete); },
+-            Err(error)=>tracing::warn!("DGNA LAB U-FACILITY issi={} ignored: {}",issi,error),
++            Ok(acks)=>{
++                for ack in &acks { tracing::info!("DGNA LAB ACK issi={} kind={} gssi={} result={} attached={:?} complete={:?}",
++                    issi,ack.kind,ack.gssi,ack.result,ack.attached,ack.complete); }
++                acks.into_iter().map(|ack|(issi,ack)).collect()
++            },
++            Err(error)=>{tracing::warn!("DGNA LAB U-FACILITY issi={} ignored: {}",issi,error);Vec::new()},
+         }
+     }
+ }
+--- a/crates/tetra-entities/src/net_control/commands.rs
++++ b/crates/tetra-entities/src/net_control/commands.rs
+@@ -37,6 +37,7 @@
+     SetTalkerName { handle: u32, ssi: u32, name: String },
+     /// Isolated lab only: one dedicated temporary DGNA group.
+     DgnaLab { handle: u32, dest_issi: u32, gssi: u32, name: String, remove: bool, attachment_mode: u8 },
++    DgnaLabFacch { handle: u32, dest_issi: u32, gssi: u32, name: String, attachment_mode: u8 },
+ }
+ 
+ /// Response sent back to the remote command server after processing a [`Command`].
+--- a/crates/tetra-entities/src/net_control/worker.rs
++++ b/crates/tetra-entities/src/net_control/worker.rs
+@@ -118,6 +118,7 @@
+             ControlCommand::TestCmdB { .. } => TetraEntity::Cmce,
+             ControlCommand::SetTalkerName { .. } => TetraEntity::Cmce,
+             ControlCommand::DgnaLab { .. } => TetraEntity::Cmce,
++            ControlCommand::DgnaLabFacch { .. } => TetraEntity::Cmce,
+         }
+     }
+ 
+--- a/crates/tetra-entities/tests/test_dgna_affiliation.rs
++++ b/crates/tetra-entities/tests/test_dgna_affiliation.rs
+@@ -0,0 +1,185 @@
++#![allow(unused_imports)]
++mod common;
++
++use tetra_config::bluestation::StackMode;
++use tetra_core::tetra_entities::TetraEntity;
++use tetra_core::{BitBuffer, Sap, SsiType, TdmaTime, TetraAddress, TxState, debug};
++use tetra_pdus::cmce::enums::party_type_identifier::PartyTypeIdentifier;
++use tetra_pdus::cmce::fields::basic_service_information::BasicServiceInformation;
++use tetra_pdus::cmce::pdus::u_setup::USetup;
++use tetra_saps::control::brew::{BrewSubscriberAction, MmSubscriberUpdate};
++use tetra_saps::control::enums::circuit_mode_type::CircuitModeType;
++use tetra_saps::control::enums::communication_type::CommunicationType;
++use tetra_saps::lcmc::LcmcMleUnitdataInd;
++use tetra_saps::sapmsg::{SapMsg, SapMsgInner};
++
++use crate::common::ComponentTest;
++
++const TEST_GSSI: u32 = 909001;
++const TEST_ISSI: u32 = 2501206;
++
++/// Helper: register a subscriber on a GSSI so CMCE accepts calls for that group.
++fn register_subscriber(test: &mut ComponentTest, issi: u32, gssi: u32) {
++    let register = SapMsg {
++        sap: Sap::Control,
++        src: TetraEntity::Mm,
++        dest: TetraEntity::Cmce,
++        msg: SapMsgInner::MmSubscriberUpdate(MmSubscriberUpdate {
++            issi,
++            groups: vec![],
++            action: BrewSubscriberAction::Register,
++        }),
++    };
++    test.submit_message(register);
++    test.run_stack(Some(1));
++
++    let affiliate = SapMsg {
++        sap: Sap::Control,
++        src: TetraEntity::Mm,
++        dest: TetraEntity::Cmce,
++        msg: SapMsgInner::MmSubscriberUpdate(MmSubscriberUpdate {
++            issi,
++            groups: vec![gssi],
++            action: BrewSubscriberAction::Affiliate,
++        }),
++    };
++    test.submit_message(affiliate);
++    test.run_stack(Some(1));
++    test.dump_sinks();
++}
++
++/// Helper: build a U-SETUP SAP message for a group call.
++fn build_u_setup_msg(calling_issi: u32, dest_gssi: u32) -> SapMsg {
++    let u_setup = USetup {
++        area_selection: 0,
++        hook_method_selection: false,
++        simplex_duplex_selection: false,
++        basic_service_information: BasicServiceInformation {
++            circuit_mode_type: CircuitModeType::TchS,
++            encryption_flag: false,
++            communication_type: CommunicationType::P2Mp,
++            slots_per_frame: None,
++            speech_service: Some(0),
++        },
++        request_to_transmit_send_data: false,
++        call_priority: 0,
++        clir_control: 0,
++        called_party_type_identifier: PartyTypeIdentifier::Ssi,
++        called_party_ssi: Some(dest_gssi as u64),
++        called_party_short_number_address: None,
++        called_party_extension: None,
++        external_subscriber_number: None,
++        facility: None,
++        dm_ms_address: None,
++        proprietary: None,
++    };
++
++    let mut sdu = BitBuffer::new_autoexpand(80);
++    u_setup.to_bitbuf(&mut sdu).expect("Failed to serialize USetup");
++    sdu.seek(0);
++
++    SapMsg {
++        sap: Sap::LcmcSap,
++        src: TetraEntity::Mle,
++        dest: TetraEntity::Cmce,
++        msg: SapMsgInner::LcmcMleUnitdataInd(LcmcMleUnitdataInd {
++            sdu,
++            handle: 1,
++            endpoint_id: 1,
++            link_id: 1,
++            received_tetra_address: TetraAddress::new(calling_issi, SsiType::Issi),
++            chan_change_resp_req: false,
++            chan_change_handle: None,
++        }),
++    }
++}
++
++
++use tetra_entities::cmce::cmce_bs::CmceBs;
++use tetra_entities::cmce::subentities::cc_bs::{CcBsSubentity,build_lab_tpi_dinfo};
++use tetra_entities::net_control::{make_control_link,ControlCommand,ControlResponse};
++use tetra_entities::llc::components::fcs::compute_fcs;
++use tetra_pdus::cmce::pdus::{d_setup::DSetup,d_info::DInfo};
++use tetra_pdus::cmce::fields::ss_tpi::build_tpi_inform_facility;
++use tetra_saps::tma::TmaUnitdataInd;
++
++fn llc_input(raw: BitBuffer)->SapMsg {
++ SapMsg {sap:Sap::TmaSap,src:TetraEntity::Umac,dest:TetraEntity::Llc,
++  msg:SapMsgInner::TmaUnitdataInd(TmaUnitdataInd {pdu:Some(raw),
++   main_address:TetraAddress::new(2503492,SsiType::Issi),scrambling_code:0,endpoint_id:0,
++   new_endpoint_id:None,css_endpoint_id:None,air_interface_encryption:0,
++   chan_change_response_req:false,chan_change_handle:None,chan_info:None})}
++}
++fn run_llc(raw:BitBuffer)->Vec<SapMsg> {
++ let mut t=ComponentTest::new(StackMode::Bs,None);
++ t.populate_entities(vec![TetraEntity::Llc],vec![TetraEntity::Mle,TetraEntity::Umac]);
++ t.submit_message(llc_input(raw));t.run_stack(Some(8));t.dump_sinks()
++}
++fn ack_with_fcs(bad:bool)->BitBuffer {
++ let payload="01010000000001000001011010101100100000001000011011101111011001001001100";
++ let mut b=BitBuffer::from_bitstr(&format!("01111{}",payload));
++ b.seek(b.get_len());
++ let mut crc=compute_fcs(&b,5,b.get_len());
++ if bad {crc^=1;}
++ // from_bitstr is fixed capacity, make an expandable copy before appending.
++ let mut full=BitBuffer::new_autoexpand(20);b.seek(0);
++ let n=b.get_len();full.copy_bits(&mut b,n);full.write_bits(crc as u64,32);full.seek(0);full
++}
++use tetra_entities::cmce::subentities::ss_bs::LabAck;
++use tetra_entities::MessageQueue;
++
++fn ack(kind:u8)->LabAck {
++    LabAck {kind,gssi:909001,result:1,attached:if kind==8 {Some(true)} else {None},
++            complete:if kind==10 {Some(true)} else {None}}
++}
++
++#[test]
++fn successful_dgna_ack_enables_voice_and_facch_duplicate_ack_does_not_leak_listener() {
++    let test=ComponentTest::new(StackMode::Bs,None);
++    test.config.state_write().subscribers.register(2503492);
++    test.config.state_write().subscribers.register(2501206);
++    test.config.state_write().subscribers.affiliate(2503492,2501206);
++    let mut cc=CcBsSubentity::new(test.config.clone());
++    let mut q=MessageQueue::new();
++    cc.handle_subscriber_update(&mut q,MmSubscriberUpdate {issi:2503492,groups:vec![2501206],action:BrewSubscriberAction::Affiliate});
++    cc.route_xx_deliver(&mut q,build_u_setup_msg(2501206,909001));
++    assert!(q.pop_front().is_none(),"Unattached DGNA group must initially reject the call");
++    assert!(cc.handle_dgna_lab_ack(&mut q,2503492,&ack(8)));
++    assert!(cc.handle_dgna_lab_ack(&mut q,2503492,&ack(8)));
++    assert!(test.config.state_read().subscribers.has_group_members(909001));
++    cc.route_xx_deliver(&mut q,build_u_setup_msg(2501206,909001));
++    assert!(q.pop_front().is_some(),"ACK must make real U-SETUP start a call");
++    q=MessageQueue::new();
++    assert_eq!(cc.send_dgna_facch_lab(&mut q,2503492,909001,"LAB F1",1).unwrap(),139);
++    let SapMsgInner::LcmcMleUnitdataReq(p)=q.pop_front().unwrap().msg else {panic!()};
++    assert!(p.stealing_permission);
++    assert!(matches!(p.layer2service,tetra_core::Layer2Service::Unacknowledged));
++    assert_eq!(p.main_address.ssi,2503492);assert_eq!(p.main_address.ssi_type,SsiType::Issi);
++    assert_eq!(p.chan_alloc.unwrap().timeslots.iter().filter(|&&b|b).count(),1);
++    assert!(q.pop_front().is_none());
++    assert!(cc.handle_dgna_lab_ack(&mut q,2503492,&ack(10)));
++    assert!(!test.config.state_read().subscribers.has_group_members(909001));
++    assert!(test.config.state_read().subscribers.has_group_members(2501206));
++    q=MessageQueue::new();
++    cc.route_xx_deliver(&mut q,build_u_setup_msg(2501206,909001));
++    assert!(q.pop_front().is_none(),"Duplicate ASSIGN ACK must not leave a leaked listener after DEASSIGN");
++}
++
++#[test]
++fn rejected_unattached_incomplete_or_foreign_ack_never_adds_lab_listener() {
++    let test=ComponentTest::new(StackMode::Bs,None);
++    test.config.state_write().subscribers.register(2503492);
++    let mut cc=CcBsSubentity::new(test.config.clone());let mut q=MessageQueue::new();
++    let mut rejected=ack(8);rejected.result=0;
++    assert!(!cc.handle_dgna_lab_ack(&mut q,2503492,&rejected));
++    let mut unattached=ack(8);unattached.attached=Some(false);
++    assert!(!cc.handle_dgna_lab_ack(&mut q,2503492,&unattached));
++    let mut wrong=ack(8);wrong.gssi=2501206;
++    assert!(!cc.handle_dgna_lab_ack(&mut q,2503492,&wrong));
++    let mut incomplete=ack(10);incomplete.complete=Some(false);
++    assert!(!cc.handle_dgna_lab_ack(&mut q,2503492,&incomplete));
++    assert!(!cc.handle_dgna_lab_ack(&mut q,1234,&ack(8)));
++    assert!(!cc.handle_dgna_lab_ack(&mut q,2501206,&ack(8)));
++    assert!(!test.config.state_read().subscribers.has_group_members(909001));
++    assert!(q.pop_front().is_none());
++}
+--- a/tetra_dash_dgna.py
++++ b/tetra_dash_dgna.py
+@@ -223,6 +223,7 @@
+ def snapshot():
+     return {
+         "type": "snapshot",
++        "dgna_facch_lab": True,
+         "telemetry_link": STATE.telemetry_link,
+         "control_link": STATE.control_link,
+         "backhaul": STATE.backhaul,
+@@ -666,6 +667,12 @@
+                        "gssi": 909001, "name": str(req.get("name", "")),
+                        "remove": bool(req.get("remove", False)),
+                        "attachment_mode": int(req.get("mode", 4))}}
++    if req.get("facch"):
++        if req.get("remove"):
++            return {"ok": False, "error": "FACCH removal not permitted; remove while idle"}
++        fields = cmd["DgnaLab"]
++        fields.pop("remove")
++        cmd = {"DgnaLabFacch": fields}
+     fut = asyncio.get_running_loop().create_future()
+     STATE.pending[handle] = fut
+     try:

@@ -1,0 +1,13 @@
+[32mINFO [0m               [entities/llc] llc_bs_ms.rs:507:          LLC BL-ACK optional TL-SDU SSI=2503492 bits=71
+[32mINFO [0m               [entities/cmce] ss_bs.rs:113:             DGNA LAB ACK issi=2503492 kind=8 gssi=909001 result=1 attached=Some(true) complete=None
+[32mINFO [0m               [entities/cmce] cc_bs.rs:172:             TPI DINFO LAB mode=1
+[32mINFO [0m               [entities/cmce] cc_bs.rs:775:             TPI DINFO LAB mode=1 call_id=5 source=2501206 group=909001 ts=2 bits=^001010000000000010100100000000001001100001000100000011100010000000100101000010010010100111001000110010011110100000100
+[32mINFO [0m               [entities/cmce] cc_bs.rs:775:             TPI DINFO LAB mode=1 call_id=5 source=2503492 group=909001 ts=2 bits=^001010000000000010100100000000001001100001000100000011100010000000100101000010010010100111001000110010011110100001000
+[32mINFO [0m               [entities/cmce] cc_bs.rs:775:             TPI DINFO LAB mode=1 call_id=6 source=2501206 group=909001 ts=2 bits=^001010000000000011000100000000001001100001000100000011100010000000100101000010010010100111001000110010011110100000100
+[32mINFO [0m               [entities/cmce] cc_bs.rs:775:             TPI DINFO LAB mode=1 call_id=6 source=2503492 group=909001 ts=2 bits=^001010000000000011000100000000001001100001000100000011100010000000100101000010010010100111001000110010011110100001000
+[32mINFO [0m               [entities/cmce] cc_bs.rs:172:             TPI DINFO LAB mode=2
+[32mINFO [0m               [entities/cmce] cc_bs.rs:775:             TPI DINFO LAB mode=2 call_id=7 source=2503492 group=909001 ts=2 bits=^00101000000000001110010000000000100110000110000100001110001000000010010100001001001010011100100011001001111010000101101001001100011001101000100000
+[32mINFO [0m               [entities/llc] llc_bs_ms.rs:507:          LLC BL-ACK optional TL-SDU SSI=2503492 bits=71
+[32mINFO [0m               [entities/cmce] ss_bs.rs:113:             DGNA LAB ACK issi=2503492 kind=10 gssi=909001 result=1 attached=None complete=Some(true)
+[32mINFO [0m               [entities/llc] llc_bs_ms.rs:507:          LLC BL-ACK optional TL-SDU SSI=2503492 bits=71
+[32mINFO [0m               [entities/cmce] ss_bs.rs:113:             DGNA LAB ACK issi=2503492 kind=10 gssi=909001 result=1 attached=None complete=Some(true)

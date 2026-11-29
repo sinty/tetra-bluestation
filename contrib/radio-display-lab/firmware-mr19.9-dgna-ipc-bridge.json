@@ -1,0 +1,354 @@
+{
+  "arm_registration_candidates": [
+    {
+      "record": "0x609a04",
+      "message_code": "0x5010000",
+      "handler": "0x15580c",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609a58",
+      "message_code": "0x60a0300",
+      "handler": "0x15859c",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609a64",
+      "message_code": "0x60c0800",
+      "handler": "0x15810c",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609a7c",
+      "message_code": "0x2000005",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609a88",
+      "message_code": "0x2000004",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609a94",
+      "message_code": "0x29e0002",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609aa0",
+      "message_code": "0x29f0002",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609aac",
+      "message_code": "0x2060101",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609ab8",
+      "message_code": "0x2720002",
+      "handler": "0x1581b4",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609ac4",
+      "message_code": "0x2330107",
+      "handler": "0x157ff4",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609ad0",
+      "message_code": "0x23e0103",
+      "handler": "0x158914",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609adc",
+      "message_code": "0x2460103",
+      "handler": "0x158914",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609ae8",
+      "message_code": "0x2540101",
+      "handler": "0x158914",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609af4",
+      "message_code": "0x2550101",
+      "handler": "0x1580b0",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b00",
+      "message_code": "0x2010101",
+      "handler": "0x158914",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b0c",
+      "message_code": "0x29d0101",
+      "handler": "0x158914",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b18",
+      "message_code": "0x6010000",
+      "handler": "0x158198",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b24",
+      "message_code": "0x6030600",
+      "handler": "0x157ff4",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b30",
+      "message_code": "0x6080900",
+      "handler": "0x157fd0",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b3c",
+      "message_code": "0x5010000",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b48",
+      "message_code": "0x27c000c",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b54",
+      "message_code": "0x27d000c",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b60",
+      "message_code": "0x2000003",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b6c",
+      "message_code": "0x2240001",
+      "handler": "0x158c30",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b78",
+      "message_code": "0x60c0800",
+      "handler": "0x157fc0",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b84",
+      "message_code": "0x6140800",
+      "handler": "0x158058",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b90",
+      "message_code": "0x6130800",
+      "handler": "0x158218",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609b9c",
+      "message_code": "0x6090101",
+      "handler": "0x158128",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609bb8",
+      "message_code": "0xa3b0100",
+      "handler": "0x15bb78",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609bc4",
+      "message_code": "0xa3b0200",
+      "handler": "0x1595e4",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609bd0",
+      "message_code": "0x6360000",
+      "handler": "0x1595e4",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609bdc",
+      "message_code": "0x6090101",
+      "handler": "0x159fd8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609be8",
+      "message_code": "0x6090103",
+      "handler": "0x159d78",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609bf4",
+      "message_code": "0x2330107",
+      "handler": "0x159fd8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c00",
+      "message_code": "0x2240101",
+      "handler": "0x1592e8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c0c",
+      "message_code": "0x2720002",
+      "handler": "0x1592e8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c18",
+      "message_code": "0x2000003",
+      "handler": "0x159ef4",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c24",
+      "message_code": "0x6010000",
+      "handler": "0x15a00c",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c30",
+      "message_code": "0x2000000",
+      "handler": "0x159370",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c3c",
+      "message_code": "0x6132b00",
+      "handler": "0x15a00c",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c48",
+      "message_code": "0x6142b00",
+      "handler": "0x19c0d8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c54",
+      "message_code": "0x60c2b00",
+      "handler": "0x159334",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c60",
+      "message_code": "0x5010000",
+      "handler": "0x159d34",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c6c",
+      "message_code": "0x6211602",
+      "handler": "0x19c0d8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609c88",
+      "message_code": "0xa3b0100",
+      "handler": "0x15bb78",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609c94",
+      "message_code": "0xa3b0200",
+      "handler": "0x1595e4",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609ca0",
+      "message_code": "0x6360000",
+      "handler": "0x1595e4",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609cac",
+      "message_code": "0x6090102",
+      "handler": "0x1592f8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609cb8",
+      "message_code": "0x23a0103",
+      "handler": "0x1592f8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609cc4",
+      "message_code": "0x2330107",
+      "handler": "0x1592f8",
+      "state_flag": 0
+    },
+    {
+      "record": "0x609cd0",
+      "message_code": "0x25e0103",
+      "handler": "0x15a2f0",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609cdc",
+      "message_code": "0x6010000",
+      "handler": "0x159e70",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609ce8",
+      "message_code": "0x6210000",
+      "handler": "0x159a14",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609cf4",
+      "message_code": "0x2000000",
+      "handler": "0x159370",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609d00",
+      "message_code": "0x6132b00",
+      "handler": "0x19c0d8",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609d0c",
+      "message_code": "0x6142b00",
+      "handler": "0x19c0d8",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609d18",
+      "message_code": "0x60c2b00",
+      "handler": "0x159334",
+      "state_flag": 1
+    },
+    {
+      "record": "0x609d24",
+      "message_code": "0x5010000",
+      "handler": "0x159d34",
+      "state_flag": 1
+    }
+  ],
+  "dsp_upper_half_candidates": [],
+  "limits": "Registration records and constant matches are structural candidates; wire SS service mapping and packet decoder not yet established."
+}

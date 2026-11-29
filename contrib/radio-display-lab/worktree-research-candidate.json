@@ -1,0 +1,19 @@
+{
+  "base_commit": "1a329cd1adf3c99d386c906b9fdb723f720d98b4",
+  "status": "Archived research candidate, not applied by the dashboard/documentation commit; not installed on the running BS.",
+  "patch": "worktree-research-candidate.patch",
+  "patch_sha256": "1ae9acc7a551dea98a9f21481f846d4bfecf7ae4a0fef391fa847bb090ccb976",
+  "files": {
+    "crates/tetra-core/src/typed_pdu_fields.rs": "49b749682f64989ed6ce9f500b94b1c65a51679d85a09f96c9555b2da8ff9629",
+    "crates/tetra-entities/src/cmce/cmce_bs.rs": "f4fba4b4aaaeca746c168e23b67a83aa772b27267d3473e122be0a24202c2bfa",
+    "crates/tetra-entities/src/cmce/subentities/cc_bs.rs": "c2d98e04736b12187087d424dd9efd55e26bc1f67b380bed2c97b3a3b8925283",
+    "crates/tetra-entities/src/net_control/commands.rs": "b0165d1f8a78df0dc22ce12fd00f0a5bebea0b9dd16bb8cbd124062ef0d75fe1",
+    "crates/tetra-entities/src/net_control/worker.rs": "40d83f97e609966c1497673b41911046ca8f6e01d0496077c31d08917a957251",
+    "crates/tetra-entities/tests/test_circuit_activity.rs": "fdcc248c57cdf8c59c695228f136740969f6fe5c38bf233ffd4d9342b4632288",
+    "crates/tetra-entities/tests/test_umac_bs.rs": "e4f2e8bfd35423337da9d725a7bfd49c2c658aef179a8747b2103314ca5b4db4",
+    "crates/tetra-pdus/src/cmce/fields/mod.rs": "74b91a87d746ff70cdfa06c2d6f75e2672337b3ccc96d316f6b5122c05f6e1bf",
+    "crates/tetra-pdus/src/cmce/fields/ss_tpi.rs": "68bf028f9de79e8d5d3aa91127b49576012b0a39c76f3de1934e460e6cd8003b",
+    "crates/tetra-pdus/src/umac/pdus/mac_u_blck.rs": "a5b49caedcbd8e5cd1ed9c9d418ead51231ffaaa7abd6e25e36415b357fbdcf9"
+  },
+  "known_limits": "The recorded MR19.9 SS schema rejects the tested SS-TPI INFORM route; installed MR15.2 was not directly analysed. No new RF trial is authorized by this archive."
+}

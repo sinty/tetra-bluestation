@@ -1,0 +1,107 @@
+{
+  "candidates": {
+    "0x6180000": [
+      {
+        "record": "0x609070",
+        "handler": "0x14f9c8",
+        "flag": 0
+      },
+      {
+        "record": "0x60b070",
+        "handler": "0x165478",
+        "flag": 0
+      },
+      {
+        "record": "0x60b10c",
+        "handler": "0x165478",
+        "flag": 1
+      },
+      {
+        "record": "0x60b794",
+        "handler": "0x16cd14",
+        "flag": 1
+      },
+      {
+        "record": "0x60c7a8",
+        "handler": "0x16cd14",
+        "flag": 0
+      },
+      {
+        "record": "0x60f758",
+        "handler": "0x1859e0",
+        "flag": 0
+      },
+      {
+        "record": "0x60f940",
+        "handler": "0x1859e0",
+        "flag": 1
+      },
+      {
+        "record": "0x60fa1c",
+        "handler": "0x1859e0",
+        "flag": 0
+      },
+      {
+        "record": "0x60fab8",
+        "handler": "0x185800",
+        "flag": 1
+      },
+      {
+        "record": "0x6110e4",
+        "handler": "0x19c0d8",
+        "flag": 0
+      },
+      {
+        "record": "0x6115d8",
+        "handler": "0x19910c",
+        "flag": 1
+      },
+      {
+        "record": "0x61189c",
+        "handler": "0x19c0d8",
+        "flag": 1
+      },
+      {
+        "record": "0x612dd4",
+        "handler": "0x19c0d8",
+        "flag": 1
+      },
+      {
+        "record": "0x614084",
+        "handler": "0x1a5038",
+        "flag": 1
+      },
+      {
+        "record": "0x614220",
+        "handler": "0x1a5038",
+        "flag": 0
+      },
+      {
+        "record": "0x614f1c",
+        "handler": "0x1ad63c",
+        "flag": 0
+      },
+      {
+        "record": "0x616c90",
+        "handler": "0x1c4488",
+        "flag": 0
+      },
+      {
+        "record": "0x617bd0",
+        "handler": "0x1db948",
+        "flag": 1
+      }
+    ],
+    "0x6190000": [],
+    "0x61a0000": [
+      {
+        "record": "0x616cc0",
+        "handler": "0x1bfe9c",
+        "flag": 0
+      }
+    ],
+    "0x600000a": []
+  },
+  "scope": "Candidate normalized event table entries, exact source connection not yet established",
+  "status": "Unconnected heuristic candidates; not evidence of the notification UI path. See DISPLAY-MANAGEMENT-AUDIT.md."
+}

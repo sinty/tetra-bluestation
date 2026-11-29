@@ -1,0 +1,6 @@
+{
+  "integer_getter": "0xc3454f40",
+  "direct_reference_count": 0,
+  "sixbit_candidates": [],
+  "scope": "Width-6 constant near getter call; confirm register lifetime and protocol before interpretation"
+}

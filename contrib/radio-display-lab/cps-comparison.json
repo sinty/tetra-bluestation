@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-28",
+  "source": "Read-only CPS UI navigation; values from documents, not fresh codeplug reads",
+  "cps_host_communications": {
+    "Enable auto reset radio to programming mode": false,
+    "previous_value": true,
+    "applied_in_cps_options": true,
+    "verified_after_reopening_options": true,
+    "radio_codeplug_write_required": false,
+    "operator_normal_restart_result": "ordinary screen confirmed; COM58 Port 1 and COM57 Port 2, VID:PID 0CAD:9013"
+  },
+  "r2bmp": {
+    "document": "hamtetra- R2BMP-2501206.cpe*",
+    "preexisting_unsaved_changes": true,
+    "values": {
+      "PTT ID": "Group & Private",
+      "Home Mode Display": true,
+      "SDS Remote Control": {
+        "value": false,
+        "editable": false
+      },
+      "Status Remote Control": {
+        "value": false,
+        "editable": false
+      },
+      "Address Book Restrictions": false,
+      "Controlled MT": true,
+      "Controlling MT": true,
+      "Always E2EE": true,
+      "Enable Display Management": false,
+      "SDS Remote Control PID": 224,
+      "Supported AT Commands": "Limited"
+    }
+  },
+  "ry3ack": {
+    "document": "D:/1/hamtetra/codeplug/hamtetra-RY3ACK-2503492-rev2.cpe",
+    "preexisting_unsaved_changes": false,
+    "values": {
+      "PTT ID": "Group & Private",
+      "Home Mode Display": true,
+      "SDS Remote Control": {
+        "value": false,
+        "editable": false
+      },
+      "Status Remote Control": {
+        "value": false,
+        "editable": false
+      },
+      "Address Book Restrictions": false,
+      "Controlled MT": true,
+      "Controlling MT": true,
+      "Always E2EE": true,
+      "Enable Display Management": false,
+      "SDS Remote Control PID": 224,
+      "Supported AT Commands": "Limited",
+      "PEI Baud Rate": 9600,
+      "PEI Data Bits": 8,
+      "PEI Parity": "PARITY_NONE",
+      "PEI Stop Bits": 1,
+      "PEI Flow Control": "RTS/CTS",
+      "Extended ETSI Addressing": true
+    }
+  },
+  "live_r2bmp_read": {
+    "operation": "Read Radio",
+    "start_moscow": "2026-11-28T12:46:10+03:00",
+    "end_moscow": "2026-11-28T12:47:31+03:00",
+    "status": "Aborted",
+    "progress_percent": 0,
+    "error": "RD1017 Communication error",
+    "identified_model": "MTP3250 350-470MHz PTB952HE",
+    "identified_issi": 2501206,
+    "device_version_label": "Clear No-E2E (8952/0652)",
+    "bootloader_port": "COM69",
+    "bootloader_vid_pid": "0CAD:9010",
+    "codeplug_read": false,
+    "at_sent_to_bootloader": false,
+    "radio_write_performed": false
+  },
+  "cps_current_state": "closed to release COM57 for PEI",
+  "preserved_preexisting_document": {
+    "path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\cps-r2bmp-unsaved-before-pei-20261128.cpe",
+    "source": "Save As of already open unsaved R2BMP document; NOT fresh radio read",
+    "bytes": 1787094,
+    "sha256": "e18d60c325f489ff79f28b009893a5caee7f881bb60a94fdd3f1161d5c8cf092",
+    "original_file_overwritten": false,
+    "written_to_radio": false
+  }
+}

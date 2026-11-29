@@ -1,0 +1,73 @@
+{
+  "references": [
+    {
+      "target": "0x15bb78",
+      "pointer_address": "0x609bbc",
+      "context_address": "0x609bac",
+      "context_words": [
+        "0x158090",
+        "0x0",
+        "0x3b0005",
+        "0xa3b0100",
+        "0x15bb78",
+        "0x0",
+        "0xa3b0200",
+        "0x1595e4",
+        "0x0",
+        "0x6360000"
+      ]
+    },
+    {
+      "target": "0x15bb78",
+      "pointer_address": "0x609c8c",
+      "context_address": "0x609c7c",
+      "context_words": [
+        "0x159314",
+        "0x0",
+        "0x32003b",
+        "0xa3b0100",
+        "0x15bb78",
+        "0x1",
+        "0xa3b0200",
+        "0x1595e4",
+        "0x1",
+        "0x6360000"
+      ]
+    },
+    {
+      "target": "0x159314",
+      "pointer_address": "0x609c7c",
+      "context_address": "0x609c6c",
+      "context_words": [
+        "0x6211602",
+        "0x19c0d8",
+        "0x0",
+        "0x0",
+        "0x159314",
+        "0x0",
+        "0x32003b",
+        "0xa3b0100",
+        "0x15bb78",
+        "0x1"
+      ]
+    },
+    {
+      "target": "0x159314",
+      "pointer_address": "0x609d34",
+      "context_address": "0x609d24",
+      "context_words": [
+        "0x5010000",
+        "0x159d34",
+        "0x1",
+        "0x0",
+        "0x159314",
+        "0x1",
+        "0x250a5325",
+        "0x53250053",
+        "0x2553250a",
+        "0x30710053"
+      ]
+    }
+  ],
+  "scope": "Raw ARM function-pointer references around DGNA call path; table field semantics not yet established."
+}

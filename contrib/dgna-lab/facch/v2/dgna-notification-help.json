@@ -1,0 +1,18 @@
+{
+  "source": "Installed Motorola TETRA CPS Plus help, read-only filesystem inspection",
+  "current_radio_values": "not inspected or changed in this step",
+  "DGNA_Notification": {
+    "path": "TalkGroups -> TMO -> Dynamic Group Number Assignment -> DGNA Notification",
+    "help": "e19e2ab5.html",
+    "meaning": "Allows users to see messages related to DGNA operations such as group added/deleted"
+  },
+  "TG_Update_Notification": {
+    "help": "934e1452.html",
+    "meaning": "Allows additional notifications about updated/assigned/deleted groups"
+  },
+  "Auto_Select_Single_Assigned_Group": {
+    "help": "fdc32bfb.html",
+    "meaning": "May auto-attach/select a single assigned group when the assignment does not require immediate attachment; otherwise behavior depends on attachment mode"
+  },
+  "scope": "Potential next UI controls; not proof that disabling a flag removes the specific transition dialog or enables a live talker label"
+}

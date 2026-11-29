@@ -1,0 +1,4 @@
+{
+  "heuristic": "DSP prefix-schema structural pattern applied to ARM read-only data; no execution",
+  "candidates": []
+}

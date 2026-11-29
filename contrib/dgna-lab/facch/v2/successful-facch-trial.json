@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-28",
+  "source": 2501206,
+  "dest": 2503492,
+  "gssi": 909001,
+  "name": "LAB F1",
+  "call_id": 5,
+  "timeslot": 2,
+  "voice_start_msk": "22:39:23.611631",
+  "facch_queued_msk": "22:39:26.145463",
+  "paired_stch_msk": "22:39:26.161044",
+  "tx_ceased_msk": "22:39:27.705118",
+  "assign_ack_msk": "22:39:27.931227",
+  "ack": {
+    "result": 1,
+    "attached": true
+  },
+  "control_result": {
+    "ok": true,
+    "detail": "FACCH queued 139 bits; DGNA application ACK still required"
+  },
+  "operator": {
+    "audio": "was audible",
+    "popup": "group transition popup after PTT",
+    "action": "selected transition",
+    "idle_label_after_action": "F1"
+  },
+  "limitations": [
+    "About1.54 seconds from FACCH scheduling to voice cease; long-call UI behavior not tested",
+    "No independent IQ capture; evidence from BS logs and radio application ACK",
+    "Audio continuity not explicitly confirmed"
+  ],
+  "cleanup_status": "Completed at user request: temporary909001 removed from both radios; original2501206 restored; stock BS/dashboard and BrandMeister active.",
+  "long_call_followup": "Not performed; user ended research."
+}

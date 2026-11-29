@@ -1,0 +1,80 @@
+{
+  "format": "TripleDES-CBC PKCS7 via stock reader parameters; 64-byte header with compressed length, then gzip",
+  "files": [
+    {
+      "name": "metadata-group_config",
+      "compressed_length_valid": true,
+      "gzip_crc_valid": true,
+      "xml_bytes": 1335,
+      "xml_sha256": "0a99647008dfdf3966c94d5f4f5e86751006cfb8c647d2b52be82d5c4afea8a1",
+      "root": "FeaturesList",
+      "elements": 20,
+      "file": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\metadata-group_config.xml",
+      "model_hits": [],
+      "feature_hits": []
+    },
+    {
+      "name": "metadata-group_list",
+      "compressed_length_valid": true,
+      "gzip_crc_valid": true,
+      "xml_bytes": 6990,
+      "xml_sha256": "d8a332cc04a8fb3896936acb4e237f3eb57f63bb357ea98693eb6bcd2f67c1fa",
+      "root": "Root",
+      "elements": 102,
+      "file": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\metadata-group_list.xml",
+      "model_hits": [],
+      "feature_hits": [
+        "<Display>_NewCPFrm_Grp_Display_Stryker_Mobile</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Stryker_CH</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Stryker_Portable</Display>",
+        "<Display>_NewCPFrm_Grp_Display_MXM500</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Wolverine</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Pager</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Monte</Display>",
+        "<Display>_NewCPFrm_Grp_Display_NextEx</Display>",
+        "<Display>_NewCPFrm_Grp_Display_ARAGORN</Display>",
+        "<Display>_NewCPFrm_Grp_Display_BOROMIR</Display>",
+        "<Display>_NewCPFrm_Grp_Display_MTP850EX</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Commercial_MTP830</Display>",
+        "<Display>_NewCPFrm_Grp_Display_MTH800</Display>",
+        "<Display>_NewCPFrm_Grp_Display_MTP850</Display>",
+        "<Display>_NewCPFrm_Grp_Display_NGCH</Display>",
+        "<Display>_NewCPFrm_Grp_Display_ECH</Display>",
+        "<Display>_NewCPFrm_Grp_Display_MTM5400</Display>",
+        "<Display>_NewCPFrm_Grp_Display_MTM800E</Display>",
+        "<Display>_NewCPFrm_Grp_Display_TCR1000</Display>",
+        "<Display>_NewCPFrm_Grp_Display_Modem</Display>",
+        "<Display>_NewCPFrm_Grp_Display_ARAGORN</Display>",
+        "<Display>_NewCPFrm_Grp_Display_BOROMIR</Display>"
+      ]
+    },
+    {
+      "name": "metadata-ModelHwIDMapConfig",
+      "compressed_length_valid": true,
+      "gzip_crc_valid": true,
+      "xml_bytes": 14058,
+      "xml_sha256": "17a4cb20d10125c4565a3f4ef932aa0d71ae08fc83c52720830424d1c802f645",
+      "root": "XMLConfigOfModelHwIDMapRecord",
+      "elements": 135,
+      "file": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\metadata-ModelHwIDMapConfig.xml",
+      "model_hits": [
+        "<ModelHwIDMapRecord CommonModelNumber=\"H63PCH6TZ5BNuni\" HwIDList=\"2112,2113,2114,2115,2116\" />"
+      ],
+      "feature_hits": []
+    },
+    {
+      "name": "metadata-SupportedFeatures",
+      "compressed_length_valid": true,
+      "gzip_crc_valid": true,
+      "xml_bytes": 1152,
+      "xml_sha256": "adb0d65467b8a8f8854c6e038696306825de55dfda157365039da5e2b91b0b11",
+      "root": "SupportedFeatures",
+      "elements": 25,
+      "file": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\mr19.9-static\\metadata-SupportedFeatures.xml",
+      "model_hits": [],
+      "feature_hits": []
+    }
+  ],
+  "keys_exported": false,
+  "cps_methods_executed": false
+}

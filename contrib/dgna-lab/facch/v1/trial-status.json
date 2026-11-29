@@ -1,0 +1,21 @@
+{
+  "candidate": "v1",
+  "operator_baseline": "LAB F0 selected on both",
+  "operator_first_ptt": "Wait message displayed",
+  "wait_start_utc": "2026-11-28T18:59:17.945029+00:00",
+  "wait_seconds": 90,
+  "facch_sent": false,
+  "late_u_setup_rejected": [
+    {
+      "source": 2503492,
+      "local_time": "2026-11-28 22:01:54"
+    },
+    {
+      "source": 2501206,
+      "local_time": "2026-11-28 22:02:25"
+    }
+  ],
+  "reason": "DGNA ACK was logged without updating network group membership; group909001 had no CC listeners",
+  "current_operator_state": "Both returned to LAB F0 after selecting original2501206; told to wait without PTT",
+  "interpretation": "No display-support conclusion from this attempt"
+}

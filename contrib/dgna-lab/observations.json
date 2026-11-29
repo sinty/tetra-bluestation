@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "radios": {
+    "2501206": "R2BMP / Motorola MTP3250",
+    "2503492": "RY3ACK / Motorola MTP3250"
+  },
+  "group": 909001,
+  "original_group": 2501206,
+  "assign_LAB_A_mode_4": {
+    "2501206": "added, selected automatically, LAB A displayed",
+    "2503492": "added, selected automatically, LAB A displayed"
+  },
+  "voice": "operator confirmed audio in both directions in test group",
+  "rename_RY3ACK_LAB_B_mode_1": "RY3ACK changed to LAB B; R2BMP stayed LAB A; popup appeared",
+  "rename_during_call": {
+    "source": 2501206,
+    "dest": 2503492,
+    "call_id": 5,
+    "name": "LAB C",
+    "mode": 1,
+    "delay_after_D_SETUP_seconds": 2,
+    "delivery_path": "MCCH, stealing_permission=false",
+    "operator_result": "No change during voice or afterwards",
+    "application_ACK": "not observed for this operation",
+    "LLC_result": "3 retransmissions; exhausted without acknowledgement"
+  },
+  "cleanup": "DEASSIGN sent separately to both radios; user confirmed both returned to original group and test group removed",
+  "final_base_station": "original binary restored with offline.toml; Brew disabled; external egress blocked",
+  "tests": {
+    "passed": 86,
+    "ignored_existing": 5,
+    "new_DGNA_tests": 4
+  },
+  "source_notes": "dgna-lab.patch applies to the current working tree with existing SS-TPI edits; tested candidate also included the v2 FACCH work",
+  "candidate_sha256": "17370ac6fd386601a4dcb5945133aa5ec794e30e0284014f0cc3c0bfb7ee4482",
+  "original_sha256": "639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+  "RF_limit": "RTL downlink IQ was recorded for first assignment; no complete independent RF packet decoding",
+  "LLC_finding": "Optional BL-ACK TL-SDU was discarded by existing code; valid DGNA replies decoded from BS journal",
+  "address_finding": "ISSI 2501206 equals original GSSI 2501206 and MAC-RESOURCE encodes both as SSI; first operation also produced a reject from observed source 2503492. Address collision is a hypothesis to control, not a proven sole cause."
+}

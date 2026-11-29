@@ -1,0 +1,40 @@
+{
+  "binary_sha256": "1d9fd3cbe3ee8f698d867e8e9c0a25152fcee33e32d0c9e24fc5570a29c069aa",
+  "build_exit": 0,
+  "test_suites": [
+    {
+      "passed": 72,
+      "failed": 0,
+      "ignored": 5
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "passed": 93,
+  "ignored": 5,
+  "source": "source-dgna-facch",
+  "production_unchanged": true
+}

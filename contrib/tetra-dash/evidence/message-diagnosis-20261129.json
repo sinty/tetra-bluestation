@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-29",
+  "scope": "Repair normal dashboard messaging; no radio/CPS/group configuration changes",
+  "cause_confirmed": "MCCH SDS sent while recipient radios were on the group 2501 traffic channel TS2; three LLC retries exhausted. The same addressed HMD succeeded after D-RELEASE.",
+  "initial_text": {"source":2501206,"dest":2501206,"text":"Тестовое сообщение","bs_accepted":true,"llc_ack":true,"operator_received":false},
+  "check_a": {"source":2501206,"dest":2503492,"text":"SDS CHECK A","operator_received":true},
+  "check_b": {
+    "voice_call":35,"group":2501,"timeslot":2,
+    "radio_setup_monotonic":3538.535917,"radio_release_monotonic":3784.017291,
+    "text_sds":{"source":2503492,"dest":2501206,"sent_monotonic":3666.603824,"llc_ack":false,"retries":3,"operator_received":false},
+    "home_sds":{"source":2501206,"dest":2503492,"pid":220,"layout":"sdstl","text":"HOME CHECK B","sent_monotonic":3666.687824,"llc_ack":false,"retries":3,"operator_displayed":false}
+  },
+  "check_c": {"source":2501206,"dest":2503492,"pid":220,"layout":"sdstl","text":"HOME CHECK C","sent_monotonic":4069.9728,"ack_monotonic":4070.102283,"operator_displayed":true},
+  "queued_cyrillic": {"source":2503492,"dest":2501206,"text":"Проверка после паузы","waited_seconds":88.47,"radio_release_monotonic":4419.722322,"sent_monotonic":4420.274301,"ack_monotonic":4420.472756,"operator_received":true,"operator_encoding_correct":true},
+  "remaining_limitations": ["No SDS application delivery report is exposed by the BS control response; acceptance isn't inbox/display confirmation.","Same-source/recipient addressing was not established as a cause of the initial failure.","Automatic HOME_DISPLAY raw/broadcast settings were preserved; the repaired manual HMD uses an explicit destination and SDS-TL."],
+  "deployed_releases":["20261129T075152Z","20261129T080325Z"],
+  "server_tests":31,
+  "browser_checks_passed":true,
+  "station_pid_unchanged":777,
+  "station_binary_sha256":"639df928eb04d3ef26905b618e38b8767917613d3a746e760e5c7587731d661b",
+  "active_diagnostic_waiters":0
+}

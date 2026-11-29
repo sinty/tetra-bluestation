@@ -1,0 +1,359 @@
+{
+  "scope": "Static descriptors and selected opcodes; not firmware execution or an RF test",
+  "image_sha256": "db6290ae598436e2e568eda0a2604ef349ed1675f71dca1889abd7e73dc46a88",
+  "commands": [
+    {
+      "command": "+MCDNCN",
+      "id": "0x59",
+      "entry": "0x5e5c68"
+    },
+    {
+      "command": "+MCDNTN",
+      "id": "0x5a",
+      "entry": "0x5e5c70"
+    },
+    {
+      "command": "+MCDNR",
+      "id": "0x5b",
+      "entry": "0x5e5c78"
+    }
+  ],
+  "test_responses": {
+    "MCDNCN": "(1-42 chars),(1-14 chars)",
+    "MCDNTN": "(1-42 chars),(1-14 chars),(1-300),(0-8)"
+  },
+  "method_pointers": {
+    "MCDNCN": "0x6ee84",
+    "MCDNTN": "0x6f2a8",
+    "MCDNR": "0x6f71c"
+  },
+  "notification_group": [
+    "0x59",
+    "0x5b",
+    "0x5a"
+  ],
+  "limited_set_contains_notification_group": true,
+  "permission_flag_id": "0x25",
+  "default_title": "Remote Notice",
+  "ui_routes": [
+    {
+      "entry": "0x611f08",
+      "event": "0xd190000",
+      "handler": "0x19c99c",
+      "next_state_byte": 2
+    },
+    {
+      "entry": "0x611f14",
+      "event": "0xd180000",
+      "handler": "0x19c914",
+      "next_state_byte": 2
+    },
+    {
+      "entry": "0x611f20",
+      "event": "0xd1a0000",
+      "handler": "0x19c8ec",
+      "next_state_byte": 2
+    },
+    {
+      "entry": "0x6124e4",
+      "event": "0xd190000",
+      "handler": "0x19c99c",
+      "next_state_byte": 0
+    },
+    {
+      "entry": "0x6124f0",
+      "event": "0xd180000",
+      "handler": "0x19c914",
+      "next_state_byte": 0
+    },
+    {
+      "entry": "0x6124fc",
+      "event": "0xd1a0000",
+      "handler": "0x19c8ec",
+      "next_state_byte": 0
+    },
+    {
+      "entry": "0x6129dc",
+      "event": "0xd190000",
+      "handler": "0x19c99c",
+      "next_state_byte": 3
+    },
+    {
+      "entry": "0x6129e8",
+      "event": "0xd180000",
+      "handler": "0x19c914",
+      "next_state_byte": 3
+    },
+    {
+      "entry": "0x6129f4",
+      "event": "0xd1a0000",
+      "handler": "0x19c8ec",
+      "next_state_byte": 3
+    },
+    {
+      "entry": "0x613080",
+      "event": "0xd190000",
+      "handler": "0x19c99c",
+      "next_state_byte": 1
+    },
+    {
+      "entry": "0x61308c",
+      "event": "0xd180000",
+      "handler": "0x19c914",
+      "next_state_byte": 1
+    },
+    {
+      "entry": "0x613098",
+      "event": "0xd1a0000",
+      "handler": "0x19c8ec",
+      "next_state_byte": 1
+    },
+    {
+      "entry": "0x613720",
+      "event": "0xd190000",
+      "handler": "0x19c99c",
+      "next_state_byte": 4
+    },
+    {
+      "entry": "0x61372c",
+      "event": "0xd180000",
+      "handler": "0x19c914",
+      "next_state_byte": 4
+    },
+    {
+      "entry": "0x613738",
+      "event": "0xd1a0000",
+      "handler": "0x19c8ec",
+      "next_state_byte": 4
+    },
+    {
+      "entry": "0x613c5c",
+      "event": "0xd190000",
+      "handler": "0x19c99c",
+      "next_state_byte": 5
+    },
+    {
+      "entry": "0x613c68",
+      "event": "0xd180000",
+      "handler": "0x19c914",
+      "next_state_byte": 5
+    },
+    {
+      "entry": "0x613c74",
+      "event": "0xd1a0000",
+      "handler": "0x19c8ec",
+      "next_state_byte": 5
+    }
+  ],
+  "verified_ui_branches": 30,
+  "verified_selected_ui_words": 13,
+  "ui_resource_selection": [
+    "0x2000011",
+    "0x2000021",
+    "0x2000004",
+    "0x2000012",
+    "0x200001e",
+    "0x2000020",
+    "0x2000028",
+    "0x2000039"
+  ],
+  "selected_priority_ranks": {
+    "0x30": 40,
+    "0x4c": 19,
+    "0x4d": 15
+  },
+  "timed_duration_multiplier": 1000,
+  "removal_target": "Saved timed-modal handle at 0x8328fc; ordinary MCDNCN removal not established",
+  "admission_and_response": {
+    "verified_selected_words": 30,
+    "verified_branches": 15,
+    "encryption_labels": [
+      "ETE_SDS_CLEAR",
+      "ETE_SDS_ENCRYPTED",
+      "ETE_SDS_DEFAULT"
+    ],
+    "authorized_sender_scan_slots": 2000,
+    "silent_early_returns": [
+      "Encrypted-only mismatch",
+      "No authorized sender match",
+      "Command buffer occupied",
+      "K is 0 or 255",
+      "Additional global predicate 0x14c2f0 is true"
+    ],
+    "service_off": "Incoming AT string is not enqueued; immediate final response not established",
+    "command_filter_denial": "+CME ERROR: 4 through SendError/formatter; not a unique diagnosis",
+    "normal_application_reply": "Saved K | byte(0x80 + fragment counter) | AT text",
+    "completion": "AT result text; no independent last-fragment bit established",
+    "special_type4_reply": "0xff | text; separate branch, not the default command-error format",
+    "outgoing_tl_reference": "New counter at 0x6c5168, not an echo of the request TL reference",
+    "line_separators": "Read from AT parameter IDs 0x5e and 0x5d; exact live bytes not established",
+    "limits": [
+      "No RF reply observed",
+      "Official K name unresolved",
+      "UI result-to-status path statically traced; visible pixels/audio untested",
+      "Global predicate purpose unresolved",
+      "PIN requirement not established or excluded by this partial admission trace"
+    ]
+  },
+  "ui_confirmation": {
+    "verified_selected_words": 36,
+    "verified_branches": 17,
+    "routes": [
+      {
+        "internal_subtype": "0x28",
+        "table_entry": "0x65368",
+        "result_id": "0x15"
+      },
+      {
+        "internal_subtype": "0x2c",
+        "table_entry": "0x65378",
+        "result_id": "0x14"
+      },
+      {
+        "internal_subtype": "0x2d",
+        "table_entry": "0x6537c",
+        "result_id": "0x16"
+      }
+    ],
+    "callback": "AT startup installs vtable0x5eaec0 at global0x6d4498; this is not factory0x6d449c",
+    "timed_result_message": "Internal class0xf7/subtype0x28/body[0]=status -> AT task0x28",
+    "timed_outcomes": {
+      "0": "OK: saved modal handle resolves to a registered handler0x30..0x39",
+      "1": "+CME ERROR: 3: UI priority refusal or failed modal-handle validation",
+      "other": "+CME ERROR: 666: unexpected internal status"
+    },
+    "ordinary_outcomes": "0 -> OK for queue acceptance; 1 -> CME3, not proof of final rendering",
+    "remove_outcome": "UI callback always sends status0 -> OK, including when no saved modal handle resolves",
+    "limits": [
+      "Codes3/4 are not globally unique diagnostics",
+      "No foreground visibility/audio trial",
+      "No firmware execution; static source-byte checks only",
+      "Installed MR15.2 not inspected"
+    ]
+  },
+  "sds_framing": {
+    "scope": "SDS type-4 user data, not a complete CMCE/MAC/RF frame",
+    "no_storage_prefix": "PID | 00 | message_reference (three octets)",
+    "application": "opaque tag 1..254 | ASCII AT command | CR or Ctrl-Z",
+    "opaque_tag_official_name": "Unresolved; saved and echoed by response path",
+    "pid_source": "224 in earlier CPS documents; not freshly read from a radio",
+    "verified_selected_words": 15,
+    "verified_branches": 6,
+    "incoming_adapter": {
+      "class": "MsgSdsType4TLInd",
+      "primary_vtable": "0x677b60",
+      "export_method": "vtable+0x50 -> 0x36620c (fillSigStruct)",
+      "copy_path": "TL buffer -> indication+0x64 -> object+0x18 -> primitive+0x6c -> AT+0x74",
+      "application_starts_at_at_message": "0x78; next octet 0x79 starts AT string",
+      "verified_words": 17,
+      "verified_branches": 9,
+      "limit": "Conditional receive route; radio service configuration and authorization not executed"
+    },
+    "header_fields": [
+      {
+        "name": "pid",
+        "bits": 8
+      },
+      {
+        "name": "message_type",
+        "bits": 4
+      },
+      {
+        "name": "delivery_report_request",
+        "bits": 2
+      },
+      {
+        "name": "service_selection_or_short_report",
+        "bits": 1
+      },
+      {
+        "name": "storage",
+        "bits": 1
+      },
+      {
+        "name": "message_reference",
+        "bits": 8
+      }
+    ],
+    "historical_iq_header_controls": [
+      {
+        "text": "RF NEW1",
+        "sds_hex": "dc0003015246204e455731"
+      },
+      {
+        "text": "RF NEW2",
+        "sds_hex": "dc0004015246204e455732"
+      },
+      {
+        "text": "RF NEW3",
+        "sds_hex": "dc0005015246204e455733"
+      }
+    ],
+    "candidate_vectors": [
+      {
+        "purpose": "Parameter-range query; no notification",
+        "command": "AT+MCDNTN=?",
+        "pid": 224,
+        "message_reference": 1,
+        "opaque_request_tag": 1,
+        "application_hex": "0141542b4d43444e544e3d3f0d",
+        "sds_user_data_hex": "e000010141542b4d43444e544e3d3f0d",
+        "sds_user_data_bits": 128,
+        "inbound_layout_consistency": {
+          "application_bits_after_tl": 104,
+          "tag_at_at_message_offset": "0x78",
+          "command_at_at_message_offset": "0x79",
+          "tag_and_command_cr_preserved": true,
+          "scope": "Static layout model, not firmware execution or authorization"
+        },
+        "status": "Reconstructed candidate; not transmitted"
+      },
+      {
+        "purpose": "Create timed notice",
+        "command": "AT+MCDNTN=\"LOCAL LAB\",\"LAB\",5,0",
+        "pid": 224,
+        "message_reference": 2,
+        "opaque_request_tag": 2,
+        "application_hex": "0241542b4d43444e544e3d224c4f43414c204c4142222c224c4142222c352c300d",
+        "sds_user_data_hex": "e000020241542b4d43444e544e3d224c4f43414c204c4142222c224c4142222c352c300d",
+        "sds_user_data_bits": 288,
+        "inbound_layout_consistency": {
+          "application_bits_after_tl": 264,
+          "tag_at_at_message_offset": "0x78",
+          "command_at_at_message_offset": "0x79",
+          "tag_and_command_cr_preserved": true,
+          "scope": "Static layout model, not firmware execution or authorization"
+        },
+        "status": "Reconstructed candidate; not transmitted"
+      },
+      {
+        "purpose": "Remove saved timed notice",
+        "command": "AT+MCDNR",
+        "pid": 224,
+        "message_reference": 3,
+        "opaque_request_tag": 3,
+        "application_hex": "0341542b4d43444e520d",
+        "sds_user_data_hex": "e000030341542b4d43444e520d",
+        "sds_user_data_bits": 104,
+        "inbound_layout_consistency": {
+          "application_bits_after_tl": 80,
+          "tag_at_at_message_offset": "0x78",
+          "command_at_at_message_offset": "0x79",
+          "tag_and_command_cr_preserved": true,
+          "scope": "Static layout model, not firmware execution or authorization"
+        },
+        "status": "Reconstructed candidate; not transmitted"
+      }
+    ]
+  },
+  "limits": [
+    "Installed MR15.2 was not inspected",
+    "SDS user data and incoming copy route statically traced; no radio acceptance established",
+    "No Remote Control trial, response, or authentication established on a radio",
+    "Opaque request tag official name remains unresolved",
+    "No proof of display over an ongoing group call",
+    "Ordinary notice queue-to-creation asynchronous link not fully traced",
+    "Timer scheduler unit and exact resource visuals not independently confirmed",
+    "Named codeplug-field/offset mapping remains unverified"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "binary": "/mnt/c/Users/Sinty/.codex/visualizations/2026/11/28/01a220e2-7ca8-7a13-8753-8811b231cf8a/callsign-lab/mr19.9-static/objdump-tic6x-linux",
+  "binary_sha256": "818b3a32bbfc600dd4299fced476d4c12f1813d408bcfa550ce63dd950a14e74",
+  "source_url": "https://ftp.gnu.org/gnu/binutils/binutils-2.42.tar.xz",
+  "configure_argv": [
+    "/tmp/codex-tetra-tic6x-build/source/binutils-2.42/configure",
+    "--target=tic6x-unknown-elf",
+    "--disable-nls",
+    "--disable-werror",
+    "--disable-gdb",
+    "--disable-gdbserver",
+    "--disable-sim",
+    "--disable-gprofng",
+    "--disable-shared",
+    "--without-debuginfod",
+    "--without-zstd",
+    "MAKEINFO=true"
+  ],
+  "system_installation": false,
+  "tic6x_supported": true,
+  "source_sha256": "f6e4d41fd5fc778b06b7891457b3620da5ecea1006c6a4a41ae998109f85a800"
+}

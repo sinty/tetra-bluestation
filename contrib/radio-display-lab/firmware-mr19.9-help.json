@@ -1,0 +1,38 @@
+{
+  "source_sha256": "a47840e7a3763a8e9475888f9594a0575da967a95cb33824e22b7e87025f9f3d",
+  "release": "MR19.9",
+  "scope": "All English HTML help pages from supplied olh.rpk; archive CRC checked on read",
+  "pages_scanned": 231,
+  "hits": [
+    {
+      "member": "_link_folder/help_customer/en-Us/App/b32d9c95.html",
+      "decoded_sha256": "3d863b398b1e2e140065a6a650980d71f694d85c7e3ff7ff21962be9813c9d50",
+      "excerpts": [
+        "— ISSI displays on a radio when the user navigates to Menu → My Info → My Private Num . Codeplug → Display Parameters → Home Mode Display → Home Mode Display Text — ISSI displays on a radio in the idle mode. Codeplug → Display Parameters → Home Mode Display → Welcome Screen — ISSI displays as a radio welcome screen; only if a screen saver is disabled. Assign GSSI to talkgroups. All Motorola Solutions radios support a folder structure for talkgroups. There can be a single level or dual level folder structure. Before you add GSSI to talkgroups, create the folders and the talkgroups. To create a folder, go to Codeplug → TalkGroups → TMO → TMO Folders List and name each folder. To make the folder visible and allow users to enter talkgroups, select the Status check box. Suggestion To fill out multiple fields with the same value or to select multiple check boxes in the same column, highlight the fields, right-click, and select Fill Down . To define the capacity of the folder, enter the value for the Number of Talkgroups in the Range . Note The total number of talkgroups for al",
+        " radio when the user navigates to Menu → My Info → My Private Num . Codeplug → Display Parameters → Home Mode Display → Home Mode Display Text — ISSI displays on a radio in the idle mode. Codeplug → Display Parameters → Home Mode Display → Welcome Screen — ISSI displays as a radio welcome screen; only if a screen saver is disabled. Assign GSSI to talkgroups. All Motorola Solutions radios support a folder structure for talkgroups. There can be a single level or dual level folder structure. Before you add GSSI to talkgroups, create the folders and the talkgroups. To create a folder, go to Codeplug → TalkGroups → TMO → TMO Folders List and name each folder. To make the folder visible and allow users to enter talkgroups, select the Status check box. Suggestion To fill out multiple fields with the same value or to select multiple check boxes in the same column, highlight the fields, right-click, and select Fill Down . To define the capacity of the folder, enter the value for the Number of Talkgroups in the Range . Note The total number of talkgroups for all folders determines"
+      ],
+      "normalized_text_length": 5697
+    },
+    {
+      "member": "_link_folder/help_customer/en-Us/RPK/1aaa984c.html",
+      "decoded_sha256": "8eb5b0b3af3d2588cdbcc0e8d6e71871309a58a92942dbcba669e6875f3759e7",
+      "excerpts": [
+        "kgroup Scan This field enables the talkgroup scanning feature. Packet Data This field enables packet data transmission. Home Mode Display This field enables a text message displayed when the radio is in the idle mode. BUP Call Allowed If this field is enabled, the Busy User Preemption Call functionality is activated. RL Call Allowed If this field is enabled, the Remote Listening functionality is activated. DMO Gateway If this field is enabled, it is possible to configure the radio to communicate via a gateway when in the Direct Mode (DMO). DMO Gateway Mode If this field is enabled, the radio can be used as a gateway device. One-Touch Feature If this field is enabled, specific actions can be assigned to the digital keypad ( Digit Key 0 – 9 , * , # ). My Favorite Groups This field activates the Favorite folders that store preferred or most frequently used talkgroups or contacts. Speed Dialing If enabled, this field activates the Speed Dialing functionality. GPS This field activates the Global Positioning System (GPS) feature. Flip Display This field enables/disables the co"
+      ],
+      "normalized_text_length": 13126
+    },
+    {
+      "member": "_link_folder/help_customer/en-Us/RPK/index.html",
+      "decoded_sha256": "2d8a911cbf2e0a9e8ad95f582c54ea3a129e8bbe928c222e48ac361f6b4fa5c1",
+      "excerpts": [
+        " Support Pre-defined Template Mail In Mail Out External Device Test Page Horn and Light PABX Talkgroup Scan Packet Data Home Mode Display BUP Call Allowed RL Call Allowed DMO Gateway DMO Gateway Mode One-Touch Feature My Favorite Groups Speed Dialing GPS Flip Display Inbound High Pass Filter Energy Economy TNP1 Support Selected Network Enabled Address Book Restrictions Talk Group Dialing by Index WAP Direct Mode (DMO) Semi-Duplex Private Call Packet Data Page Enable Multislot Packet Data DMO Repeater DMO Repeater Mode Clear LA Blacklist on Talk Group Change Remote Programming BSI SIM Support Sectra SIM Support Color Display Congested Cells Call-Out Callout Reminder RUA/RUI Migration Dynamic Network Selection Toggle RF Power Class Air Interface Migration Dynamic Air Interface Migration Soft Keypad Support For Editor Radio Messaging System Recent Calls List SDS Remote Control Service Page WAP Push Secure SDS Storage Dual Control Head OEM Control Head Multi Radio Control Subscriber Class by Group Emergency Numbers to Enter Emergency Ignore LST on Sites Stick to Home Cells D",
+        "ex Call Default Call Priority Transmit Demand Priority Transmit Demand Private Priority PSTN Gateway ID PABX Gateway ID PTT ID Busy Override Announcement Talkgroup Enable Embedded Number Enabled Transmission Timeout Timer, sec Transmission Timeout Warning Timer, sec PTT Call Back Timer (msec) PTT Call Back Timer Enabled PTT during Received Group Call Hook Method for Outgoing Simplex Individual Call Preferred Hook Method for Incoming Simplex Individual Call Action on Releasing PTT in Queued Call (Call Originator Case) Phone Ring Timer, sec Private Ring Timer, sec Answer Call by Any Key Number of Valid ACCESS-ASSIGN PDUs to Allow Reception of TCH Call Forwarding Enable Call Waiting Enable Waiting Call Ignoring Duration, sec T303 Preferred Hook Method for Incoming Duplex Private Call Hook Method for Outgoing Duplex Private Call Telephony Call Setting Call Forwarding Condition Always If Busy If No Answer If Not Reachable Announcement Call Announcement Call Address Announcement Call Alias Announcement Call Priority Control Head Configurations Control Head 1 & Trans"
+      ],
+      "normalized_text_length": 83973
+    }
+  ],
+  "method": "Read-only package-reader metadata inspection; no CPS application methods or UI executed",
+  "limits": "English section contains 231 HTML pages; many individual parameter definitions are available only in other languages. Selected German definitions were read separately and recorded in firmware-mr19.9-settings.json. No negative functionality claim follows from this text search.",
+  "main_firmware_decoded_at_help_search_step": false,
+  "subsequent_image_extraction": "firmware-mr19.9-extraction.json"
+}

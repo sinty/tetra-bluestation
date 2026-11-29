@@ -1,0 +1,34 @@
+{
+  "source_ais_report": "firmware-mr19.9-ais.json",
+  "source_main_code_address": "0xc307fc00",
+  "records": [
+    {
+      "name": "CMCE_SDS_TASK",
+      "descriptor_address": "0xc39c7920",
+      "entry_pointer_address": "0xc39c7924",
+      "entry": "0xc34dae54",
+      "name_pointer": "0xc38d0760",
+      "task_number": "0x3c",
+      "stack_size": "0xc00"
+    },
+    {
+      "name": "CMCE_PC_TASK",
+      "descriptor_address": "0xc39c7934",
+      "entry_pointer_address": "0xc39c7938",
+      "entry": "0xc34d4a40",
+      "name_pointer": "0xc38d076e",
+      "task_number": "0x24",
+      "stack_size": "0x800"
+    },
+    {
+      "name": "CMCE_CC_TASK",
+      "descriptor_address": "0xc39c7948",
+      "entry_pointer_address": "0xc39c794c",
+      "entry": "0xc34dbb48",
+      "name_pointer": "0xc38d077b",
+      "task_number": "0x21",
+      "stack_size": "0x800"
+    }
+  ],
+  "limits": "Task name pointers and candidate record layout observed directly. Runtime role and subsequent handlers require control-flow tracing. No firmware execution."
+}

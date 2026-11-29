@@ -1,0 +1,529 @@
+{
+  "date": "2026-11-28",
+  "radio_configuration_changed": false,
+  "base_binary_changed": false,
+  "brandmeister": "offline.toml has no Brew; external egress filter confirmed active",
+  "operator_confirmed_new_control_display": false,
+  "test_text_cleanup": "one-space SDS-TL sent; LLC ACK received",
+  "cases": [
+    {
+      "case": "old_reference",
+      "iq_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\case-rf-reference.iq",
+      "iq_sha256": "00646622c1f467fc2af6cd7f17772f125cc0714233a2ebb45d7cb8786230c0d1",
+      "metadata": {
+        "center_hz": 439000000,
+        "sample_rate": 2048000,
+        "seconds": 25,
+        "gain_tenth_db": 197,
+        "library": "D:\\Radio\\sdrpp\\sdrpp_windows_x64\\rtlsdr.dll",
+        "started_unix": 1795856792.123318,
+        "setup": {
+          "rtlsdr_set_sample_rate": 0,
+          "rtlsdr_set_center_freq": 0,
+          "rtlsdr_set_tuner_gain_mode": 0,
+          "rtlsdr_set_tuner_gain": 0
+        },
+        "bytes": 102400000,
+        "finished_unix": 1795856818.0684226,
+        "valid_receiver_setup": true
+      },
+      "physical_decode_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\rf-reference-soft-full.json",
+      "physical_decode_sha256": "f18b877c6764172ee175da53c5334613d9940af3f6c232c0b0094d0fd00213d3",
+      "verified_physical_blocks": 1018,
+      "mean_demodulation_quality": 0.6009456660351913,
+      "continuity": {
+        "sync_blocks": 544,
+        "intervals": 543,
+        "network": [
+          [
+            901,
+            9999,
+            1
+          ]
+        ],
+        "expected_elapsed_seconds": 25.62750000000015,
+        "recorded_elapsed_seconds": 24.949499999999997,
+        "total_shortfall_seconds": 0.6779999999999944,
+        "largest_absolute_interval_error_seconds": 0.05766666666666659,
+        "first_intervals": [
+          {
+            "seconds": 0.10411111111111111,
+            "slot_delta": 5,
+            "expected_seconds": 0.07083333333333333,
+            "observed_seconds": 0.06977777777777777,
+            "shortfall_seconds": 0.0010555555555555596
+          },
+          {
+            "seconds": 0.11794444444444445,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.013833333333333336,
+            "shortfall_seconds": 0.0003333333333333296
+          },
+          {
+            "seconds": 0.14555555555555555,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.0276111111111111,
+            "shortfall_seconds": 0.0007222222222222317
+          },
+          {
+            "seconds": 0.15955555555555556,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014000000000000012,
+            "shortfall_seconds": 0.00016666666666665352
+          },
+          {
+            "seconds": 0.20133333333333334,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.041777777777777775,
+            "shortfall_seconds": 0.0007222222222222213
+          },
+          {
+            "seconds": 0.21533333333333332,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.013999999999999985,
+            "shortfall_seconds": 0.00016666666666668127
+          },
+          {
+            "seconds": 0.27105555555555555,
+            "slot_delta": 4,
+            "expected_seconds": 0.056666666666666664,
+            "observed_seconds": 0.05572222222222223,
+            "shortfall_seconds": 0.0009444444444444353
+          },
+          {
+            "seconds": 0.3126111111111111,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.04155555555555557,
+            "shortfall_seconds": 0.0009444444444444283
+          }
+        ]
+      }
+    },
+    {
+      "case": "old_tpi_909001",
+      "iq_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\case-tpi-909001.iq",
+      "iq_sha256": "f83c7832d971f82c05a1850b79edc479306815e0227a239b24552a08f7ca6fcb",
+      "metadata": {
+        "center_hz": 438950000,
+        "sample_rate": 2048000,
+        "seconds": 60,
+        "gain_tenth_db": 197,
+        "library": "D:\\Radio\\sdrpp\\sdrpp_windows_x64\\rtlsdr.dll",
+        "started_unix": 1795855141.7761226,
+        "setup": {
+          "rtlsdr_set_sample_rate": 0,
+          "rtlsdr_set_center_freq": 0,
+          "rtlsdr_set_tuner_gain_mode": 0,
+          "rtlsdr_set_tuner_gain": 0
+        },
+        "bytes": 245760000,
+        "finished_unix": 1795855202.8844311,
+        "valid_receiver_setup": true
+      },
+      "physical_decode_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\rf-909001-soft-full.json",
+      "physical_decode_sha256": "1d4799d6666bf4f35ea591521d2c16fa1bbd0fd0c12aa2965350ef6f63cecfde",
+      "verified_physical_blocks": 2329,
+      "mean_demodulation_quality": 0.5985573533827843,
+      "continuity": {
+        "sync_blocks": 1249,
+        "intervals": 1248,
+        "network": [
+          [
+            901,
+            9999,
+            1
+          ]
+        ],
+        "expected_elapsed_seconds": 60.732500000000314,
+        "recorded_elapsed_seconds": 59.88988888888889,
+        "total_shortfall_seconds": 0.8426111111110913,
+        "largest_absolute_interval_error_seconds": 0.11311111111110969,
+        "first_intervals": [
+          {
+            "seconds": 0.08933333333333333,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.04133333333333333,
+            "shortfall_seconds": 0.001166666666666663
+          },
+          {
+            "seconds": 0.20066666666666666,
+            "slot_delta": 8,
+            "expected_seconds": 0.11333333333333333,
+            "observed_seconds": 0.11133333333333333,
+            "shortfall_seconds": 0.0020000000000000018
+          },
+          {
+            "seconds": 0.31222222222222223,
+            "slot_delta": 8,
+            "expected_seconds": 0.11333333333333333,
+            "observed_seconds": 0.11155555555555557,
+            "shortfall_seconds": 0.0017777777777777531
+          },
+          {
+            "seconds": 0.35355555555555557,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.04133333333333333,
+            "shortfall_seconds": 0.001166666666666663
+          },
+          {
+            "seconds": 0.3675,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.013944444444444426,
+            "shortfall_seconds": 0.00022222222222223996
+          },
+          {
+            "seconds": 0.4092222222222222,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.041722222222222216,
+            "shortfall_seconds": 0.00077777777777778
+          },
+          {
+            "seconds": 0.4232222222222222,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014000000000000012,
+            "shortfall_seconds": 0.00016666666666665352
+          },
+          {
+            "seconds": 0.4652222222222222,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.04199999999999998,
+            "shortfall_seconds": 0.0005000000000000143
+          }
+        ]
+      }
+    },
+    {
+      "case": "sync_recheck",
+      "iq_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\case-sync-recheck.iq",
+      "iq_sha256": "ef3650587c9fa3c8d07cdf7b6b929ecc4e0c4916f97740070486dc4d0ea0de0f",
+      "metadata": {
+        "center_hz": 439000000,
+        "sample_rate": 2048000,
+        "seconds": 8,
+        "gain_tenth_db": 197,
+        "library": "D:\\Radio\\sdrpp\\sdrpp_windows_x64\\rtlsdr.dll",
+        "started_unix": 1795863265.1615696,
+        "setup": {
+          "rtlsdr_set_sample_rate": 0,
+          "rtlsdr_set_center_freq": 0,
+          "rtlsdr_set_tuner_gain_mode": 0,
+          "rtlsdr_set_tuner_gain": 0
+        },
+        "bytes": 32768000,
+        "finished_unix": 1795863273.5238624,
+        "valid_receiver_setup": true
+      },
+      "physical_decode_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\rf-sync-recheck.json",
+      "physical_decode_sha256": "7d624108f187586abcde87a9a1098e6730e0d960c09898bdbf3eaf7f6609c4a8",
+      "verified_physical_blocks": 212,
+      "mean_demodulation_quality": 0.5904708056585056,
+      "continuity": {
+        "sync_blocks": 128,
+        "intervals": 127,
+        "network": [
+          [
+            901,
+            9999,
+            1
+          ]
+        ],
+        "expected_elapsed_seconds": 7.905000000000012,
+        "recorded_elapsed_seconds": 7.809222222222222,
+        "total_shortfall_seconds": 0.09577777777777736,
+        "largest_absolute_interval_error_seconds": 0.003444444444444472,
+        "first_intervals": [
+          {
+            "seconds": 0.17166666666666666,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014111111111111102,
+            "shortfall_seconds": 5.555555555556389e-05
+          },
+          {
+            "seconds": 0.24183333333333334,
+            "slot_delta": 5,
+            "expected_seconds": 0.07083333333333333,
+            "observed_seconds": 0.07016666666666668,
+            "shortfall_seconds": 0.0006666666666666488
+          },
+          {
+            "seconds": 0.2975555555555556,
+            "slot_delta": 4,
+            "expected_seconds": 0.056666666666666664,
+            "observed_seconds": 0.05572222222222223,
+            "shortfall_seconds": 0.0009444444444444353
+          },
+          {
+            "seconds": 0.33994444444444444,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.042388888888888865,
+            "shortfall_seconds": 0.00011111111111113126
+          },
+          {
+            "seconds": 0.3541111111111111,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.01416666666666666,
+            "shortfall_seconds": 5.204170427930421e-18
+          },
+          {
+            "seconds": 0.39605555555555555,
+            "slot_delta": 3,
+            "expected_seconds": 0.042499999999999996,
+            "observed_seconds": 0.04194444444444445,
+            "shortfall_seconds": 0.0005555555555555453
+          },
+          {
+            "seconds": 0.4093333333333333,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.013277777777777777,
+            "shortfall_seconds": 0.0008888888888888887
+          },
+          {
+            "seconds": 0.4375,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.028166666666666673,
+            "shortfall_seconds": 0.00016666666666665872
+          }
+        ]
+      }
+    },
+    {
+      "case": "async_passive",
+      "iq_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\case-async-passive.iq",
+      "iq_sha256": "3455868aad3425bc89a890518fde2667687e2b4d891f26efba05dd7c19e9b25a",
+      "metadata": {
+        "center_hz": 439000000,
+        "sample_rate": 2048000,
+        "seconds": 8.0,
+        "gain_tenth_db": 197,
+        "library": "D:\\Radio\\sdrpp\\sdrpp_windows_x64\\rtlsdr.dll",
+        "capture_mode": "rtlsdr_read_async",
+        "usb_buffers": 32,
+        "usb_buffer_bytes": 262144,
+        "setup": {
+          "rtlsdr_set_sample_rate": 0,
+          "rtlsdr_set_center_freq": 0,
+          "rtlsdr_set_tuner_gain_mode": 0,
+          "rtlsdr_set_tuner_gain": 0
+        },
+        "python_queue_overflows": 0,
+        "actual_sample_rate": 2048000,
+        "actual_center_hz": 439000000,
+        "started_unix": 1795862911.882217,
+        "read_async_result": 0,
+        "bytes": 32768000,
+        "received_bytes": 32768000,
+        "callbacks": 128,
+        "first_callback_unix": 1795862911.9463005,
+        "finished_unix": 1795862920.3729312,
+        "errors": [],
+        "valid_receiver_setup": true
+      },
+      "physical_decode_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\rf-async-passive.json",
+      "physical_decode_sha256": "2642189f2b8da48974572068240708fb0bf0bca25f83179482c22aa357be0bc2",
+      "verified_physical_blocks": 1052,
+      "mean_demodulation_quality": 0.9825404590796931,
+      "continuity": {
+        "sync_blocks": 429,
+        "intervals": 428,
+        "network": [
+          [
+            901,
+            9999,
+            1
+          ]
+        ],
+        "expected_elapsed_seconds": 7.961666666666729,
+        "recorded_elapsed_seconds": 7.961666666666666,
+        "total_shortfall_seconds": 2.411265631607762e-16,
+        "largest_absolute_interval_error_seconds": 8.98586760555986e-16,
+        "first_intervals": [
+          {
+            "seconds": 0.04094444444444444,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.028333333333333332,
+            "shortfall_seconds": 0.0
+          },
+          {
+            "seconds": 0.05511111111111111,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014166666666666668,
+            "shortfall_seconds": -1.734723475976807e-18
+          },
+          {
+            "seconds": 0.06927777777777777,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.01416666666666666,
+            "shortfall_seconds": 5.204170427930421e-18
+          },
+          {
+            "seconds": 0.0976111111111111,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.028333333333333335,
+            "shortfall_seconds": -3.469446951953614e-18
+          },
+          {
+            "seconds": 0.11177777777777778,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014166666666666675,
+            "shortfall_seconds": -8.673617379884035e-18
+          },
+          {
+            "seconds": 0.12594444444444444,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.01416666666666666,
+            "shortfall_seconds": 5.204170427930421e-18
+          },
+          {
+            "seconds": 0.1542777777777778,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.02833333333333335,
+            "shortfall_seconds": -1.734723475976807e-17
+          },
+          {
+            "seconds": 0.16844444444444445,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.01416666666666666,
+            "shortfall_seconds": 5.204170427930421e-18
+          }
+        ]
+      }
+    },
+    {
+      "case": "async_home",
+      "iq_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\case-async-home.iq",
+      "iq_sha256": "a85bb12ba23be7095dc89a2dc41dbb8e06bda73f544e5a28438d28b7c1d749de",
+      "metadata": {
+        "center_hz": 439000000,
+        "sample_rate": 2048000,
+        "seconds": 18.0,
+        "gain_tenth_db": 197,
+        "library": "D:\\Radio\\sdrpp\\sdrpp_windows_x64\\rtlsdr.dll",
+        "capture_mode": "rtlsdr_read_async",
+        "usb_buffers": 32,
+        "usb_buffer_bytes": 262144,
+        "setup": {
+          "rtlsdr_set_sample_rate": 0,
+          "rtlsdr_set_center_freq": 0,
+          "rtlsdr_set_tuner_gain_mode": 0,
+          "rtlsdr_set_tuner_gain": 0
+        },
+        "python_queue_overflows": 0,
+        "actual_sample_rate": 2048000,
+        "actual_center_hz": 439000000,
+        "started_unix": 1795863037.7522147,
+        "read_async_result": 0,
+        "bytes": 73728000,
+        "received_bytes": 73728000,
+        "callbacks": 288,
+        "first_callback_unix": 1795863037.8151436,
+        "finished_unix": 1795863056.2554915,
+        "errors": [],
+        "valid_receiver_setup": true
+      },
+      "physical_decode_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\rf-async-home.json",
+      "physical_decode_sha256": "91b7af3baee01f2af4a71291e48bc26150b1454f7dff8416c7a81596a2926f5a",
+      "verified_physical_blocks": 2371,
+      "mean_demodulation_quality": 0.9826813402671372,
+      "continuity": {
+        "sync_blocks": 966,
+        "intervals": 965,
+        "network": [
+          [
+            901,
+            9999,
+            1
+          ]
+        ],
+        "expected_elapsed_seconds": 17.96333333333345,
+        "recorded_elapsed_seconds": 17.963444444444445,
+        "total_shortfall_seconds": -0.00011111111111293537,
+        "largest_absolute_interval_error_seconds": 5.5555555555461544e-05,
+        "first_intervals": [
+          {
+            "seconds": 0.029777777777777778,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.028333333333333335,
+            "shortfall_seconds": -3.469446951953614e-18
+          },
+          {
+            "seconds": 0.043944444444444446,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014166666666666668,
+            "shortfall_seconds": -1.734723475976807e-18
+          },
+          {
+            "seconds": 0.05811111111111111,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014166666666666668,
+            "shortfall_seconds": -1.734723475976807e-18
+          },
+          {
+            "seconds": 0.08644444444444445,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.028333333333333335,
+            "shortfall_seconds": -3.469446951953614e-18
+          },
+          {
+            "seconds": 0.10061111111111111,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.01416666666666666,
+            "shortfall_seconds": 5.204170427930421e-18
+          },
+          {
+            "seconds": 0.11477777777777778,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.014166666666666675,
+            "shortfall_seconds": -8.673617379884035e-18
+          },
+          {
+            "seconds": 0.1431111111111111,
+            "slot_delta": 2,
+            "expected_seconds": 0.028333333333333332,
+            "observed_seconds": 0.02833333333333332,
+            "shortfall_seconds": 1.0408340855860843e-17
+          },
+          {
+            "seconds": 0.15727777777777777,
+            "slot_delta": 1,
+            "expected_seconds": 0.014166666666666666,
+            "observed_seconds": 0.01416666666666666,
+            "shortfall_seconds": 5.204170427930421e-18
+          }
+        ]
+      }
+    }
+  ],
+  "control_message_assertions": "3 passed: exact text, destination, source, PID, encoding, message reference; no parse errors in compact fixture",
+  "limits": "Capture fix improves observer measurement; it does not establish radio SS-TPI support or prove previous names were absent over the air."
+}

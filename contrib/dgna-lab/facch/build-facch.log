@@ -1,0 +1,149 @@
+   Compiling tetra-entities v0.5.10 (/home/claude/tetra-callsign-lab/20261128-01a220e2/source-dgna-facch/crates/tetra-entities)
+warning: unused import: `crate::phy::components::train_consts::*`
+   --> crates/tetra-entities/src/phy/components/slotter.rs:200:9
+    |
+200 |     use crate::phy::components::train_consts::*;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `tetra-entities` (lib test) generated 1 warning (run `cargo fix --lib -p tetra-entities --tests` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 3m 51s
+     Running unittests src/lib.rs (/tmp/tpi-local-target/release/deps/tetra_entities-a8c5251d18692e97)
+
+running 77 tests
+test cmce::components::circuit_mgr::activity_tests::inactivity_requests_one_owner_driven_close ... ok
+test cmce::components::circuit_mgr::activity_tests::stale_usage_cannot_renew_reallocated_slot ... ok
+test cmce::components::circuit_mgr::activity_tests::voice_renews_inactivity_without_moving_late_entry_clock ... ok
+test cmce::subentities::cc_bs::dgna_facch_guard_tests::dgna_facch_only_targets_listener_of_active_local_lab_voice ... ok
+test llc::components::fcs::tests::bldata_with_fcs ... ok
+test llc::components::fcs::tests::fcs_test ... ok
+test lmac::components::errorcontrol::tests::test_encdec_aach ... ok
+test lmac::components::errorcontrol::tests::test_encdec_bnch ... ok
+test cmce::components::circuit_mgr::activity_tests::uplink_only_activity_does_not_renew_downlink_on_same_slot ... ok
+test lmac::components::errorcontrol::tests::test_encdec_bsch ... ok
+test lmac::components::errorcontrol::tests::test_speech_crc ... ok
+test lmac::components::errorcontrol::tests::test_encdec_tch_s ... ok
+test lmac::components::interleaver::tests::test_block_interleave_roundtrip ... ok
+test lmac::components::interleaver::tests::test_matrix_interleave_roundtrip ... ok
+test lmac::components::rm3014::tests::test_encode_decode_no_error ... ok
+test lmac::components::rm3014::tests::test_single_bit_error_correction ... ok
+test lmac::components::rm3014::tests::test_uncorrectable_errors ... ok
+test lmac::components::tch_reorder::tests::position_tables_cover_all_bits ... ok
+test lmac::components::tch_reorder::tests::reorder_changes_bits ... ok
+test lmac::components::tch_reorder::tests::roundtrip_codec_channel_codec ... ok
+test lmac::components::viterbi::tests::test_decoder ... ok
+test mle::components::network_time::tests::test_encode_known_time ... ok
+test mle::components::network_time::tests::test_encode_negative_offset ... ok
+test mle::components::network_time::tests::test_encode_utc_timezone ... ok
+test mle::components::network_time::tests::test_invalid_timezone ... ok
+test net_brew::protocol::tests::test_build_parse_sds_frame ... ok
+test net_brew::entity::circuit_cleanup_tests::circuit_end_removes_matching_network_audio_without_touching_reused_slot ... ok
+test net_brew::protocol::tests::test_build_parse_sds_report ... ok
+test net_brew::protocol::tests::test_parse_group_idle ... ok
+test net_brew::protocol::tests::test_build_parse_short_transfer ... ok
+test net_brew::protocol::tests::test_parse_group_tx ... ok
+test net_brew::protocol::tests::test_parse_short_transfer ... ok
+test net_brew::protocol::tests::test_parse_voice_frame ... ok
+test net_control::channel::tests::test_multiple_commands_and_responses ... ok
+test net_control::channel::tests::test_send_command_and_receive_response ... ok
+test net_control::codec::tests::test_decode_invalid_bytes ... ok
+test net_control::codec::tests::test_roundtrip_bitcode_command_a ... ok
+test net_control::codec::tests::test_roundtrip_bitcode_response ... ok
+test net_control::codec::tests::test_roundtrip_json_command_a ... ok
+test net_control::worker::tests::test_route_command_a_to_mm ... ok
+test net_control::codec::tests::test_roundtrip_json_response ... ok
+test net_control::worker::tests::test_route_command_b_to_cmce ... ok
+test lmac::components::errorcontrol::tests::test_encdec_sch_f ... ok
+test net_telemetry::channel::tests::test_send_two_events ... ok
+test net_telemetry::codec::tests::test_decode_invalid_bytes ... ok
+test net_telemetry::codec::tests::test_roundtrip_bitcode_registration ... ok
+test net_telemetry::worker::tests::test_basic_auth_accepted ... ignored
+test net_telemetry::worker::tests::test_basic_auth_missing ... ignored
+test net_telemetry::worker::tests::test_basic_auth_rejected ... ignored
+test net_telemetry::worker::tests::test_quic_to_telemetry_endpoint ... ignored
+test net_telemetry::worker::tests::test_websocket_to_telemetry_endpoint ... ignored
+test net_telemetry::codec::tests::test_roundtrip_json_registration ... ok
+test phy::components::fir::tests::test_fir_complex_sym ... ok
+test phy::components::phy_io_file::tests::test_eof_loop_behavior ... ok
+test phy::components::phy_io_file::tests::test_eof_stop_behavior ... ok
+test net_control::worker::tests::test_worker_drops_command_without_dispatcher ... ok
+test phy::components::phy_io_file::tests::test_partial_block_loop ... ok
+test net_control::worker::tests::test_worker_dispatches_command_and_collects_response ... ok
+test phy::components::slotter::tests::test_build_sdb_1 ... ok
+test phy::components::phy_io_file::tests::test_write_and_read_block ... ok
+test phy::components::slotter::tests::test_build_sdb_2 ... ok
+test net_telemetry::worker::tests::test_worker_forwards_events_and_exits ... ok
+test umac::subcomp::bs_defrag::tests::test_3_chunks ... ok
+test umac::subcomp::bs_frag::tests::test_defers_mac_resource_with_chan_alloc_when_not_enough_space ... ok
+test umac::subcomp::bs_frag::tests::test_defers_chan_alloc_to_last_fragment ... ok
+test umac::subcomp::bs_frag::tests::test_four_chunks_with_tx_reporter ... ok
+test umac::subcomp::bs_frag::tests::test_four_chunks ... ok
+test umac::subcomp::bs_frag::tests::test_does_not_fragment_simple_small_resource ... ok
+test umac::subcomp::bs_frag::tests::test_drop_marks_discarded_when_not_fully_transmitted ... ok
+test umac::subcomp::bs_sched::tests::test_dl_grant_and_ack_integration ... ok
+test umac::subcomp::bs_frag::tests::test_single_chunk ... ok
+test umac::subcomp::bs_sched::tests::test_dl_indicates_reserved_subslots ... ok
+test umac::subcomp::bs_sched::tests::test_dl_indicates_clch_opportunities ... ok
+test umac::subcomp::bs_sched::tests::test_halfslot_and_fullslot_grant ... ok
+test umac::subcomp::ms_defrag::tests::test_3_chunks ... ok
+test umac::subcomp::bs_sched::tests::test_halfslot_grants ... ok
+test umac::subcomp::bs_sched::tests::test_hangtime_marker_does_not_flap_on_pending_stealing ... ok
+
+test result: ok. 72 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/test_circuit_activity.rs (/tmp/tpi-local-target/release/deps/test_circuit_activity-c04fb75ff8618a21)
+
+running 6 tests
+test missing_network_end_still_releases_silent_call_and_frees_slot ... ok
+test circuit_watchdog_notifies_brew_even_without_umac_timeout ... ok
+test radio_timer_renewal_reaches_a_valid_traffic_half_slot ... ok
+test repeated_speaker_changes_reuse_a_busy_circuit_past_its_original_expiry ... ok
+test active_network_voice_survives_original_six_minute_expiry ... ok
+test uplink_voice_keeps_a_bidirectional_circuit_alive ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/test_dgna_lab.rs (/tmp/tpi-local-target/release/deps/test_dgna_lab-5a3955aa5067627f)
+
+running 4 tests
+test assignment_has_expected_standard_fields_and_bounded_name ... ok
+test application_ack_parser_accepts_both_kinds_and_rejects_every_truncation ... ok
+test removal_can_only_address_one_dedicated_group ... ok
+test sender_requires_offline_local_registered_radio_and_uses_acknowledged_unicast ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/test_tpi_dinfo_llc.rs (/tmp/tpi-local-target/release/deps/test_tpi_dinfo_llc-31b0b5ec49faf027)
+
+running 7 tests
+test dinfo_mode_rejects_online_brew_configuration ... ok
+test bare_ack_produces_no_data_indication_or_ack_loop ... ok
+test actual_dgna_ack_payload_reaches_mle_without_ack_loop ... ok
+test complete_dinfo_roundtrips_name_and_optional_identity_without_call_mutations ... ok
+test invalid_ack_fcs_is_discarded ... ok
+test valid_ack_fcs_is_verified_and_removed_from_the_delivered_sdu ... ok
+test dinfo_mode_suppresses_setup_tpi_and_sends_one_delayed_facch ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/test_tpi_facch.rs (/tmp/tpi-local-target/release/deps/test_tpi_facch-52a77d031948c216)
+
+running 1 test
+test complete_tpi_grant_fits_paired_stch_and_reassembles_losslessly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/test_umac_bs.rs (/tmp/tpi-local-target/release/deps/test_umac_bs-c50010eb54f9d6fa)
+
+running 3 tests
+test test_in_fragmented_sch_hu_and_sch_hu ... ok
+test test_out_fragmented_resource ... ok
+test test_in_fragmented_sch_hu_and_sch_f ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Compiling tetra-entities v0.5.10 (/home/claude/tetra-callsign-lab/20261128-01a220e2/source-dgna-facch/crates/tetra-entities)
+   Compiling bluestation-bs v0.5.10 (/home/claude/tetra-callsign-lab/20261128-01a220e2/source-dgna-facch/bins/bluestation-bs)
+    Finished `release` profile [optimized] target(s) in 2m 50s
+1d9fd3cbe3ee8f698d867e8e9c0a25152fcee33e32d0c9e24fc5570a29c069aa  /home/claude/tetra-callsign-lab/20261128-01a220e2/bluestation-bs-dgna-facch

@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-11-28T10:02:29.163690+00:00",
+  "port": "COM57",
+  "expected_issi": 2501206,
+  "baud": 9600,
+  "flow": "none",
+  "read_only": true,
+  "results": [],
+  "error": "could not open port 'COM57': PermissionError(13, 'Отказано в доступе.', None, 5)"
+}

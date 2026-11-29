@@ -1,0 +1,648 @@
+{
+  "date": "2026-11-28",
+  "group": 2501206,
+  "radios": {
+    "R2BMP": 2501206,
+    "RY3ACK": 2503492
+  },
+  "operator_observation": {
+    "both_directions": "numeric ID and audio; no TESTA/TESTB",
+    "R2BMP_receiving_RY3ACK": "2503492 was displayed"
+  },
+  "radio_settings_changed": false,
+  "group_changed": false,
+  "candidate_sha256": "0f5185fd256ebc36533b1f16539e06662ec09c44876c80cc806792487f1dcf00",
+  "mode": {
+    "dinfo": 0,
+    "probe": false
+  },
+  "capture_metadata": {
+    "center_hz": 439000000,
+    "sample_rate": 2048000,
+    "seconds": 90.0,
+    "gain_tenth_db": 197,
+    "library": "D:\\Radio\\sdrpp\\sdrpp_windows_x64\\rtlsdr.dll",
+    "capture_mode": "rtlsdr_read_async",
+    "usb_buffers": 32,
+    "usb_buffer_bytes": 262144,
+    "setup": {
+      "rtlsdr_set_sample_rate": 0,
+      "rtlsdr_set_center_freq": 0,
+      "rtlsdr_set_tuner_gain_mode": 0,
+      "rtlsdr_set_tuner_gain": 0
+    },
+    "python_queue_overflows": 0,
+    "actual_sample_rate": 2048000,
+    "actual_center_hz": 439000000,
+    "started_unix": 1795864792.236241,
+    "read_async_result": 0,
+    "bytes": 368640000,
+    "received_bytes": 368640000,
+    "callbacks": 1408,
+    "first_callback_unix": 1795864792.299829,
+    "finished_unix": 1795864882.7908194,
+    "errors": [],
+    "valid_receiver_setup": true
+  },
+  "iq_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\case-async-tpi-2501206.iq",
+  "iq_sha256": "7544c4c6fcc992d1077eb20ad918b260e945b6c5d1702b736f7f09e80d20fe15",
+  "physical_decode_path": "C:\\Users\\Sinty\\.codex\\visualizations\\2026\\11\\28\\01a220e2-7ca8-7a13-8753-8811b231cf8a\\callsign-lab\\rf-async-tpi-2501206.json",
+  "physical_decode_sha256": "6d1dcd8d443451efa1b3eaa30a25dccf0e573c7247e8d032b9d276aa3a9e1392",
+  "verified_blocks_in_processed_72_to_90_seconds": 2006,
+  "continuity": {
+    "sync_blocks": 772,
+    "intervals": 771,
+    "network": [
+      [
+        901,
+        9999,
+        1
+      ]
+    ],
+    "expected_elapsed_seconds": 17.977500000000116,
+    "recorded_elapsed_seconds": 17.977611111111116,
+    "total_shortfall_seconds": -0.00011111111111756188,
+    "largest_absolute_interval_error_seconds": 5.5555555567445014e-05,
+    "first_intervals": [
+      {
+        "seconds": 72.02077777777778,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666667993,
+        "shortfall_seconds": -1.3270634591222574e-15
+      },
+      {
+        "seconds": 72.04911111111112,
+        "slot_delta": 2,
+        "expected_seconds": 0.028333333333333332,
+        "observed_seconds": 0.028333333333335986,
+        "shortfall_seconds": -2.654126918244515e-15
+      },
+      {
+        "seconds": 72.06327777777778,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666667993,
+        "shortfall_seconds": -1.3270634591222574e-15
+      },
+      {
+        "seconds": 72.07744444444444,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666653782,
+        "shortfall_seconds": 1.2883791256079746e-14
+      },
+      {
+        "seconds": 72.10577777777777,
+        "slot_delta": 2,
+        "expected_seconds": 0.028333333333333332,
+        "observed_seconds": 0.028333333333335986,
+        "shortfall_seconds": -2.654126918244515e-15
+      },
+      {
+        "seconds": 72.11994444444444,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666667993,
+        "shortfall_seconds": -1.3270634591222574e-15
+      },
+      {
+        "seconds": 72.13411111111111,
+        "slot_delta": 1,
+        "expected_seconds": 0.014166666666666666,
+        "observed_seconds": 0.014166666666667993,
+        "shortfall_seconds": -1.3270634591222574e-15
+      },
+      {
+        "seconds": 72.16244444444445,
+        "slot_delta": 2,
+        "expected_seconds": 0.028333333333333332,
+        "observed_seconds": 0.028333333333335986,
+        "shortfall_seconds": -2.654126918244515e-15
+      }
+    ]
+  },
+  "name_messages": [
+    {
+      "seconds": 78.55161111111111,
+      "timeslot": 1,
+      "dest_ssi": 2501206,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 30,
+          "address_type": 6,
+          "ssi": 2501206,
+          "usage_marker": 4,
+          "allocation_bits": "000100111001100001100000000",
+          "fragment_start": false,
+          "header_bits": 76,
+          "consumed": 240,
+          "seconds": 78.55161111111111,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 2,
+      "llc_fcs": false,
+      "llc_bits": 162,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 7,
+        "bits": "00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "kind": "D-SETUP",
+        "call_id": 4,
+        "transmission_grant": 3,
+        "transmission_request_permission": 0,
+        "talking_ssi": 2501206,
+        "tpi": {
+          "clir": 0,
+          "facility_bits": 68,
+          "scheme": 1,
+          "name_bits": 40,
+          "name": "TESTA",
+          "remaining_optional_bits": "0"
+        },
+        "type3_fields": [
+          {
+            "id": 3,
+            "bits": 68
+          }
+        ]
+      },
+      "sender_serialized_bits_match": true
+    },
+    {
+      "seconds": 78.60827777777777,
+      "timeslot": 1,
+      "dest_ssi": 2501206,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 30,
+          "address_type": 6,
+          "ssi": 2501206,
+          "usage_marker": 4,
+          "allocation_bits": "000100111001100001100000000",
+          "fragment_start": false,
+          "header_bits": 76,
+          "consumed": 240,
+          "seconds": 78.60827777777777,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 2,
+      "llc_fcs": false,
+      "llc_bits": 162,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 7,
+        "bits": "00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "kind": "D-SETUP",
+        "call_id": 4,
+        "transmission_grant": 3,
+        "transmission_request_permission": 0,
+        "talking_ssi": 2501206,
+        "tpi": {
+          "clir": 0,
+          "facility_bits": 68,
+          "scheme": 1,
+          "name_bits": 40,
+          "name": "TESTA",
+          "remaining_optional_bits": "0"
+        },
+        "type3_fields": [
+          {
+            "id": 3,
+            "bits": 68
+          }
+        ]
+      },
+      "sender_serialized_bits_match": true
+    },
+    {
+      "seconds": 83.5525,
+      "timeslot": 2,
+      "dest_ssi": 2501206,
+      "physical_crc_valid": true,
+      "fragments": 2,
+      "channels": [
+        "Stch1",
+        "Stch2"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 63,
+          "address_type": 1,
+          "ssi": 2501206,
+          "fragment_start": true,
+          "header_bits": 43,
+          "consumed": 124,
+          "seconds": 83.5525,
+          "channel": "Stch1",
+          "timeslot": 2
+        },
+        {
+          "kind": 1,
+          "fragment_end": true,
+          "header_bits": 13,
+          "consumed": 80,
+          "seconds": 83.5525,
+          "channel": "Stch2",
+          "timeslot": 2
+        }
+      ],
+      "llc_type": 2,
+      "llc_fcs": false,
+      "llc_bits": 145,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 11,
+        "bits": "010110000000000010011000101010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "kind": "D-TX GRANTED",
+        "call_id": 4,
+        "transmission_grant": 3,
+        "transmission_request_permission": 0,
+        "encryption_control": 0,
+        "talking_ssi": 2503492,
+        "tpi": {
+          "clir": 0,
+          "facility_bits": 68,
+          "scheme": 1,
+          "name_bits": 40,
+          "name": "TESTB",
+          "remaining_optional_bits": "0"
+        },
+        "type3_fields": [
+          {
+            "id": 3,
+            "bits": 68
+          }
+        ]
+      },
+      "sender_serialized_bits_match": true
+    },
+    {
+      "seconds": 83.65166666666667,
+      "timeslot": 1,
+      "dest_ssi": 2501206,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 30,
+          "address_type": 6,
+          "ssi": 2501206,
+          "usage_marker": 4,
+          "allocation_bits": "000100111001100001100000000",
+          "fragment_start": false,
+          "header_bits": 76,
+          "consumed": 240,
+          "seconds": 83.65166666666667,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 2,
+      "llc_fcs": false,
+      "llc_bits": 162,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 7,
+        "bits": "00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "kind": "D-SETUP",
+        "call_id": 4,
+        "transmission_grant": 3,
+        "transmission_request_permission": 0,
+        "talking_ssi": 2501206,
+        "tpi": {
+          "clir": 0,
+          "facility_bits": 68,
+          "scheme": 1,
+          "name_bits": 40,
+          "name": "TESTA",
+          "remaining_optional_bits": "0"
+        },
+        "type3_fields": [
+          {
+            "id": 3,
+            "bits": 68
+          }
+        ]
+      },
+      "sender_serialized_bits_match": true
+    },
+    {
+      "seconds": 88.75172222222223,
+      "timeslot": 1,
+      "dest_ssi": 2501206,
+      "physical_crc_valid": true,
+      "fragments": 1,
+      "channels": [
+        "SchF"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 30,
+          "address_type": 6,
+          "ssi": 2501206,
+          "usage_marker": 4,
+          "allocation_bits": "000100111001100001100000000",
+          "fragment_start": false,
+          "header_bits": 76,
+          "consumed": 240,
+          "seconds": 88.75172222222223,
+          "channel": "SchF",
+          "timeslot": 1
+        }
+      ],
+      "llc_type": 2,
+      "llc_fcs": false,
+      "llc_bits": 162,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 7,
+        "bits": "00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "kind": "D-SETUP",
+        "call_id": 4,
+        "transmission_grant": 3,
+        "transmission_request_permission": 0,
+        "talking_ssi": 2501206,
+        "tpi": {
+          "clir": 0,
+          "facility_bits": 68,
+          "scheme": 1,
+          "name_bits": 40,
+          "name": "TESTA",
+          "remaining_optional_bits": "0"
+        },
+        "type3_fields": [
+          {
+            "id": 3,
+            "bits": 68
+          }
+        ]
+      },
+      "sender_serialized_bits_match": true
+    },
+    {
+      "seconds": 89.72922222222222,
+      "timeslot": 2,
+      "dest_ssi": 2501206,
+      "physical_crc_valid": true,
+      "fragments": 2,
+      "channels": [
+        "Stch1",
+        "Stch2"
+      ],
+      "mac_parts": [
+        {
+          "kind": 0,
+          "encryption": 0,
+          "length": 63,
+          "address_type": 1,
+          "ssi": 2501206,
+          "fragment_start": true,
+          "header_bits": 43,
+          "consumed": 124,
+          "seconds": 89.72922222222222,
+          "channel": "Stch1",
+          "timeslot": 2
+        },
+        {
+          "kind": 1,
+          "fragment_end": true,
+          "header_bits": 13,
+          "consumed": 80,
+          "seconds": 89.72922222222222,
+          "channel": "Stch2",
+          "timeslot": 2
+        }
+      ],
+      "llc_type": 2,
+      "llc_fcs": false,
+      "llc_bits": 145,
+      "mle_protocol": 2,
+      "cmce": {
+        "type": 11,
+        "bits": "010110000000000010011000101010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "kind": "D-TX GRANTED",
+        "call_id": 4,
+        "transmission_grant": 3,
+        "transmission_request_permission": 0,
+        "encryption_control": 0,
+        "talking_ssi": 2501206,
+        "tpi": {
+          "clir": 0,
+          "facility_bits": 68,
+          "scheme": 1,
+          "name_bits": 40,
+          "name": "TESTA",
+          "remaining_optional_bits": "0"
+        },
+        "type3_fields": [
+          {
+            "id": 3,
+            "bits": 68
+          }
+        ]
+      },
+      "sender_serialized_bits_match": true
+    }
+  ],
+  "sender_journal": {
+    "events": [
+      {
+        "unix_pi": 1795864690.441201,
+        "message": "INFO                [entities/cmce] cc_bs.rs:172:             TPI DINFO LAB mode=0",
+        "capture_seconds_estimate": -12.280697107315063
+      },
+      {
+        "unix_pi": 1795864690.441201,
+        "message": "INFO                [entities/cmce] cc_bs.rs:174:             CMCE: SS-TPI probe mode = false",
+        "capture_seconds_estimate": -12.280697107315063
+      },
+      {
+        "unix_pi": 1795864781.208934,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2501206 is 'TESTA'",
+        "capture_seconds_estimate": 78.48703598976135
+      },
+      {
+        "unix_pi": 1795864781.209393,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 4, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2501206), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 78.48749494552612
+      },
+      {
+        "unix_pi": 1795864781.22248,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 4, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2501206), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 78.50058197975159
+      },
+      {
+        "unix_pi": 1795864786.152088,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2503492 is 'TESTB'",
+        "capture_seconds_estimate": 83.43018984794617
+      },
+      {
+        "unix_pi": 1795864786.152949,
+        "message": "INFO                [entities/cmce] cc_bs.rs:1780:         -> FACCH DTxGranted { call_identifier: 4, transmission_grant: 3, transmission_request_permission: false, encryption_control: false, reserved: false, notification_indicator: None, transmitting_party_type_identifier: Some(1), transmitting_party_address_ssi: Some(2503492), transmitting_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]) }), dm_ms_address: None, proprietary: None } sdu ^010110000000000010011000101010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "capture_seconds_estimate": 83.43105101585388
+      },
+      {
+        "unix_pi": 1795864786.323104,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 4, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2501206), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 83.60120582580566
+      },
+      {
+        "unix_pi": 1795864791.423129,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 4, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2501206), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 88.70123100280762
+      },
+      {
+        "unix_pi": 1795864792.329617,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2501206 is 'TESTA'",
+        "capture_seconds_estimate": 89.60771894454956
+      },
+      {
+        "unix_pi": 1795864792.329617,
+        "message": "INFO                [entities/cmce] cc_bs.rs:1780:         -> FACCH DTxGranted { call_identifier: 4, transmission_grant: 3, transmission_request_permission: false, encryption_control: false, reserved: false, notification_indicator: None, transmitting_party_type_identifier: Some(1), transmitting_party_address_ssi: Some(2501206), transmitting_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^010110000000000010011000101010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 89.60771894454956
+      },
+      {
+        "unix_pi": 1795864796.523557,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 4, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2501206), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 93.80165886878967
+      },
+      {
+        "unix_pi": 1795864796.976264,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2503492 is 'TESTB'",
+        "capture_seconds_estimate": 94.25436592102051
+      },
+      {
+        "unix_pi": 1795864796.976752,
+        "message": "INFO                [entities/cmce] cc_bs.rs:1780:         -> FACCH DTxGranted { call_identifier: 4, transmission_grant: 3, transmission_request_permission: false, encryption_control: false, reserved: false, notification_indicator: None, transmitting_party_type_identifier: Some(1), transmitting_party_address_ssi: Some(2503492), transmitting_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]) }), dm_ms_address: None, proprietary: None } sdu ^010110000000000010011000101010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "capture_seconds_estimate": 94.25485396385193
+      },
+      {
+        "unix_pi": 1795864801.623196,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 4, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2501206), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001000111000000010011000001001010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 98.90129780769348
+      },
+      {
+        "unix_pi": 1795864807.459207,
+        "message": "INFO                [entities/cmce] cc_bs.rs:907:             Hangtime expired for call_id=4, releasing",
+        "capture_seconds_estimate": 104.73730897903442
+      },
+      {
+        "unix_pi": 1795865028.053473,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2503492 is 'TESTB'",
+        "capture_seconds_estimate": 325.3315749168396
+      },
+      {
+        "unix_pi": 1795865028.054548,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 5, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2503492), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001010111000000010011000001001010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "capture_seconds_estimate": 325.33264994621277
+      },
+      {
+        "unix_pi": 1795865028.065524,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 5, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2503492), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001010111000000010011000001001010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "capture_seconds_estimate": 325.34362602233887
+      },
+      {
+        "unix_pi": 1795865030.84244,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2501206 is 'TESTA'",
+        "capture_seconds_estimate": 328.1205418109894
+      },
+      {
+        "unix_pi": 1795865030.84244,
+        "message": "INFO                [entities/cmce] cc_bs.rs:1780:         -> FACCH DTxGranted { call_identifier: 5, transmission_grant: 3, transmission_request_permission: false, encryption_control: false, reserved: false, notification_indicator: None, transmitting_party_type_identifier: Some(1), transmitting_party_address_ssi: Some(2501206), transmitting_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0]) }), dm_ms_address: None, proprietary: None } sdu ^010110000000000010111000101010010011000101010010101101001100001000100000011100010000000100101000010101000100010101010011010101000100000100",
+        "capture_seconds_estimate": 328.1205418109894
+      },
+      {
+        "unix_pi": 1795865037.584067,
+        "message": "INFO                [entities/cmce] cc_bs.rs:907:             Hangtime expired for call_id=5, releasing",
+        "capture_seconds_estimate": 334.8621690273285
+      },
+      {
+        "unix_pi": 1795865041.254533,
+        "message": "INFO                [entities/cmce] cc_bs.rs:200:             CMCE: SS-TPI name for 2503492 is 'TESTB'",
+        "capture_seconds_estimate": 338.532634973526
+      },
+      {
+        "unix_pi": 1795865041.254897,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 6, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2503492), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001100111000000010011000001001010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "capture_seconds_estimate": 338.5329990386963
+      },
+      {
+        "unix_pi": 1795865041.268273,
+        "message": "INFO                [entities/cmce] cc_bs.rs:212:          -> DSetup { call_identifier: 6, call_time_out: T5m, hook_method_selection: false, simplex_duplex_selection: false, basic_service_information: BasicServiceInformation { circuit_mode_type: TchS, encryption_flag: false, communication_type: P2Mp, slots_per_frame: None, speech_service: Some(0) }, transmission_grant: GrantedToOtherUser, transmission_request_permission: false, call_priority: 0, notification_indicator: None, temporary_address: None, calling_party_address_ssi: Some(2503492), calling_party_extension: None, external_subscriber_number: None, facility: Some(Type3FieldGeneric { field_id: 3, len: 68, data: 0, bits: Some([0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]) }), dm_ms_address: None, proprietary: None } sdu ^00111000000000001100111000000010011000001001010010011000110011010001001001100001000100000011100010000000100101000010101000100010101010011010101000100001000",
+        "capture_seconds_estimate": 338.5463750362396
+      },
+      {
+        "unix_pi": 1795865047.841367,
+        "message": "INFO                [entities/cmce] cc_bs.rs:907:             Hangtime expired for call_id=6, releasing",
+        "capture_seconds_estimate": 345.1194689273834
+      }
+    ],
+    "pi_now_unix": 1795865329.0959234,
+    "journal_lines": 1162,
+    "windows_before_unix": 1795865417.7245295,
+    "windows_after_unix": 1795865418.655963,
+    "windows_minus_pi_seconds": 89.51393103599548,
+    "clock_comparison_roundtrip_seconds": 0.0010280609130859375,
+    "clock_samples": [
+      {
+        "roundtrip_seconds": 0.0015363693237304688,
+        "windows_minus_pi_seconds": 89.51332807540894,
+        "offset_low": 89.51255989074707,
+        "offset_high": 89.5140962600708
+      },
+      {
+        "roundtrip_seconds": 0.002007722854614258,
+        "windows_minus_pi_seconds": 89.51390957832336,
+        "offset_low": 89.51290559768677,
+        "offset_high": 89.51491332054138
+      },
+      {
+        "roundtrip_seconds": 0.0010280609130859375,
+        "windows_minus_pi_seconds": 89.51393103599548,
+        "offset_low": 89.51341700553894,
+        "offset_high": 89.51444506645203
+      }
+    ],
+    "capture_start_estimate_unix": 1795864792.235829
+  },
+  "assertions": {
+    "complete_rf_name_pdus": 6,
+    "exact_sender_bit_matches": 6,
+    "paired_stch_messages": 2,
+    "compact_fixture_replay_parse_errors": 0
+  },
+  "limits": [
+    "CRC-verified independent RF reception does not prove that either handheld accepted every optional facility element.",
+    "No general absence of firmware support has been established; current radio codeplugs were not freshly read.",
+    "All observed transmissions belonged to call_id 4; the requested 15-second pause did not produce a separate fresh call in this recording.",
+    "The base repeated cached D-SETUP with TESTA even after the speaker changed to RY3ACK. Its effect on the handheld display was not isolated."
+  ]
+}
